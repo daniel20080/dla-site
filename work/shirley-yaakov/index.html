@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>שירלי יעקב | קוסמטיקאית ביקנעם עילית | טיפולי פנים, ציפורניים ופדיקור</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="הקליניקה של שירלי יעקב ביקנעם עילית: טיפולי פנים, ציפורניים, פדיקור וטיפוח כפות רגליים, ומוצרי טיפוח מקצועיים לבית. תיאום תור בוואטסאפ.">
+<meta name="theme-color" content="#f3f1ea">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=Assistant:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Shirley Yaakov, Yokneam Illit. Draft 29.11.2026, built before she sent photos:
+   every photo spot is a designed placeholder that says her photos go there.
+   Identity: calm sage + warm ivory, because her clients describe a clean, aesthetic, designed clinic.
+   Type: Frank Ruhl Libre (display) + Assistant (body) + Cormorant for the Latin monogram.
+   The loud thing: the arched hero panel with the live "open now" card. */
+:root{
+ --paper:#fbfaf6; --ivory:#f3f1ea; --sand:#e8e3d6; --sage:#8a9a83; --sage-d:#5f6f5a; --sage-l:#dfe5da;
+ --ink:#26302a; --ink-2:#3d4740; --mute:#6c746d; --line:rgba(38,48,42,.12); --blush:#e9d6cc;
+ --display:'Frank Ruhl Libre',Georgia,serif; --sans:'Assistant',system-ui,Arial,sans-serif; --latin:'Cormorant Garamond',Georgia,serif;
+ color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--sage-d);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(40px,5.4vw,72px)}
+h3{font-size:clamp(25px,2.2vw,30px);line-height:1.2}
+p{max-width:58ch}
+.lead{font-size:clamp(18px,1.5vw,21px);color:var(--mute);font-weight:300}
+.kicker{font-size:15px;font-weight:600;color:var(--sage-d);margin-bottom:14px;letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:15px 28px;font-weight:500;font-size:17px;text-decoration:none;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s;min-height:52px}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.solid:hover{background:var(--sage-d)}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn svg{width:20px;height:20px;flex:none}
+section{padding:clamp(80px,11vw,140px) 0}
+
+/* monogram */
+.mono{width:54px;height:54px;border-radius:50%;border:1px solid var(--sage);display:grid;place-items:center;flex:none;color:var(--sage-d);font-family:var(--latin);font-size:25px;font-style:italic;letter-spacing:-.04em;background:var(--paper)}
+footer .mono{width:84px;height:84px;font-size:38px;border-color:rgba(223,229,218,.5);color:var(--sage-l);background:transparent}
+
+/* ribbon */
+.ribbon{background:var(--sage-l);color:var(--ink-2);font-size:14px;text-align:center;padding:9px 16px;line-height:1.5}
+.ribbon a{color:var(--sage-d)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(251,250,246,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-bottom-color:var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:84px;gap:20px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand .who b{font-family:var(--display);font-size:22px;font-weight:500;line-height:1.1;display:block}
+.brand .who small{display:block;font-size:13px;color:var(--mute);line-height:1.3}
+nav ul{display:flex;gap:28px;list-style:none;font-size:16px}
+nav a{text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+.bar .btn{padding:10px 20px;min-height:44px;font-size:16px}
+@media (max-width:900px){nav{display:none}}
+@media (max-width:480px){.bar{height:74px}.brand .who small{display:none}.mono{width:46px;height:46px;font-size:21px}}
+@media (max-width:420px){.bar .btn span{display:none}.bar .btn{padding:10px 14px}}
+
+/* hero */
+.hero{padding:clamp(36px,6vw,72px) 0 clamp(80px,9vw,120px)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,70px);align-items:center}
+.hero h1{font-size:clamp(50px,6vw,86px);margin-bottom:26px}
+.hero h1 span{display:block}
+.hero h1 .soft{color:var(--sage-d)}
+.hero .lead{margin-bottom:34px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.rating{display:inline-flex;align-items:center;gap:10px;margin-top:30px;font-size:16px;color:var(--mute)}
+.rating .stars{color:#c9a45c;letter-spacing:2px;font-size:17px}
+.rating b{color:var(--ink);font-weight:600}
+.arch{position:relative;border-radius:300px 300px 26px 26px;aspect-ratio:4/5;overflow:hidden;background:
+ radial-gradient(120% 80% at 80% 10%,#fff 0,rgba(255,255,255,0) 55%),
+ linear-gradient(165deg,var(--sage-l) 0%,var(--sand) 58%,var(--blush) 100%)}
+.arch svg.leaf{position:absolute;inset:auto -8% -6% auto;width:92%;height:auto;color:var(--sage);opacity:.55}
+.arch .word{position:absolute;top:22%;left:0;right:0;text-align:center;font-family:var(--latin);font-style:italic;font-size:clamp(54px,7vw,96px);color:rgba(38,48,42,.82);letter-spacing:-.02em;line-height:1}
+.arch .word small{display:block;font-family:var(--sans);font-style:normal;font-size:14px;letter-spacing:.32em;text-transform:uppercase;color:var(--sage-d);margin-top:14px}
+.arch .ph-note{position:absolute;top:20px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:6px 16px;font-size:13.5px;color:var(--ink-2);white-space:nowrap}
+.hero-pic{position:relative}
+.open-card{position:absolute;bottom:-30px;right:-24px;background:#fff;border-radius:20px;padding:14px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 18px 40px -20px rgba(38,48,42,.45);max-width:300px}
+.dot{width:12px;height:12px;border-radius:50%;background:#9aa39b;flex:none;box-shadow:0 0 0 5px rgba(154,163,155,.18)}
+.dot.on{background:#3fa66b;box-shadow:0 0 0 5px rgba(63,166,107,.18)}
+.open-card b{display:block;font-size:16px;font-weight:600;line-height:1.3}
+.open-card span{font-size:14px;color:var(--mute);line-height:1.35;display:block}
+@media (max-width:860px){
+ .hero-grid{grid-template-columns:1fr}
+ .hero-pic{max-width:500px;width:100%;margin:10px auto 0}
+ .open-card{right:12px;bottom:-28px}
+}
+@media (prefers-reduced-motion:no-preference){
+ .hero h1 span,.hero .lead,.hero .ctas,.hero .rating{opacity:0;transform:translateY(18px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
+ .hero h1 span:nth-child(2){animation-delay:.08s}
+ .hero h1 span:nth-child(3){animation-delay:.16s}
+ .hero .lead{animation-delay:.28s}.hero .ctas{animation-delay:.36s}.hero .rating{animation-delay:.44s}
+ .arch{clip-path:inset(100% 0 0 0 round 300px 300px 26px 26px);animation:wipe 1.1s .15s cubic-bezier(.6,.05,.2,1) forwards}
+ .arch svg.leaf path{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s .9s ease forwards}
+ .open-card{opacity:0;animation:up .7s 1s forwards}
+}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes wipe{to{clip-path:inset(0 0 0 0 round 300px 300px 26px 26px)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* promises */
+.promises{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}
+.promises ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr)}
+.promises li{padding:30px 28px;display:flex;gap:16px;align-items:flex-start}
+.promises li+li{border-right:1px solid var(--line)}
+.promises svg{width:28px;height:28px;flex:none;color:var(--sage-d);margin-top:3px}
+.promises b{display:block;font-weight:600;font-size:18px;line-height:1.35}
+.promises span{font-size:16px;color:var(--mute);line-height:1.5}
+@media (max-width:820px){.promises ul{grid-template-columns:1fr}.promises li+li{border-right:0;border-top:1px solid var(--line)}.promises li{padding:22px 4px}}
+
+/* treatments */
+.treatments{background:var(--ivory)}
+.tr-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:54px}
+.treat{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.t{border-radius:26px;background:#fff;display:grid;grid-template-columns:150px 1fr;gap:26px;padding:26px;align-items:start}
+.t .ic{aspect-ratio:3/4;border-radius:80px 80px 18px 18px;display:grid;place-items:center;color:var(--sage-d)}
+.t:nth-child(1) .ic{background:linear-gradient(170deg,var(--sage-l),var(--sand))}
+.t:nth-child(2) .ic{background:linear-gradient(170deg,var(--blush),var(--sand))}
+.t:nth-child(3) .ic{background:linear-gradient(170deg,var(--sand),var(--sage-l))}
+.t:nth-child(4) .ic{background:linear-gradient(170deg,#efe9dd,var(--blush))}
+.t .ic svg{width:54%;height:auto}
+.t h3{margin:6px 0 8px}
+.t p{font-size:16.5px;color:var(--mute);line-height:1.6}
+.t ul{list-style:none;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.t li{font-size:14.5px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink-2)}
+@media (max-width:980px){.treat{grid-template-columns:1fr}}
+@media (max-width:520px){.t{grid-template-columns:96px 1fr;gap:18px;padding:20px}}
+
+/* gallery placeholders */
+.gal-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gal figure{border-radius:20px;aspect-ratio:4/5;display:grid;place-items:center;text-align:center;padding:18px;color:var(--sage-d);font-size:15px;line-height:1.45;border:1px dashed rgba(95,111,90,.35)}
+.gal figure:nth-child(odd){background:var(--ivory)}
+.gal figure:nth-child(even){background:var(--sage-l)}
+.gal figure:nth-child(1){grid-row:span 2;aspect-ratio:auto}
+.gal figure svg{width:34px;height:34px;margin:0 auto 10px;display:block;opacity:.8}
+.gal figure b{display:block;font-family:var(--display);font-weight:500;font-size:22px;color:var(--ink);margin-bottom:4px}
+@media (max-width:820px){.gal{grid-template-columns:repeat(2,1fr);gap:10px}.gal figure:nth-child(1){grid-row:auto;aspect-ratio:4/5}}
+
+/* why / reviews summary */
+.why{background:var(--ink);color:#e7ebe4}
+.why h2{color:#fff}
+.why .kicker{color:#b9c6b2}
+.why-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.why ol{list-style:none;counter-reset:w}
+.why li{counter-increment:w;padding:24px 0;border-top:1px solid rgba(231,235,228,.15);display:grid;grid-template-columns:56px 1fr;gap:10px}
+.why li:last-child{border-bottom:1px solid rgba(231,235,228,.15)}
+.why li::before{content:"0" counter(w);font-family:var(--latin);font-size:30px;color:#b9c6b2;line-height:1.2}
+.why li b{display:block;font-size:20px;font-weight:500;color:#fff;margin-bottom:4px}
+.why li span{color:#c4ccc1;font-size:16.5px}
+.score{margin-top:34px;display:flex;align-items:center;gap:18px}
+.score .big{font-family:var(--display);font-size:72px;line-height:1;color:#fff}
+.score .stars{color:#d9b56c;letter-spacing:3px}
+.score small{display:block;color:#c4ccc1;font-size:15px}
+@media (max-width:860px){.why-grid{grid-template-columns:1fr}}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px)}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:24px 0;font-size:20px;font-weight:500;display:flex;justify-content:space-between;gap:20px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary i{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;font-style:normal;transition:transform .25s,background .2s}
+details[open] summary i{transform:rotate(45deg);background:var(--sage-l)}
+details p{padding:0 0 26px;color:var(--mute);font-size:17px}
+@media (max-width:860px){.faq-grid{grid-template-columns:1fr}}
+
+/* booking */
+.book{background:var(--ivory)}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+@media (max-width:900px){.book-grid{grid-template-columns:1fr}}
+.form{background:#fff;border-radius:28px;padding:clamp(24px,3.5vw,40px)}
+.q{margin-bottom:26px}
+.q > b{display:block;font-weight:600;font-size:17px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font-size:16px;transition:background .15s,color .15s,border-color .15s;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.form input[type=text]{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:14px 16px;font:inherit;font-size:17px;color:var(--ink)}
+.form input[type=text]::placeholder{color:#99a199}
+.form .btn{width:100%;margin-top:6px}
+.phone{background:#e6e3da;border-radius:30px;padding:16px;max-width:400px;margin-inline:auto;width:100%;box-shadow:0 30px 60px -30px rgba(38,48,42,.4)}
+.phone .top{display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;margin:-16px -16px 16px;padding:14px 16px;border-radius:30px 30px 0 0}
+.phone .top .mono{width:38px;height:38px;font-size:18px;background:transparent;color:var(--sage-l);border-color:rgba(223,229,218,.5)}
+.phone .top .who b{font-size:15px;font-weight:600;display:block;line-height:1.2}
+.phone .top .who small{font-size:12px;color:#c4ccc1}
+.bubble{background:#dcf8c6;border-radius:14px 2px 14px 14px;padding:10px 14px 18px;font-size:15.5px;line-height:1.55;position:relative;max-width:92%;white-space:pre-line;color:#1b2b28;margin-inline-start:auto}
+.bubble small{position:absolute;bottom:4px;left:10px;font-size:11px;color:#6a7b77}
+.hint{font-size:14px;color:var(--mute);text-align:center;margin-top:14px}
+.visit{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid var(--line);padding-top:26px}
+.visit b{display:block;font-weight:600;font-size:16px;margin-bottom:6px}
+.visit p{font-size:16px;color:var(--mute);line-height:1.6}
+.visit a{color:var(--sage-d)}
+.hours{list-style:none;font-size:15.5px;color:var(--mute);line-height:1.75}
+.hours li{display:flex;justify-content:space-between;gap:14px;max-width:260px}
+.hours li.today{color:var(--ink);font-weight:600}
+@media (max-width:480px){.visit{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--ink);color:#c4ccc1;padding:70px 0 40px;font-size:16px}
+.f-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;align-items:end}
+footer .brand .who b{color:#fff}
+footer .brand .who small{color:#c4ccc1}
+footer a{color:#eef1ea;text-decoration:none;border-bottom:1px solid rgba(238,241,234,.35);padding-bottom:4px}
+footer a:hover{border-bottom-color:#eef1ea}
+.f-links{display:flex;gap:22px;flex-wrap:wrap}
+.credit{margin-top:46px;padding-top:22px;border-top:1px solid rgba(238,241,234,.14);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* floating whatsapp (mobile) */
+.fab{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transform:scale(0);transition:transform .3s}
+.fab.show{transform:scale(1)}
+.fab svg{width:30px;height:30px}
+
+.reveal{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+ .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+ .reveal.in{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon">טיוטת אתר שהכנו במיוחד עבור שירלי · <a href="https://dlaleads.com">DLA</a></div>
+
+<header id="hdr">
+ <div class="wrap bar">
+  <a class="brand" href="#top" aria-label="שירלי יעקב, לראש העמוד">
+   <span class="mono" aria-hidden="true">Sy</span>
+   <span class="who"><b>שירלי יעקב</b><small>קוסמטיקה וטיפוח · יקנעם עילית</small></span>
+  </a>
+  <nav aria-label="ניווט ראשי"><ul>
+   <li><a href="#treatments">טיפולים</a></li>
+   <li><a href="#work">עבודות</a></li>
+   <li><a href="#why">למה אצלנו</a></li>
+   <li><a href="#faq">שאלות</a></li>
+   <li><a href="#book">יצירת קשר</a></li>
+  </ul></nav>
+  <a class="btn solid" href="#book"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>לתיאום תור</span></a>
+ </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <p class="kicker">שירלי יעקב · קוסמטיקאית ביקנעם עילית</p>
+   <h1><span>עור זוהר,</span><span class="soft">ידיים ורגליים</span><span>מטופחות.</span></h1>
+   <p class="lead">טיפולי פנים, ציפורניים, פדיקור וטיפוח כפות רגליים, ומוצרים מקצועיים שממשיכים את הטיפול בבית. בקליניקה נקייה ומעוצבת, עם יחס חם ואישי מהרגע שנכנסים.</p>
+   <div class="ctas">
+    <a class="btn solid" href="#book">לתיאום תור בוואטסאפ</a>
+    <a class="btn ghost" href="#treatments">לכל הטיפולים</a>
+   </div>
+   <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span><span><b>4.6</b> בגוגל · 18 ביקורות</span></p>
+  </div>
+  <div class="hero-pic">
+   <div class="arch" role="img" aria-label="איור דקורטיבי של עלים בגווני מרווה ושמנת">
+    <div class="word">Shirley<small>Beauty · Care</small></div>
+    <svg class="leaf" viewBox="0 0 400 360" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+     <path d="M380 350C300 300 230 230 190 120"/>
+     <path d="M190 120c-40-20-90-10-120 20 40 10 90 10 120-20Z"/>
+     <path d="M215 175c-30-45-25-100 5-140 20 45 20 100-5 140Z"/>
+     <path d="M245 230c-55-10-100 10-130 50 50 5 100-10 130-50Z"/>
+     <path d="M285 280c10-50 50-85 100-95-5 50-45 90-100 95Z"/>
+     <path d="M330 320c-45 0-85 25-105 60"/>
+    </svg>
+    <span class="ph-note">כאן תיכנס תמונה שלך מהקליניקה</span>
+   </div>
+   <div class="open-card" id="openCard">
+    <span class="dot" id="openDot"></span>
+    <div><b id="openTxt">הקליניקה ביקנעם עילית</b><span id="openSub">החרצית 52 · בתיאום מראש</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="promises" aria-label="מה מקבלים אצלנו">
+ <div class="wrap"><ul>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3c2.5 3 4 5.7 4 8.5a4 4 0 0 1-8 0C8 8.7 9.5 6 12 3Z"/><path d="M6 21h12"/></svg><div><b>מקצועיות בכל פרט</b><span>טיפול יסודי, מדויק ועדין, מההתחלה עד הסוף</span></div></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M9 20v-6h6v6"/></svg><div><b>קליניקה נקייה ומעוצבת</b><span>מקום שקט ואסתטי, שכיף להגיע אליו ולצאת ממנו</span></div></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1Z"/></svg><div><b>יחס חם ואישי</b><span>שירלי והצוות מקבלים כל לקוחה עם חיוך</span></div></li>
+ </ul></div>
+</section>
+
+<section class="treatments" id="treatments">
+ <div class="wrap">
+  <div class="tr-head">
+   <div><p class="kicker">הטיפולים בקליניקה</p><h2>מה עושים אצלנו</h2></div>
+   <p class="lead">לא בטוחה מה מתאים לך? כתבי בוואטסאפ ונבחר יחד.</p>
+  </div>
+  <div class="treat">
+   <article class="t reveal"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><ellipse cx="24" cy="22" rx="12" ry="15"/><path d="M19 20h.01M29 20h.01M20 29c2.5 2 5.5 2 8 0"/><path d="M9 42c3-6 8-8 15-8s12 2 15 8"/></svg></div><div><h3>טיפולי פנים</h3><p>טיפול מותאם לעור שלך, לניקוי, לחידוש ולזוהר. מתחילים בהיכרות עם העור ובוחרים יחד את הטיפול הנכון.</p><ul><li>ניקוי עמוק</li><li>טיפוח והזנה</li><li>התאמה אישית</li></ul></div></article>
+   <article class="t reveal"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 44V24c0-2 1.5-3.5 3.5-3.5S21 22 21 24v-9c0-2 1.5-3.5 3.5-3.5S28 13 28 15v-3c0-2 1.5-3.5 3.5-3.5S35 10 35 12v22c0 6-4 10-10 10Z"/><path d="M28 15v9M21 24v6"/><path d="M31 8.5c0-2.5 1-4 4-4"/></svg></div><div><h3>ציפורניים</h3><p>ציפורניים נקיות, חזקות ומדויקות, שנראות יפה לאורך זמן. הרבה לקוחות מגיעות אלינו באופן קבוע.</p><ul><li>מניקור</li><li>לק ג׳ל</li><li>טיפוח הידיים</li></ul></div></article>
+   <article class="t reveal"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 6c-4 8-6 16-5 24 1 7 4 12 10 13 6 1 10-3 10-8 0-6-6-8-7-14-1-5 0-10 1-15"/><circle cx="33" cy="9" r="1.6"/><circle cx="37" cy="12" r="1.3"/><circle cx="39.5" cy="16" r="1.1"/></svg></div><div><h3>פדיקור וטיפוח כפות רגליים</h3><p>טיפול יסודי ונעים שמשאיר את כפות הרגליים נקיות, רכות ומטופחות.</p><ul><li>פדיקור</li><li>טיפוח עקבים</li></ul></div></article>
+   <article class="t reveal"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="16" y="14" width="16" height="28" rx="4"/><path d="M20 14V9h8v5M20 6h8"/><path d="M16 26h16"/></svg></div><div><h3>מוצרי טיפוח מקצועיים</h3><p>מוצרים איכותיים לבית, שממשיכים את מה שעשינו בקליניקה. נתאים לך בדיוק את מה שהעור שלך צריך.</p><ul><li>ייעוץ אישי</li><li>מוצרים לבית</li></ul></div></article>
+  </div>
+ </div>
+</section>
+
+<section id="work">
+ <div class="wrap">
+  <div class="gal-head">
+   <div><p class="kicker">מהקליניקה</p><h2>העבודות שלך<br>יופיעו כאן</h2></div>
+   <p class="lead">זו טיוטה. כשתשלחי לנו תמונות של עבודות ושל הקליניקה, הן ייכנסו בדיוק למקומות האלה.</p>
+  </div>
+  <div class="gal">
+   <figure class="reveal"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-8 8"/></svg><b>הקליניקה</b>תמונה של החדר או של הכניסה</div></figure>
+   <figure class="reveal"><div><b>ציפורניים</b>עבודה שאת אוהבת</div></figure>
+   <figure class="reveal"><div><b>ציפורניים</b>עוד עבודה</div></figure>
+   <figure class="reveal"><div><b>פנים</b>רגע מטיפול</div></figure>
+   <figure class="reveal"><div><b>פדיקור</b>לפני ואחרי</div></figure>
+   <figure class="reveal"><div><b>מוצרים</b>המדף שלך</div></figure>
+   <figure class="reveal"><div><b>את</b>תמונה שלך, אם תרצי</div></figure>
+  </div>
+ </div>
+</section>
+
+<section class="why" id="why">
+ <div class="wrap why-grid">
+  <div>
+   <p class="kicker">למה לקוחות חוזרות</p>
+   <h2>מה שכותבים<br>עלינו בגוגל</h2>
+   <div class="score"><span class="big">4.6</span><div><span class="stars" aria-hidden="true">★★★★★</span><small>18 ביקורות בגוגל</small></div></div>
+  </div>
+  <ol>
+   <li><div><b>מקצועיות ועדינות</b><span>טיפולים יסודיים, ידיים טובות ושירות ברמה גבוהה.</span></div></li>
+   <li><div><b>קליניקה נקייה ומעוצבת</b><span>מקום אסתטי שמקפיד על כל פרט, מהעיצוב ועד הלקוחה האחרונה.</span></div></li>
+   <li><div><b>יחס חם, כמו בבית</b><span>מקבלים כל אחת עם חיוך, ויוצאים בהרגשה טובה.</span></div></li>
+   <li><div><b>מוצרים איכותיים</b><span>מוצרים מקצועיים לבית, עם התאמה אישית.</span></div></li>
+  </ol>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="wrap faq-grid">
+  <div><p class="kicker">שאלות ששואלים אותנו</p><h2>לפני שמגיעים</h2></div>
+  <div>
+   <details><summary>איזה טיפול פנים מתאים לי?<i aria-hidden="true">+</i></summary><p>תלוי במה שהעור שלך צריך. בתור הראשון בודקים את העור ומתאימים את הטיפול. אפשר גם לשלוח שאלה בוואטסאפ לפני שמגיעים.</p></details>
+   <details><summary>אפשר לשלב כמה טיפולים באותו תור?<i aria-hidden="true">+</i></summary><p>כן. כתבי לנו מה מעניין אותך, ונתאם לך תור שמתאים לכל הטיפולים שרצית.</p></details>
+   <details><summary>אפשר לקנות מוצרים גם בלי טיפול?<i aria-hidden="true">+</i></summary><p>כן. נשמח לייעץ לך ולהתאים מוצרים לבית, גם בלי לקבוע טיפול.</p></details>
+   <details><summary>איך קובעים תור?<i aria-hidden="true">+</i></summary><p>הכי פשוט בוואטסאפ. כתבי מה מעניין אותך ומתי נוח לך, ונחזור אלייך עם מועד.</p></details>
+   <details><summary>איפה הקליניקה?<i aria-hidden="true">+</i></summary><p>ברחוב החרצית 52 ביקנעם עילית.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="book" id="book">
+ <div class="wrap book-grid">
+  <div>
+   <p class="kicker">תיאום תור</p>
+   <h2>כתבי לנו, ונחזור אלייך</h2>
+   <p class="lead" style="margin:18px 0 34px">שלוש בחירות קטנות, וההודעה מוכנה בוואטסאפ. בלי טפסים ובלי לחכות.</p>
+   <div class="form">
+    <div class="q"><b>מה מעניין אותך?</b><div class="chips" data-q="t">
+     <button class="chip" aria-pressed="false">טיפול פנים</button><button class="chip" aria-pressed="false">ציפורניים</button><button class="chip" aria-pressed="false">פדיקור</button><button class="chip" aria-pressed="false">מוצרים</button><button class="chip" aria-pressed="false">עוד לא בטוחה</button>
+    </div></div>
+    <div class="q"><b>מתי נוח לך?</b><div class="chips" data-q="w">
+     <button class="chip" aria-pressed="false">בוקר</button><button class="chip" aria-pressed="false">צהריים</button><button class="chip" aria-pressed="false">ערב</button><button class="chip" aria-pressed="false">גמיש</button>
+    </div></div>
+    <div class="q"><b><label for="nm">איך קוראים לך?</label></b><input type="text" id="nm" placeholder="השם שלך" autocomplete="given-name"></div>
+    <a class="btn solid" id="wabtn" href="https://wa.me/972522773553" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>שליחה בוואטסאפ</a>
+   </div>
+   <div class="visit">
+    <div><b>איפה</b><p>החרצית 52<br>יקנעם עילית<br><a href="https://wa.me/972522773553" target="_blank" rel="noopener">052-277-3553</a></p></div>
+    <div><b>שעות</b><ul class="hours" id="hours">
+     <li data-d="0"><span>ראשון</span><span>09:00-23:00</span></li>
+     <li data-d="1"><span>שני</span><span>סגור</span></li>
+     <li data-d="2"><span>שלישי</span><span>09:00-20:30</span></li>
+     <li data-d="3"><span>רביעי</span><span>09:00-20:30</span></li>
+     <li data-d="4"><span>חמישי</span><span>09:00-20:30</span></li>
+     <li data-d="5"><span>שישי</span><span>09:00-12:00</span></li>
+     <li data-d="6"><span>שבת</span><span>סגור</span></li>
+    </ul></div>
+   </div>
+  </div>
+  <div class="reveal">
+   <div class="phone" aria-live="polite">
+    <div class="top"><span class="mono" aria-hidden="true">Sy</span><div class="who"><b>שירלי יעקב</b><small>קוסמטיקה וטיפוח · יקנעם עילית</small></div></div>
+    <div class="bubble" id="preview"></div>
+   </div>
+   <p class="hint">ככה ההודעה תגיע לשירלי</p>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="f-grid">
+   <div class="brand"><span class="mono" aria-hidden="true">Sy</span><span class="who"><b>שירלי יעקב</b><small>החרצית 52, יקנעם עילית</small></span></div>
+   <div class="f-links">
+    <a href="https://wa.me/972522773553" target="_blank" rel="noopener">וואטסאפ 052-277-3553</a>
+   </div>
+  </div>
+  <div class="credit"><span>© שירלי יעקב</span><span>עיצוב ובניית האתר: <a href="https://dlaleads.com">DLA</a></span></div>
+ </div>
+</footer>
+
+<a class="fab" id="fab" href="#book" aria-label="לתיאום תור בוואטסאפ"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const hdr=$('hdr'),fab=$('fab');
+ const onScroll=()=>{const y=scrollY;hdr.classList.toggle('scrolled',y>8);fab.classList.toggle('show',y>innerHeight*.9&&innerWidth<900)};
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+ // open now (Israel time), from her Google hours
+ const H={0:[9,23],1:null,2:[9,20.5],3:[9,20.5],4:[9,20.5],5:[9,12],6:null};
+ try{
+  const p=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+  const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.find(x=>x.type==='weekday').value);
+  const h=(+p.find(x=>x.type==='hour').value%24)+(+p.find(x=>x.type==='minute').value)/60;
+  const r=H[wd];const fmt=v=>String(Math.floor(v)).padStart(2,'0')+':'+(v%1?'30':'00');
+  const li=document.querySelector('#hours li[data-d="'+wd+'"]');if(li)li.classList.add('today');
+  if(r&&h>=r[0]&&h<r[1]){$('openDot').classList.add('on');$('openTxt').textContent='פתוח עכשיו';$('openSub').textContent='עד '+fmt(r[1])+' · החרצית 52, יקנעם עילית'}
+  else{$('openTxt').textContent='סגור כרגע';$('openSub').textContent='אפשר לכתוב בוואטסאפ ונחזור אלייך'}
+ }catch(e){}
+
+ // reveal on scroll
+ const els=document.querySelectorAll('.reveal');
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('in'));
+
+ // booking → WhatsApp
+ const st={t:'',w:''};
+ document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;g.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));st[g.dataset.q]=b.textContent;render()}));
+ $('nm').addEventListener('input',render);
+ function render(){
+  const n=$('nm').value.trim();
+  let m='היי שירלי'+(n?', כאן '+n:'')+'\n';
+  if(st.t==='מוצרים')m+='אשמח לשמוע על המוצרים אצלך.';
+  else m+=st.t&&st.t!=='עוד לא בטוחה'?'אשמח לקבוע תור ל'+st.t+'.':'אשמח לשמוע פרטים על הטיפולים אצלך.';
+  if(st.w)m+='\n'+(st.w==='גמיש'?'אני גמישה בשעות.':'הכי נוח לי ב'+st.w+'.');
+  const time=new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+  $('preview').innerHTML='';$('preview').append(document.createTextNode(m));const s=document.createElement('small');s.textContent=time+' ✓✓';$('preview').append(s);
+  $('wabtn').href='https://wa.me/972522773553?text='+encodeURIComponent(m);
+ }
+ render();
+})();
+</script>
+</body>
+</html>
