@@ -114,8 +114,8 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css">
-<script>(function(){{var c=new URLSearchParams(location.search).get("c");if(c&&/^[a-d]$/.test(c))document.documentElement.dataset.c=c}})()</script>
+<link rel="stylesheet" href="{rp}site.css?v=3011c">
+<script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"a"}})()</script>
 {lds}</head>
 <body>
 '''
@@ -165,7 +165,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js" defer></script>
+<script src="{rp}site.js?v=3011c" defer></script>
 </body>
 </html>
 '''
