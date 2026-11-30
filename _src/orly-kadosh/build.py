@@ -438,7 +438,7 @@ def bodyfx():
  </div>
 </section>
 '''
-    h += why(rp)
+    # Orly 19:13: the 'why' block is laser content (goggles photo, Triton cooling) -> removed from BodyFX
     h += faq(FAQ_BODYFX, title='שאלות על BodyFX')
     h += band(wt)
     h += footer(p, wt)
