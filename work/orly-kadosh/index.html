@@ -293,7 +293,52 @@ footer a{color:var(--spruce);border-bottom-color:var(--line)}
 footer a:hover{border-bottom-color:var(--spruce)}
 .credit{border-top-color:var(--line)!important}
 .fab{background:#25d366}
+
+/* ===== Upgrade 30.11: conversion layer ===== */
+/* hero trust chips + call button */
+.trust{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:22px;list-style:none}
+.trust li{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--spruce-2);background:var(--mint);border-radius:999px;padding:7px 14px;line-height:1.3}
+.trust svg{width:16px;height:16px;color:var(--teal);flex:none}
+.btn.call{border-color:var(--line);color:var(--spruce)}
+.btn.call:hover{border-color:var(--spruce)}
+/* how it works */
+.how{padding:clamp(70px,9vw,120px) 0}
+.how-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--mint);border-radius:26px;padding:30px 28px 32px;position:relative}
+.steps li::before{content:counter(st);font-family:var(--display);font-size:84px;line-height:.8;color:var(--teal);display:block;margin-bottom:14px}
+.steps b{display:block;font-size:21px;font-weight:600;line-height:1.35;margin-bottom:8px}
+.steps span{font-size:16.5px;color:var(--mute);line-height:1.6}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+/* per-treatment CTA */
+.t .meta{list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;margin:14px 0 0}
+.t .meta li{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--spruce-2)}
+.t .go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:600;font-size:16px;color:var(--teal-d);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.t .go:hover{color:var(--spruce)}
+/* mid-page CTA band */
+.band{background:var(--teal);color:#fff;padding:clamp(48px,6vw,72px) 0}
+.band .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.band h2{font-size:clamp(48px,6vw,84px);color:#fff}
+.band p{color:#e3f3f1;font-size:18px;margin-top:8px}
+.band .btn{background:#fff;color:var(--spruce)}
+.band .btn:hover{background:var(--mint)}
+.band .btn.ghostw{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.band .btn.ghostw:hover{border-color:#fff}
+/* sticky mobile action bar (replaces the floating button on phones) */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:10px;padding:10px max(12px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-right));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+.mbar.show{transform:none}
+.mbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none}
+.mbar .wa{background:#25d366;color:#fff}
+.mbar .tel{border:1px solid var(--line);color:var(--spruce)}
+.mbar svg{width:20px;height:20px}
+@media (max-width:900px){.mbar{display:flex}.fab{display:none}body{padding-bottom:76px}}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BeautySalon","name":"אור לי קדוש | קליניקת בוטיק ללייזר ואסתטיקה","description":"הסרת שיער בלייזר לנשים ולגברים על InMode Triton עם ידית DIOLAZE XL, מיצוק ושיפור מראה הצלוליט ב-BodyFX ופדיקור רפואי, בקריית אונו.","telephone":"+972-52-676-1141","address":{"@type":"PostalAddress","streetAddress":"ענת גוב","addressLocality":"קריית אונו","addressCountry":"IL"},"areaServed":["קריית אונו","גני תקווה","יהוד","אור יהודה","פתח תקווה","רמת גן"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"09:00","closes":"14:00"}],"sameAs":["https://www.instagram.com/orly_kadosh/"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"הסרת שיער בלייזר לנשים"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"הסרת שיער בלייזר לגברים"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"מיצוק ושיפור מראה הצלוליט BodyFX"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"פדיקור רפואי"}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"זה כואב?","acceptedAnswer":{"@type":"Answer","text":"רוב המטופלות מתארות תחושה של חום קל. העור מקורר לפני הטיפול, במהלכו ואחריו."}},{"@type":"Question","name":"אני חייבת לקנות סדרה?","acceptedAnswer":{"@type":"Answer","text":"לא. אין סדרות כובלות. באים לטיפול, רואים תוצאה, וממשיכים כשמתאים."}},{"@type":"Question","name":"אפשר לעשות לייזר בקיץ?","acceptedAnswer":{"@type":"Answer","text":"כן. עם הטכנולוגיה בקליניקה אפשר להמשיך גם בקיץ."}},{"@type":"Question","name":"גם גברים מגיעים?","acceptedAnswer":{"@type":"Answer","text":"כן. גב, חזה, כתפיים וזקן הם מהטיפולים הנפוצים בקליניקה."}},{"@type":"Question","name":"איפה הקליניקה ומתי היא פתוחה?","acceptedAnswer":{"@type":"Answer","text":"ברחוב ענת גוב בקריית אונו, א׳ עד ה׳ 09:00 עד 20:00 ושישי עד 14:00."}}]}
+</script>
 </head>
 <body>
 
@@ -323,11 +368,16 @@ footer a:hover{border-bottom-color:var(--spruce)}
   <div>
    <p class="kicker">אור לי קדוש | קליניקת בוטיק | לייזר | אסתטיקה מתקדמת · קריית אונו</p>
    <h1><span>עור חלק.</span><span class="soft">מהטיפול</span><span>הראשון.</span></h1>
-   <p class="lead">הסרת שיער בלייזר לנשים ולגברים, על מכשיר InMode Triton עם מערכת קירור. יחס אישי מהרגע שנכנסת, ובלי סדרות כובלות.</p>
+   <p class="lead">הסרת שיער בלייזר לנשים ולגברים בקריית אונו, על מכשיר InMode Triton עם ידית DIOLAZE XL ומערכת קירור. יחס אישי מהרגע שנכנסת, ובלי סדרות כובלות.</p>
    <div class="ctas">
     <a class="btn solid" href="#book">לתיאום תור בוואטסאפ</a>
-    <a class="btn ghost" href="#results">לראות תוצאות אמיתיות</a>
+    <a class="btn call" href="tel:+972526761141"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>להתקשר</a>
    </div>
+   <ul class="trust" aria-label="למה לבחור בקליניקה">
+    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21l1.6-7L2 9.3l7-.7Z"/></svg>ביקורות חיוביות באיזי</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M5 7l14 10M5 17 19 7"/></svg>קירור לאורך כל הטיפול</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>תוצאות אמיתיות מהקליניקה</li>
+   </ul>
   </div>
   <div class="hero-pic">
    <div class="main"><img src="img/smile.jpg" alt="מטופלת מחייכת בזמן טיפול לייזר בבית השחי, עם משקפי מגן, ליד מכשיר Triton" width="1000" height="1250" fetchpriority="high"></div>
@@ -346,6 +396,20 @@ footer a:hover{border-bottom-color:var(--spruce)}
   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2v20M4.9 6l14.2 12M4.9 18 19.1 6"/><path d="m9 3 3 2 3-2M9 21l3-2 3 2"/></svg><div><b>קירור שמרגיע את העור</b><span>הטיפול הוא זמן איכות, לא מטלה כואבת</span></div></li>
   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 9.6-2"/><rect x="4" y="11" width="16" height="10" rx="2"/></svg><div><b>בלי סדרות כובלות</b><span>באה כשנוח לך, ומשלמת על מה שעשית</span></div></li>
  </ul></div>
+</section>
+
+<section class="how" aria-labelledby="how-h">
+ <div class="wrap">
+  <div class="how-head">
+   <div><p class="kicker">איך זה עובד</p><h2 id="how-h">3 צעדים לעור חלק</h2></div>
+   <p class="lead">בלי התחייבות מראש. מתחילים בשיחה, ומתקדמים רק כשמרגיש לך נכון.</p>
+  </div>
+  <ol class="steps">
+   <li class="reveal"><b>כותבת לי בוואטסאפ</b><span>מספרת מה מעניין אותך ומתי נוח לך. אני עונה אישית.</span></li>
+   <li class="reveal"><b>שיחה קצרה לפני הטיפול</b><span>מה מפריע לך, איזה עור ושיער יש לך, ומה הכי נכון לעשות.</span></li>
+   <li class="reveal"><b>טיפול נעים עם קירור</b><span>על ה-Triton, עם משקפי מגן ויחס אישי. ממשיכים רק כשמתאים לך.</span></li>
+  </ol>
+ </div>
 </section>
 
 <section class="results" id="results">
@@ -380,10 +444,10 @@ footer a:hover{border-bottom-color:var(--spruce)}
    <p class="lead">כל טיפול מתחיל בשיחה קצרה: מה מפריע לך, איזה עור יש לך, ומה הכי נכון לעשות.</p>
   </div>
   <div class="treat">
-   <article class="t w reveal"><div class="ph"><img src="img/relax.jpg" alt="מטופלת שוכבת רגועה על מיטת הטיפולים בקליניקה" width="1100" height="821" loading="lazy"></div><div class="tx"><h3>לייזר לנשים</h3><p>בית שחי, רגליים, מפשעה, פנים וכל הגוף, עם ידית DIOLAZE XL על מכשיר ה-Triton. להתעורר עם עור חלק, בלי סכין גילוח ובלי לבזבז זמן על תחזוקה יומיומית.</p></div></article>
-   <article class="t n reveal"><div class="ph"><img src="img/back.jpg" alt="טיפול לייזר בגב של מטופל" width="928" height="960" loading="lazy"></div><div class="tx"><h3>לייזר לגברים</h3><p>גב, חזה, כתפיים וזקן. טיפול מהיר, יעיל גם על שיער עקשן, ובלי לבקש מאף אחד עזרה עם שעווה.</p></div></article>
-   <article class="t n plain reveal"><div class="tx"><div class="big">BodyFX</div></div><div class="tx"><h3>מיצוק שומנים ושיפור במראה הצלוליט</h3><p>טיפול BodyFX של InMode, בלי ניתוח ובלי זמן החלמה. משלב גלי רדיו ופולסים של אנרגיה כדי להצר היקפים ולשפר את מראה הצלוליט. בדרך כלל סדרה של כ-6 טיפולים, עם תחושה של חום נעים.</p></div></article>
-   <article class="t w reveal"><div class="ph"><img src="img/clinic.jpg" alt="חדר הטיפולים של הקליניקה בקריית אונו, עם מיטת טיפולים ומכשיר לייזר" width="1100" height="928" loading="lazy"></div><div class="tx"><h3>פדיקור רפואי</h3><p>פדיקור, הסרת יבלות, מניקור ולק ג׳ל לכף רגל יפה ומטופחת, באותו חדר שקט ומסודר.</p></div></article>
+   <article class="t w reveal"><div class="ph"><img src="img/relax.jpg" alt="מטופלת שוכבת רגועה על מיטת הטיפולים בקליניקה" width="1100" height="821" loading="lazy"></div><div class="tx"><h3>לייזר לנשים</h3><p>בית שחי, רגליים, מפשעה, פנים וכל הגוף, עם ידית DIOLAZE XL על מכשיר ה-Triton. להתעורר עם עור חלק, בלי סכין גילוח ובלי לבזבז זמן על תחזוקה יומיומית.</p><ul class="meta"><li>עם קירור</li><li>גם בקיץ</li><li>בלי סדרות כובלות</li></ul><a class="go" href="https://wa.me/972526761141?text=%D7%94%D7%99%D7%99%20%D7%90%D7%95%D7%A8%20%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9C%D7%99%D7%99%D7%96%D7%A8%20%D7%9C%D7%A0%D7%A9%D7%99%D7%9D" target="_blank" rel="noopener">לשאול על לייזר לנשים ←</a></div></article>
+   <article class="t n reveal"><div class="ph"><img src="img/back.jpg" alt="טיפול לייזר בגב של מטופל" width="928" height="960" loading="lazy"></div><div class="tx"><h3>לייזר לגברים</h3><p>גב, חזה, כתפיים וזקן. טיפול מהיר, יעיל גם על שיער עקשן, ובלי לבקש מאף אחד עזרה עם שעווה.</p><ul class="meta"><li>גב, חזה, כתפיים, זקן</li><li>שיער עקשן</li></ul><a class="go" href="https://wa.me/972526761141?text=%D7%94%D7%99%D7%99%20%D7%90%D7%95%D7%A8%20%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9C%D7%99%D7%99%D7%96%D7%A8%20%D7%9C%D7%92%D7%91%D7%A8%D7%99%D7%9D" target="_blank" rel="noopener">לשאול על לייזר לגברים ←</a></div></article>
+   <article class="t n plain reveal"><div class="tx"><div class="big">BodyFX</div></div><div class="tx"><h3>מיצוק שומנים ושיפור במראה הצלוליט</h3><p>טיפול BodyFX של InMode, בלי ניתוח ובלי זמן החלמה. משלב גלי רדיו ופולסים של אנרגיה כדי להצר היקפים ולשפר את מראה הצלוליט. בדרך כלל סדרה של כ-6 טיפולים, עם תחושה של חום נעים.</p><a class="go" href="https://wa.me/972526761141?text=%D7%94%D7%99%D7%99%20%D7%90%D7%95%D7%A8%20%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20BodyFX" target="_blank" rel="noopener">לשאול על BodyFX ←</a></div></article>
+   <article class="t w reveal"><div class="ph"><img src="img/clinic.jpg" alt="חדר הטיפולים של הקליניקה בקריית אונו, עם מיטת טיפולים ומכשיר לייזר" width="1100" height="928" loading="lazy"></div><div class="tx"><h3>פדיקור רפואי</h3><p>פדיקור, הסרת יבלות, מניקור ולק ג׳ל לכף רגל יפה ומטופחת, באותו חדר שקט ומסודר.</p><a class="go" href="https://wa.me/972526761141?text=%D7%94%D7%99%D7%99%20%D7%90%D7%95%D7%A8%20%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%93%D7%99%D7%A7%D7%95%D7%A8%20%D7%A8%D7%A4%D7%95%D7%90%D7%99" target="_blank" rel="noopener">לקבוע פדיקור ←</a></div></article>
   </div>
  </div>
 </section>
@@ -436,6 +500,13 @@ footer a:hover{border-bottom-color:var(--spruce)}
    <blockquote class="reveal"><p>חוויה אחרת לגמרי. אינטימית ומפנקת, מקצועית, יחס אישי ותוצאות מצוינות. בדיוק מה שחיפשתי.</p><cite><b>אילן</b> · נובמבר 2025</cite></blockquote>
   </div>
   <p class="src">הביקורות מתוך הדף של אור לי לייזר באיזי.</p>
+ </div>
+</section>
+
+<section class="band" aria-label="תיאום תור">
+ <div class="wrap">
+  <div><h2>מוכנה לעור חלק?</h2><p>כתבי לי בוואטסאפ, ואחזור אלייך עם מועד שנוח לך.</p></div>
+  <div class="ctas"><a class="btn" href="#book">לתיאום תור</a><a class="btn ghostw" href="tel:+972526761141">052-676-1141</a></div>
  </div>
 </section>
 
@@ -501,12 +572,17 @@ footer a:hover{border-bottom-color:var(--spruce)}
 
 <a class="fab" id="fab" href="#book" aria-label="לתיאום תור בוואטסאפ"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
 
+<nav class="mbar" id="mbar" aria-label="פעולות מהירות">
+ <a class="wa" href="#book"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>תיאום בוואטסאפ</a>
+ <a class="tel" href="tel:+972526761141"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>להתקשר</a>
+</nav>
+
 <script>
 (()=>{
  const $=id=>document.getElementById(id);
- // header border + floating button
- const hdr=$('hdr'),fab=$('fab');
- const onScroll=()=>{const y=scrollY;hdr.classList.toggle('scrolled',y>8);fab.classList.toggle('show',y>innerHeight*.9&&innerWidth<900)};
+ // header border + floating button + mobile action bar
+ const hdr=$('hdr'),fab=$('fab'),mbar=$('mbar');
+ const onScroll=()=>{const y=scrollY;hdr.classList.toggle('scrolled',y>8);fab.classList.toggle('show',y>innerHeight*.9&&innerWidth<900);mbar.classList.toggle('show',y>innerHeight*.6)};
  addEventListener('scroll',onScroll,{passive:true});onScroll();
 
  // before/after: range input drives --cut. In RTL the range runs right→left, so mirror it.
