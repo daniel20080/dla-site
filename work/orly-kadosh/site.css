@@ -351,3 +351,7 @@ footer .brand small{white-space:normal}
 [data-c=d] .band .btn.solid{background:#fff;border-color:#9FC4C8}
 [data-c=d] .fab{background:#C7DFE1;color:#1E2B2B;border:2px solid #fff;box-shadow:0 14px 30px -10px rgba(30,43,43,.45)}
 [data-c=d] .fab:hover{background:#B6D4D7}
+.ba-single{margin:0 auto;max-width:900px;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.ba-single .imw{position:relative;direction:ltr}
+.ba-single img{width:100%;border-radius:14px}
+.ba-single .tag.a{right:14px;left:auto}

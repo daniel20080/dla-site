@@ -114,7 +114,7 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css?v=3011f">
+<link rel="stylesheet" href="{rp}site.css?v=3011g">
 <script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"d"}})()</script>
 {lds}</head>
 <body>
@@ -165,7 +165,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js?v=3011f" defer></script>
+<script src="{rp}site.js?v=3011g" defer></script>
 </body>
 </html>
 '''
@@ -427,6 +427,14 @@ def bodyfx():
    <li class="reveal"><span class="ic">{I['heart']}</span><b>בלי ניתוח ובלי החלמה</b><span>תחושה של חום נעים, וחוזרים לשגרה מיד אחרי הטיפול.</span></li>
    <li class="reveal"><span class="ic">{I['clock']}</span><b>סדרה של כ-6 טיפולים</b><span>את התוכנית המדויקת נבנה יחד בשיחה לפני הטיפול.</span></li>
   </ul>
+ </div>
+</section>
+'''
+    h += f'''<section id="bodyfx-results" class="aquabg">
+ <div class="wrap">
+  <div class="head"><div><p class="kicker">לפני ואחרי</p><h2>תוצאה של BodyFX</h2></div><p class="lead">בטן לפני ואחרי טיפולי BodyFX.</p></div>
+  <figure class="ba-single reveal"><div class="imw"><img src="../img/bodyfx-ba.jpg" alt="בטן לפני ואחרי טיפולי BodyFX" width="613" height="219" loading="lazy"><span class="tag b" aria-hidden="true">לפני</span><span class="tag a" aria-hidden="true">אחרי</span></div></figure>
+  <p class="disclaimer">התוצאות משתנות מאדם לאדם.</p>
  </div>
 </section>
 '''
