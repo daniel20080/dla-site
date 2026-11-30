@@ -271,3 +271,20 @@ footer .brand{flex:1 1 300px;min-width:0}
 footer .brand small{white-space:normal}
 @media (max-width:480px){footer .brand img{height:72px}footer .brand b{font-size:26px}}
 @media (max-width:900px){.card .ph.word{font-size:clamp(24px,7vw,40px)}}
+
+/* ===== Color options for Orly (preview with ?c=a|b|c|d) ===== */
+/* B: greige + logo aqua (like her Instagram highlight covers) */
+[data-c=b]{--cream:#F7F5F2;--sand:#E4DED5;--sand-2:#D9D2C7;--gray:#EFEDEA;--aqua:#C7DFE1;--aqua-2:#E6F0F1;--aqua-ink:#3F6B70}
+/* C: warm cream + the logo's dark ink as the accent (black & cream) */
+[data-c=c]{--cream:#FBF7F1;--sand:#EFE5D6;--sand-2:#E5D8C4;--gray:#F5F2EC;--aqua:#1E2B2B;--aqua-2:#F1EADF;--aqua-ink:#1E2B2B}
+[data-c=c] .points .ic,[data-c=c] .av{color:#fff}
+[data-c=c] .points .ic svg{color:#fff}
+[data-c=c] .band{color:#fff}[data-c=c] .band p{color:#E9E2D6}
+[data-c=c] .band .btn.solid{background:#FBF7F1;color:#1E2B2B}
+[data-c=c] .band .btn.line{color:#fff;border-color:rgba(255,255,255,.5)}
+[data-c=c] .hero-pic::before{background:var(--sand-2)}
+[data-c=c] .kicker::before{background:#B9A27E}
+[data-c=c] details[open] summary i{color:#fff}
+[data-c=c] .chiplist li{background:var(--sand)}
+/* D: very light gray + a deeper logo aqua */
+[data-c=d]{--cream:#F5F6F6;--sand:#ECE8E1;--sand-2:#E2DCD2;--gray:#EEF0F0;--aqua:#A9CDD1;--aqua-2:#DDEBEC;--aqua-ink:#2F5D62}

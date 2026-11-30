@@ -1,4 +1,7 @@
 (()=>{
+ // color preview: ?c=b keeps across page links
+ const cq=new URLSearchParams(location.search).get('c');
+ if(cq&&/^[a-d]$/.test(cq)){document.documentElement.dataset.c=cq;document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(h&&!/^(https?:|tel:|mailto:|#)/.test(h))a.setAttribute('href',h+(h.includes('?')?'&':'?')+'c='+cq)})}
  const $=s=>document.querySelector(s);
  // header border on scroll
  const hdr=$('#hdr');

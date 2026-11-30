@@ -115,6 +115,7 @@ def head(page, title, desc, path, extra_ld):
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
 <link rel="stylesheet" href="{rp}site.css">
+<script>(function(){{var c=new URLSearchParams(location.search).get("c");if(c&&/^[a-d]$/.test(c))document.documentElement.dataset.c=c}})()</script>
 {lds}</head>
 <body>
 '''
