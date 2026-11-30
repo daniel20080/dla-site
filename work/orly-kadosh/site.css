@@ -355,3 +355,10 @@ footer .brand small{white-space:normal}
 .ba-single .imw{position:relative;direction:ltr}
 .ba-single img{width:100%;border-radius:14px}
 .ba-single .tag.a{right:14px;left:auto}
+/* Orly 18:57: her vision sentence ABOVE her photo */
+#vision .vision-grid{grid-template-columns:1fr;justify-items:center;text-align:center;gap:34px}
+#vision .vision-grid > .reveal:not(.pic){order:1;max-width:760px}
+#vision .vision-grid .pic{order:2;width:100%;max-width:480px}
+#vision .vq{margin-inline:auto;max-width:26ch}
+#vision .vq::before{margin-inline:auto}
+#vision .kicker{justify-content:center}
