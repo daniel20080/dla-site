@@ -35,9 +35,9 @@ I = {
 }
 
 NAV = [('', 'בית', 'home'), ('laser/', 'לייזר', 'laser'), ('bodyfx/', 'BodyFX', 'bodyfx'),
-       ('nails-pedicure/', 'ציפורניים ופדיקור', 'nails'), ('about/', 'אודות', 'about')]
+       ('pedicure/', 'פדיקור רפואי', 'nails'), ('about/', 'אודות', 'about')]
 NAV_SUB = {'home': 'עמוד הבית', 'laser': 'הסרת שיער לנשים ולגברים', 'bodyfx': 'מיצוק ושיפור מראה הצלוליט',
-           'nails': 'פדיקור, מניקור, לק ג׳ל', 'about': 'נעים להכיר'}
+           'nails': 'טיפול מקצועי בכף הרגל', 'about': 'נעים להכיר'}
 
 HOURS = [('א׳ עד ה׳', '09:00 עד 20:00'), ('שישי', '09:00 עד 14:00'), ('שבת', 'סגור')]
 WAZE = 'https://waze.com/ul?q=' + urllib.parse.quote('ענת גוב קריית אונו')
@@ -114,8 +114,8 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css?v=3011e">
-<script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"a"}})()</script>
+<link rel="stylesheet" href="{rp}site.css?v=3011f">
+<script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"d"}})()</script>
 {lds}</head>
 <body>
 '''
@@ -165,7 +165,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js?v=3011e" defer></script>
+<script src="{rp}site.js?v=3011f" defer></script>
 </body>
 </html>
 '''
@@ -341,10 +341,10 @@ def home():
     p, rp, wt = '', '', 'היי אור לי, אשמח לקבוע תור'
     ld = [{"@context": "https://schema.org", **BUSINESS, "makesOffer": [
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "url": BASE + u}} for n, u in
-        [('הסרת שיער בלייזר לנשים ולגברים', 'laser/'), ('BodyFX מיצוק ושיפור מראה הצלוליט', 'bodyfx/'), ('פדיקור רפואי, מניקור ולק ג׳ל', 'nails-pedicure/')]]},
+        [('הסרת שיער בלייזר לנשים ולגברים', 'laser/'), ('BodyFX מיצוק ושיפור מראה הצלוליט', 'bodyfx/'), ('פדיקור רפואי', 'pedicure/')]]},
         faq_ld(FAQ_HOME)]
     h = head('home', 'אור לי קדוש | קליניקת בוטיק ללייזר ואסתטיקה בקריית אונו',
-             'קליניקת בוטיק ללייזר ואסתטיקה בקריית אונו. הסרת שיער בלייזר InMode Triton עם קירור, BodyFX, פדיקור רפואי ולק ג׳ל. יחס אישי ושקיפות מלאה במחיר.', p, ld)
+             'קליניקת בוטיק ללייזר ואסתטיקה בקריית אונו. הסרת שיער בלייזר InMode Triton עם קירור, BodyFX ופדיקור רפואי. יחס אישי ושקיפות מלאה במחיר.', p, ld)
     h += header('home', p, wt)
     h += hero('קליניקת בוטיק · לייזר · אסתטיקה מתקדמת · קריית אונו', 'עור חלק, <em>מהטיפול הראשון.</em>',
               'הסרת שיער בלייזר לנשים ולגברים על InMode Triton עם מערכת קירור. יחס אישי מהרגע שנכנסת, ובלי סדרות כובלות.',
@@ -366,7 +366,7 @@ def home():
   <div class="cards">
    <a class="card reveal" href="laser/"><div class="ph"><img src="img/smile.jpg" alt="" width="1000" height="1250" loading="lazy" style="object-position:40% 45%"></div><div class="tx"><h3>הסרת שיער בלייזר</h3><p>לנשים ולגברים, על InMode Triton עם קירור.</p><span class="go">לעמוד הלייזר ←</span></div></a>
    <a class="card reveal" href="bodyfx/"><div class="ph word">BodyFX</div><div class="tx"><h3>מיצוק ושיפור מראה הצלוליט</h3><p>בלי ניתוח ובלי זמן החלמה.</p><span class="go">לעמוד BodyFX ←</span></div></a>
-   <a class="card reveal" href="nails-pedicure/"><div class="ph"><img src="img/clinic.jpg" alt="" width="1100" height="928" loading="lazy"></div><div class="tx"><h3>ציפורניים ופדיקור</h3><p>פדיקור רפואי, מניקור ולק ג׳ל.</p><span class="go">לעמוד הציפורניים ←</span></div></a>
+   <a class="card reveal" href="pedicure/"><div class="ph"><img src="img/clinic.jpg" alt="" width="1100" height="928" loading="lazy"></div><div class="tx"><h3>פדיקור רפואי</h3><p>טיפול מקצועי ויסודי בכף הרגל.</p><span class="go">לעמוד הפדיקור ←</span></div></a>
   </div>
  </div>
 </section>
@@ -437,24 +437,22 @@ def bodyfx():
     h = h.replace('<ul class="points" style="grid-template-columns:repeat(3,1fr)">', '<ul class="points three">')
     write(p, h)
 
-# ================= NAILS / PEDICURE =================
+# ================= PEDICURE (Orly 30.11 18:50: foot pedicure only) =================
 def nails():
-    p, rp, wt = 'nails-pedicure/', '../', 'היי אור לי, אשמח לקבוע תור לציפורניים או פדיקור'
-    desc = 'פדיקור רפואי, הסרת יבלות, מניקור ולק ג׳ל בקריית אונו, בקליניקת בוטיק שקטה ומסודרת של אור לי קדוש.'
-    ld = [service_ld('פדיקור רפואי, מניקור ולק ג׳ל', desc, p), crumbs('ציפורניים ופדיקור', p)]
-    h = head('nails', 'פדיקור רפואי, מניקור ולק ג׳ל בקריית אונו | אור לי קדוש', desc, p, ld)
+    p, rp, wt = 'pedicure/', '../', 'היי אור לי, אשמח לקבוע תור לפדיקור רפואי'
+    desc = 'פדיקור רפואי בקריית אונו: טיפול מקצועי ויסודי בכף הרגל והסרת יבלות, בקליניקת בוטיק שקטה ומסודרת של אור לי קדוש.'
+    ld = [service_ld('פדיקור רפואי', desc, p), crumbs('פדיקור רפואי', p)]
+    h = head('nails', 'פדיקור רפואי בקריית אונו | אור לי קדוש', desc, p, ld)
     h += header('nails', p, wt)
-    h += hero('ציפורניים ופדיקור · קריית אונו', 'כף רגל יפה <em>ומטופחת.</em>',
-              'פדיקור רפואי, הסרת יבלות, מניקור ולק ג׳ל, באותו חדר שקט ומסודר של הקליניקה, עם יחס אישי.',
+    h += hero('פדיקור רפואי · קריית אונו', 'כף רגל יפה <em>ומטופחת.</em>',
+              'פדיקור רפואי לכף הרגל, באותו חדר שקט ומסודר של הקליניקה, עם יחס אישי והקפדה על היגיינה.',
               '../img/clinic.jpg', 'חדר הטיפולים של הקליניקה בקריית אונו', wt, trust=False, w=1100, h=928, pos='50% 50%')
     h += f'''<section id="services" class="sand">
  <div class="wrap">
-  <div class="head"><div><p class="kicker">הטיפולים</p><h2>מה עושים אצלי</h2></div><p class="lead">רוצה לשלב כמה טיפולים בתור אחד? כתבי לי ונתאם.</p></div>
+  <div class="head"><div><p class="kicker">הטיפול</p><h2>מה כולל הפדיקור</h2></div><p class="lead">לא בטוחה מה מתאים לך? כתבי לי ונבדוק יחד.</p></div>
   <ul class="svc">
    <li class="reveal"><b>פדיקור רפואי</b><span>טיפול יסודי ומקצועי לכף הרגל.</span></li>
    <li class="reveal"><b>הסרת יבלות</b><span>בעדינות ובהקפדה על היגיינה.</span></li>
-   <li class="reveal"><b>מניקור</b><span>ציפורניים נקיות ומטופחות.</span></li>
-   <li class="reveal"><b>לק ג׳ל</b><span>מראה מסודר שמחזיק לאורך זמן.</span></li>
   </ul>
  </div>
 </section>
@@ -472,6 +470,8 @@ def nails():
     h += band(wt)
     h += footer(p, wt)
     write(p, h)
+    # old link (already sent to Orly) forwards to the new page
+    write('nails-pedicure/', '''<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="'''+BASE+'''pedicure/"><meta http-equiv="refresh" content="0; url=../pedicure/"><script>location.replace("../pedicure/"+location.search)</script><title>פדיקור רפואי</title></head><body><a href="../pedicure/">פדיקור רפואי</a></body></html>''')
 
 # ================= ABOUT =================
 def about():

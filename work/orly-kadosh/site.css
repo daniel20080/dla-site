@@ -344,3 +344,10 @@ footer .brand small{white-space:normal}
 .ba-slide{scroll-snap-stop:always}
 .ba-slide .im{flex:none;height:min(48vh,380px);min-height:0}
 .ba-slide img{max-height:calc(min(48vh,380px) - 24px)}
+
+/* ===== Orly 30.11 18:49: option D chosen; WhatsApp buttons in her LOGO color (no green, no black) ===== */
+[data-c=d] .btn.solid{background:#C7DFE1;color:#1E2B2B;border:1.5px solid #9FC4C8;box-shadow:0 10px 24px -14px rgba(30,43,43,.45)}
+[data-c=d] .btn.solid:hover{background:#B6D4D7;border-color:#7FAFB4}
+[data-c=d] .band .btn.solid{background:#fff;border-color:#9FC4C8}
+[data-c=d] .fab{background:#C7DFE1;color:#1E2B2B;border:2px solid #fff;box-shadow:0 14px 30px -10px rgba(30,43,43,.45)}
+[data-c=d] .fab:hover{background:#B6D4D7}
