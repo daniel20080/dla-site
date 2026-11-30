@@ -339,3 +339,8 @@ footer .brand small{white-space:normal}
 .ba-count{direction:ltr;unicode-bidi:isolate}
 .ba-slide{display:flex;flex-direction:column}
 .ba-slide .im{height:auto;flex:1;min-height:min(46vh,360px)}
+/* carousel stability (18:44): one photo per swipe, no jumping */
+.ba-track{scroll-behavior:auto;scroll-snap-type:x mandatory}
+.ba-slide{scroll-snap-stop:always}
+.ba-slide .im{flex:none;height:min(48vh,380px);min-height:0}
+.ba-slide img{max-height:calc(min(48vh,380px) - 24px)}

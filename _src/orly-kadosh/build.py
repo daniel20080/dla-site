@@ -114,7 +114,7 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css?v=3011d">
+<link rel="stylesheet" href="{rp}site.css?v=3011e">
 <script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"a"}})()</script>
 {lds}</head>
 <body>
@@ -165,7 +165,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js?v=3011d" defer></script>
+<script src="{rp}site.js?v=3011e" defer></script>
 </body>
 </html>
 '''
@@ -231,7 +231,7 @@ def results(rp, bg=' class="aquabg"'):
     def slide(inner, cap, tags=True):
         return f'<figure class="ba-slide"><div class="im"><div class="imw">{inner}{T if tags else ""}</div></div><figcaption>{cap}</figcaption></figure>'
     def img(src, w, h, alt):
-        return f'<img src="{rp}img/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy">'
+        return f'<img src="{rp}img/{src}" alt="{alt}" width="{w}" height="{h}" decoding="async">'
     slides = [
         slide(f'<div class="duo">{img("ba-before.jpg",434,500,"בית שחי לפני טיפולי לייזר")}{img("ba-after.jpg",434,500,"אותו בית שחי אחרי טיפולי לייזר")}</div>', 'בית שחי'),
         slide(img('ba-groin.jpg', 1320, 1195, 'מפשעה לפני ואחרי טיפולי לייזר'), 'מפשעה'),
