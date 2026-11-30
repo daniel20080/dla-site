@@ -114,7 +114,7 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css?v=3011h">
+<link rel="stylesheet" href="{rp}site.css?v=3011i">
 <script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"d"}})()</script>
 {lds}</head>
 <body>
@@ -165,7 +165,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js?v=3011h" defer></script>
+<script src="{rp}site.js?v=3011i" defer></script>
 </body>
 </html>
 '''
@@ -297,10 +297,10 @@ def faq_ld(items):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": (' '.join(a) if isinstance(a, list) else a)}} for q, a in items]}
 
-def band(wa_text):
+def band(wa_text, title='מוכנה לעור חלק?'):
     return f'''<section class="band" aria-label="תיאום תור">
  <div class="wrap">
-  <div><h2>מוכנה לעור חלק?</h2><p>כתבי לי בוואטסאפ, ואחזור אלייך עם מועד שנוח לך.</p></div>
+  <div><h2>{title}</h2><p>כתבי לי בוואטסאפ, ואחזור אלייך עם מועד שנוח לך.</p></div>
   <div class="ctas"><a class="btn solid" href="{wa(wa_text)}" target="_blank" rel="noopener">{I['wa']}לתיאום תור</a><a class="btn line" href="tel:+972526761141">{I['tel']}<bdi dir="ltr">052-676-1141</bdi></a></div>
  </div>
 </section>
@@ -440,7 +440,7 @@ def bodyfx():
 '''
     # Orly 19:13: the 'why' block is laser content (goggles photo, Triton cooling) -> removed from BodyFX
     h += faq(FAQ_BODYFX, title='שאלות על BodyFX')
-    h += band(wt)
+    h += band(wt, 'מוכנה להתחיל עם BodyFX?')
     h += footer(p, wt)
     h = h.replace('<ul class="points" style="grid-template-columns:repeat(3,1fr)">', '<ul class="points three">')
     write(p, h)
@@ -474,8 +474,7 @@ def nails():
  </div>
 </section>
 '''
-    h += reviews(bg=' class="gray"')
-    h += band(wt)
+    h += band(wt, 'מוכנה לכף רגל מטופחת?')
     h += footer(p, wt)
     write(p, h)
     # old link (already sent to Orly) forwards to the new page
