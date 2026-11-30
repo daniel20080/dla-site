@@ -114,7 +114,7 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css?v=3011c">
+<link rel="stylesheet" href="{rp}site.css?v=3011d">
 <script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"a"}})()</script>
 {lds}</head>
 <body>
@@ -165,7 +165,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js?v=3011c" defer></script>
+<script src="{rp}site.js?v=3011d" defer></script>
 </body>
 </html>
 '''
@@ -226,33 +226,31 @@ def triton(rp, bg=' class="sand"'):
 '''
 
 def results(rp, bg=' class="aquabg"'):
-    def fig(src, w, h, cap, alt, cls='', tags=True):
-        t = '<span class="tag b" aria-hidden="true">לפני</span><span class="tag a" aria-hidden="true">אחרי</span>' if tags else ''
-        return f'<figure class="reveal{(" " + cls) if cls else ""}"><div class="im"><img src="{rp}img/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy">{t}</div><figcaption>{cap}</figcaption></figure>'
+    # Orly 30.11 18:38 (her friend): too cluttered -> one swipeable carousel instead of stacked photos
+    T = '<span class="tag b" aria-hidden="true">לפני</span><span class="tag a" aria-hidden="true">אחרי</span>'
+    def slide(inner, cap, tags=True):
+        return f'<figure class="ba-slide"><div class="im"><div class="imw">{inner}{T if tags else ""}</div></div><figcaption>{cap}</figcaption></figure>'
+    def img(src, w, h, alt):
+        return f'<img src="{rp}img/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy">'
+    slides = [
+        slide(f'<div class="duo">{img("ba-before.jpg",434,500,"בית שחי לפני טיפולי לייזר")}{img("ba-after.jpg",434,500,"אותו בית שחי אחרי טיפולי לייזר")}</div>', 'בית שחי'),
+        slide(img('ba-groin.jpg', 1320, 1195, 'מפשעה לפני ואחרי טיפולי לייזר'), 'מפשעה'),
+        slide(img('ba-face.jpg', 1400, 1001, 'אזור הלחי לפני ואחרי טיפולי לייזר'), 'פנים'),
+        slide(img('ba-belly.jpg', 1312, 1199, 'בטן לפני ואחרי טיפולי לייזר'), 'בטן'),
+        slide(img('ba-legs-new.jpg', 662, 932, 'רגליים לפני ואחרי טיפולי לייזר'), 'רגליים', tags=False),
+        slide(img('ba-nape.jpg', 1312, 860, 'עורף לפני ואחרי טיפולי לייזר'), 'עורף'),
+    ]
+    n = len(slides)
     return f'''<section id="results"{bg}>
  <div class="wrap">
-  <div class="res-top">
-   <div class="reveal">
-    <div class="compare" id="cmp" style="--cut:50%">
-     <img src="{rp}img/ba-before.jpg" alt="בית שחי לפני טיפולי לייזר, עם שיער כהה" width="434" height="500">
-     <img class="after" src="{rp}img/ba-after.jpg" alt="אותו בית שחי אחרי טיפולי לייזר, עור חלק" width="434" height="500">
-     <span class="tag b" aria-hidden="true">לפני</span><span class="tag a" aria-hidden="true">אחרי</span>
-     <div class="handle" aria-hidden="true"><div class="knob">{I['arrows']}</div></div>
-     <input type="range" min="0" max="100" value="50" aria-label="השוואה בין לפני לאחרי, בית שחי" id="cmpr">
-    </div>
+  <div class="head"><div><p class="kicker">לפני ואחרי</p><h2>תוצאות אמיתיות מהקליניקה</h2></div><p class="lead">החליקי כדי לראות עוד תוצאות.</p></div>
+  <div class="ba-car" data-car>
+   <div class="ba-track" tabindex="0" aria-label="תוצאות לפני ואחרי, {n} תמונות">{''.join(slides)}</div>
+   <div class="ba-nav">
+    <button class="ba-prev" aria-label="התמונה הקודמת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+    <span class="ba-count" aria-live="polite">1 / {n}</span>
+    <button class="ba-next" aria-label="התמונה הבאה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
    </div>
-   <div class="res-copy">
-    <p class="kicker">לפני ואחרי</p>
-    <h2>תוצאות אמיתיות מהקליניקה</h2>
-    <p class="lead">הזיזי את העיגול כדי לעבור בין לפני לאחרי. ועוד תוצאות של מטופלות ומטופלים מהקליניקה למטה.</p>
-   </div>
-  </div>
-  <div class="ba">
-   {fig('ba-groin.jpg', 1320, 1195, 'מפשעה', 'מפשעה לפני טיפולי לייזר עם שיער, ואחרי עם עור חלק')}
-   {fig('ba-face.jpg', 1400, 1001, 'פנים', 'אזור הלחי לפני טיפולי לייזר עם שיער, ואחרי עם עור חלק')}
-   {fig('ba-belly.jpg', 1312, 1199, 'בטן', 'בטן לפני טיפולי לייזר עם קו שיער, ואחרי עם עור חלק')}
-   {fig('ba-legs-new.jpg', 662, 932, 'רגליים', 'רגליים לפני ואחרי טיפולי לייזר', tags=False)}
-   {fig('ba-nape.jpg', 1312, 860, 'עורף', 'עורף לפני טיפולי לייזר עם שיער, ואחרי עם עור חלק', 'wide')}
   </div>
   <p class="disclaimer">התוצאות משתנות מאדם לאדם, לפי סוג העור והשיער.</p>
  </div>

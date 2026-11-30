@@ -314,3 +314,28 @@ footer .brand small{white-space:normal}
 [data-c=d] .kicker::before,[data-c=d] .hero-pic::before{background:linear-gradient(135deg,#E3CB95,#B8945A)}
 [data-c=d] .points .ic{background:#C7DFE1;color:#8B6B32;box-shadow:inset 0 0 0 2px #D8BD86}
 [data-c=d] .points li,[data-c=d] .card,[data-c=d] .rv blockquote{border-color:rgba(184,148,90,.35)}
+
+/* ===== Before/after carousel (Orly 30.11 18:38) ===== */
+.ba-car{position:relative}
+.ba-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.ba-track::-webkit-scrollbar{display:none}
+.ba-track:focus-visible{outline:2px solid var(--aqua-ink);outline-offset:4px}
+.ba-slide{flex:0 0 min(86%,560px);scroll-snap-align:center;margin:0;background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ba-slide .im{height:min(56vh,440px);display:flex;align-items:center;justify-content:center;background:var(--aqua-2);padding:12px}
+.ba-slide .imw{position:relative;display:inline-flex;max-width:100%;max-height:100%}
+.ba-slide img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(min(56vh,440px) - 24px);border-radius:14px}
+.ba-slide .duo{display:flex;gap:4px}
+.ba-slide .duo img{max-width:50%}
+.ba-slide .tag.a{right:14px;left:auto}
+.ba-slide figcaption{padding:12px 18px 14px;font-family:var(--serif);font-size:21px;font-weight:500}
+.ba-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+.ba-nav button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--white);color:var(--ink);display:grid;place-items:center;transition:opacity .2s,border-color .2s}
+.ba-nav button:hover{border-color:var(--ink)}
+.ba-nav button[disabled]{opacity:.35;cursor:default}
+.ba-nav svg{width:22px;height:22px}
+.ba-count{font-weight:600;min-width:64px;text-align:center;color:var(--ink-2)}
+@media (min-width:1000px){.ba-slide{flex-basis:calc(50% - 8px)}}
+.ba-slide .duo{direction:ltr}
+.ba-count{direction:ltr;unicode-bidi:isolate}
+.ba-slide{display:flex;flex-direction:column}
+.ba-slide .im{height:auto;flex:1;min-height:min(46vh,360px)}
