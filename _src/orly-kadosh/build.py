@@ -1,0 +1,506 @@
+#!/usr/bin/env python3
+"""Builds Orly Kadosh's multi-page draft (round 3, 30.11.2026) into work/orly-kadosh/.
+Run: python3 _src/orly-kadosh/build.py   (from the dla-site repo root)
+Pages: / , /laser/ , /bodyfx/ , /nails-pedicure/ , /about/
+Folder starts with "_" so GitHub Pages (Jekyll) does not publish it."""
+import json, os, urllib.parse
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'work', 'orly-kadosh')
+BASE = 'https://dlaleads.com/work/orly-kadosh/'
+PHONE = '972526761141'
+DRAFT = True  # draft ribbon + noindex; set False at go-live
+
+def wa(text):
+    return f'https://wa.me/{PHONE}?text=' + urllib.parse.quote(text)
+
+# ---------- icons ----------
+I = {
+ 'wa': '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>',
+ 'tel': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>',
+ 'ig': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+ 'menu': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+ 'x': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ 'snow': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/></svg>',
+ 'bolt': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>',
+ 'heart': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9.2C1.5 7.4 3.7 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.5 0 5.7 3.4 4.5 6.8C19.5 15.4 12 20 12 20Z"/></svg>',
+ 'tag': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
+ 'waves': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 13c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>',
+ 'palette': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/></svg>',
+ 'clock': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ 'check': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+ 'star': '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21l1.6-7L2 9.3l7-.7Z"/></svg>',
+ 'arrows': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg>',
+ 'woman': '<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#C7DFE1"/><path d="M14 22c0-7 4-11 9-11s9 4 9 11c0 4 1 6 2 8H12c1-2 2-4 2-8Z" fill="#3F6B70" opacity=".9"/><circle cx="23" cy="20" r="6.2" fill="#F3E3D3"/><path d="M10 46c1-8 6-12 13-12s12 4 13 12Z" fill="#3F6B70"/></svg>',
+ 'man': '<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#C7DFE1"/><circle cx="23" cy="19" r="6.6" fill="#F3E3D3"/><path d="M16.4 18c0-5 3-7.6 6.6-7.6s6.6 2.6 6.6 7.6c-1.5-2.2-3.8-3-6.6-3s-5.1.8-6.6 3Z" fill="#1E2B2B"/><path d="M10 46c1-8 6-12 13-12s12 4 13 12Z" fill="#1E2B2B"/></svg>',
+}
+
+NAV = [('', 'בית', 'home'), ('laser/', 'לייזר', 'laser'), ('bodyfx/', 'BodyFX', 'bodyfx'),
+       ('nails-pedicure/', 'ציפורניים ופדיקור', 'nails'), ('about/', 'אודות', 'about')]
+NAV_SUB = {'home': 'עמוד הבית', 'laser': 'הסרת שיער לנשים ולגברים', 'bodyfx': 'מיצוק ושיפור מראה הצלוליט',
+           'nails': 'פדיקור, מניקור, לק ג׳ל', 'about': 'נעים להכיר'}
+
+HOURS = [('א׳ עד ה׳', '09:00 עד 20:00'), ('שישי', '09:00 עד 14:00'), ('שבת', 'סגור')]
+WAZE = 'https://waze.com/ul?q=' + urllib.parse.quote('ענת גוב קריית אונו')
+
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600&display=swap" rel="stylesheet">'
+
+BUSINESS = {"@type": "BeautySalon", "@id": BASE + "#clinic", "name": "אור לי קדוש | קליניקת בוטיק ללייזר ואסתטיקה",
+ "url": BASE, "image": BASE + "img/hero-laser.jpg", "logo": BASE + "img/logo-dark.png",
+ "telephone": "+972-52-676-1141",
+ "address": {"@type": "PostalAddress", "streetAddress": "ענת גוב", "addressLocality": "קריית אונו", "addressCountry": "IL"},
+ "areaServed": ["קריית אונו", "גני תקווה", "יהוד", "אור יהודה", "פתח תקווה", "רמת גן"],
+ "openingHoursSpecification": [
+  {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "09:00", "closes": "20:00"},
+  {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "14:00"}],
+ "sameAs": ["https://www.instagram.com/orly_kadosh/"]}
+
+# ---------- shared content ----------
+WHY = [  # Orly's own text, 30.11 16:19
+ ('snow', '0% כאב, 100% נוחות', 'מערכת הקירור של ה-Triton הופכת את הטיפול לרגוע ונעים.'),
+ ('bolt', 'פחות טיפולים, תוצאות מהירות', 'טכנולוגיה עוצמתית שמתאימה למגוון גווני עור.'),
+ ('heart', 'יחס אישי, לא פס ייצור', 'קליניקה בוטיקית שבה את מקבלת את כל תשומת הלב.'),
+ ('tag', 'שקיפות מלאה', 'המחיר שראית הוא המחיר שתשלמי. בלי כוכביות ובלי הפתעות.'),
+]
+TRITON = [  # Orly's own text, 30.11 16:25
+ ('waves', 'פחות טיפולים, תוצאות מהירות', 'משלב 3 אורכי גל במקביל לטיפול מדויק בזקיקים בעומקים שונים.'),
+ ('snow', 'טיפול נעים וללא כאב', 'מערכת קירור מתקדמת שמרגיעה את העור ברציפות לאורך כל הטיפול.'),
+ ('palette', 'מתאים לכל גווני העור', 'יעיל ובטוח לכל גוון עור (באישור FDA), גם לשיער עקשן וגם לעדין.'),
+ ('clock', 'מהיר וחסכוני בזמן', 'ידית רחבה שמכסה שטח גדול ומקצרת משמעותית את משך הטיפול.'),
+]
+REVIEWS = [
+ ('woman', 'Gal R.', 'מרץ 2025', 'אורלי דאגה להסביר כל שלב בתהליך, מה שהפך את הכל להרבה יותר רגוע ונוח. התוצאות כבר נראות אחרי כמה טיפולים, והכי כיף, בלי כאבים מיותרים!'),
+ ('woman', 'טליה כ.', 'מרץ 2026', 'שירות מקצועי, יחס אישי והמון תשומת לב לפרטים הקטנים. כיף לפגוש את אור לי שעושה את העבודה שלה מכל הלב.'),
+ ('man', 'אילן', 'נובמבר 2025', 'חוויה אחרת לגמרי. אינטימית ומפנקת, מקצועית, יחס אישי ותוצאות מצוינות. בדיוק מה שחיפשתי.'),
+]
+BEFORE_COME = ('מה עושים לפני שמגיעים לטיפול לייזר?',
+ ['מגלחים את האזור יום לפני הטיפול. בשבועות שלפני לא עושים שעווה, פינצטה או אפילציה.',
+  'מגיעים עם עור נקי, בלי קרם, דאודורנט או איפור על האזור.',
+  'נמנעים משיזוף ומחשיפה חזקה לשמש לפני הטיפול.',
+  'מספרים לי על תרופות, רגישויות או טיפולים קודמים בעור.',
+  'את ההנחיות המדויקות לאזור שלך תקבלי ממני בוואטסאפ לפני התור.'])
+FAQ_LASER = [
+ BEFORE_COME,
+ ('זה כואב?', 'רוב המטופלות מתארות תחושה של חום קל. מערכת הקירור מרגיעה את העור ברציפות לאורך כל הטיפול, כך שהטיפול נעים הרבה יותר ממה שמצפים.'),
+ ('אני חייבת לקנות סדרה?', 'לא. אין אצלי סדרות כובלות. באים לטיפול, רואים תוצאה, וממשיכים כשמתאים לך.'),
+ ('אפשר לעשות לייזר בקיץ?', 'כן. עם הטכנולוגיה בקליניקה אפשר להמשיך גם בקיץ. בשיחה לפני הטיפול נעבור יחד על מה חשוב לשים לב אליו.'),
+ ('יש אדמומיות אחרי הטיפול?', 'אדמומיות קלה אחרי לייזר היא תגובה נורמלית ועוברת מהר. תקבלי ממני הנחיות פשוטות לטיפוח בבית.'),
+ ('גם גברים מגיעים?', 'בהחלט. גב, חזה, כתפיים וזקן הם מהטיפולים הנפוצים אצלי, והטיפול בגב מהיר במיוחד.'),
+]
+FAQ_HOME = FAQ_LASER[:4] + [
+ ('איך קובעים תור?', 'הכי פשוט בוואטסאפ. כתבי לי מה מעניין אותך ומתי נוח לך, ואחזור אלייך עם מועד. הקליניקה ברחוב ענת גוב בקריית אונו, פתוחה א׳ עד ה׳ 09:00 עד 20:00 ובשישי עד 14:00.')]
+FAQ_BODYFX = [
+ ('איך מרגיש טיפול BodyFX?', 'רוב המטופלות מתארות תחושה של חום נעים באזור המטופל. אין צורך בהרדמה.'),
+ ('כמה טיפולים צריך?', 'בדרך כלל סדרה של כ-6 טיפולים. בשיחה לפני הטיפול נבנה יחד את מה שמתאים לך ולמטרה שלך.'),
+ ('יש זמן החלמה?', 'לא. זה טיפול בלי ניתוח ובלי זמן החלמה, וחוזרים לשגרה מיד אחריו.'),
+]
+
+def esc(s):
+    return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+# ---------- building blocks ----------
+def head(page, title, desc, path, extra_ld):
+    rp = '../' if path else ''
+    robots = '<meta name="robots" content="noindex,nofollow">' if DRAFT else ''
+    lds = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in extra_ld)
+    return f'''<!doctype html>
+<html lang="he" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{title}</title>
+{robots}
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{BASE}{path}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{BASE}img/hero-laser.jpg"><meta property="og:locale" content="he_IL"><meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF6F0">
+<link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
+{FONTS}
+<link rel="stylesheet" href="{rp}site.css">
+{lds}</head>
+<body>
+'''
+
+def header(page, path, wa_text):
+    rp = '../' if path else ''
+    ribbon = f'<div class="ribbon">טיוטת אתר שהכנו במיוחד עבור אור לי · <a href="https://dlaleads.com">DLA</a></div>\n' if DRAFT else ''
+    def cur(k): return ' aria-current="page"' if k == page else ''
+    nav = ''.join(f'<li><a href="{rp}{h or "./"}"{cur(k)}>{t}</a></li>' for h, t, k in NAV)
+    dnav = ''.join(f'<li><a href="{rp}{h or "./"}"{cur(k)}>{t}<small>{NAV_SUB[k]}</small></a></li>' for h, t, k in NAV)
+    return f'''{ribbon}<header id="hdr">
+ <div class="wrap bar">
+  <a class="brand" href="{rp or "./"}" aria-label="אור לי קדוש, לעמוד הבית">
+   <img src="{rp}img/logo-dark.png" alt="" width="599" height="589">
+   <span><b>אור לי קדוש</b><small>קליניקת בוטיק | לייזר | אסתטיקה</small></span>
+  </a>
+  <nav aria-label="ניווט ראשי"><ul class="nav">{nav}</ul></nav>
+  <a class="btn solid" href="{wa(wa_text)}" target="_blank" rel="noopener">{I['wa']}<span>לתיאום תור</span></a>
+  <button class="burger" id="burger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="drawer">{I['menu']}</button>
+ </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="תפריט" aria-hidden="true" inert>
+ <div class="top"><img src="{rp}img/logo-dark.png" alt="אור לי קדוש" width="599" height="589"><button class="x" id="drawer-x" aria-label="סגירת התפריט">{I['x']}</button></div>
+ <nav aria-label="תפריט צד"><ul>{dnav}</ul></nav>
+ <div class="ctas"><a class="btn solid" href="{wa(wa_text)}" target="_blank" rel="noopener">{I['wa']}לתיאום תור בוואטסאפ</a><a class="btn line" href="tel:+972526761141">{I['tel']}052-676-1141</a></div>
+</aside>
+<main id="top">
+'''
+
+def footer(path, wa_text):
+    rp = '../' if path else ''
+    links = ''.join(f'<li><a href="{rp}{h or "./"}">{t}</a></li>' for h, t, k in NAV)
+    return f'''</main>
+<footer>
+ <div class="wrap">
+  <div class="f-grid">
+   <div class="brand"><img src="{rp}img/logo-dark.png" alt="" width="599" height="589"><span><b>אור לי קדוש</b><small>ענת גוב, קריית אונו · א׳ עד ה׳ 09:00 עד 20:00 · ו׳ עד 14:00</small></span></div>
+   <div class="f-links">
+    <a href="https://www.instagram.com/orly_kadosh/" target="_blank" rel="noopener">{I['ig']}אינסטגרם <bdi dir="ltr">@orly_kadosh</bdi></a>
+    <a href="{wa(wa_text)}" target="_blank" rel="noopener">{I['wa']}וואטסאפ</a>
+    <a href="tel:+972526761141">{I['tel']}<bdi dir="ltr">052-676-1141</bdi></a>
+   </div>
+  </div>
+  <ul class="f-nav">{links}</ul>
+  <div class="credit"><span>© אור לי קדוש</span><span>{"טיוטת אתר מאת" if DRAFT else "אתר מאת"} <a href="https://dlaleads.com">DLA</a></span></div>
+ </div>
+</footer>
+<a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
+<script src="{rp}site.js" defer></script>
+</body>
+</html>
+'''
+
+def hero(kicker, h1, lead, img, alt, wa_text, trust=True, w=768, h=1356, pos='50% 50%'):
+    tr = ''
+    if trust:
+        tr = f'''<ul class="trust" aria-label="למה לבחור בקליניקה">
+    <li>{I['star']}7 ביקורות באיזי, כולן חיוביות</li>
+    <li>{I['snow']}קירור לאורך כל הטיפול</li>
+    <li>{I['check']}בלי סדרות כובלות</li>
+   </ul>'''
+    return f'''<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <p class="kicker">{kicker}</p>
+   <h1>{h1}</h1>
+   <p class="lead">{lead}</p>
+   <div class="ctas">
+    <a class="btn solid" href="{wa(wa_text)}" target="_blank" rel="noopener">{I['wa']}לתיאום תור בוואטסאפ</a>
+    <a class="btn line" href="tel:+972526761141">{I['tel']}להתקשר</a>
+   </div>
+   {tr}
+  </div>
+  <div class="hero-pic"><div class="main"><img src="{img}" alt="{alt}" width="{w}" height="{h}" fetchpriority="high" style="object-position:{pos}"></div></div>
+ </div>
+</section>
+'''
+
+def points_ul(items):
+    return '<ul class="points">' + ''.join(f'<li class="reveal"><span class="ic">{I[ic]}</span><b>{t}</b><span>{d}</span></li>' for ic, t, d in items) + '</ul>'
+
+def why(rp, bg=''):
+    return f'''<section id="why"{bg}>
+ <div class="wrap why-grid">
+  <div class="pic reveal"><img src="{rp}img/goggles.jpg" alt="מטופלת עם משקפי מגן בזמן טיפול לייזר בבית השחי" width="768" height="1024" loading="lazy"></div>
+  <div>
+   <p class="kicker">למה אצלי</p>
+   <h2>למה דווקא אצל אור לי</h2>
+   {points_ul(WHY)}
+  </div>
+ </div>
+</section>
+'''
+
+def triton(rp, bg=' class="sand"'):
+    return f'''<section id="triton"{bg}>
+ <div class="wrap tri-grid">
+  <div>
+   <p class="kicker">המכשיר</p>
+   <h2>למה InMode Triton</h2>
+   <p class="lead" style="margin-top:14px">הלייזר בקליניקה הוא InMode Triton עם ידית DIOLAZE XL ומערכת קירור מתקדמת.</p>
+   {points_ul(TRITON)}
+  </div>
+  <div class="pic reveal"><img src="{rp}img/triton-device.jpg" alt="מכשיר הלייזר InMode Triton בחדר הטיפולים של הקליניקה" width="1050" height="1400" loading="lazy"></div>
+ </div>
+</section>
+'''
+
+def results(rp, bg=' class="aquabg"'):
+    def fig(src, w, h, cap, alt, cls='', tags=True):
+        t = '<span class="tag b" aria-hidden="true">לפני</span><span class="tag a" aria-hidden="true">אחרי</span>' if tags else ''
+        return f'<figure class="reveal{(" " + cls) if cls else ""}"><div class="im"><img src="{rp}img/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy">{t}</div><figcaption>{cap}</figcaption></figure>'
+    return f'''<section id="results"{bg}>
+ <div class="wrap">
+  <div class="res-top">
+   <div class="reveal">
+    <div class="compare" id="cmp" style="--cut:50%">
+     <img src="{rp}img/ba-before.jpg" alt="בית שחי לפני טיפולי לייזר, עם שיער כהה" width="434" height="500">
+     <img class="after" src="{rp}img/ba-after.jpg" alt="אותו בית שחי אחרי טיפולי לייזר, עור חלק" width="434" height="500">
+     <span class="tag b" aria-hidden="true">לפני</span><span class="tag a" aria-hidden="true">אחרי</span>
+     <div class="handle" aria-hidden="true"><div class="knob">{I['arrows']}</div></div>
+     <input type="range" min="0" max="100" value="50" aria-label="השוואה בין לפני לאחרי, בית שחי" id="cmpr">
+    </div>
+   </div>
+   <div class="res-copy">
+    <p class="kicker">לפני ואחרי</p>
+    <h2>תוצאות אמיתיות מהקליניקה</h2>
+    <p class="lead">הזיזי את העיגול כדי לעבור בין לפני לאחרי. ועוד תוצאות של מטופלות ומטופלים מהקליניקה למטה.</p>
+   </div>
+  </div>
+  <div class="ba">
+   {fig('ba-groin.jpg', 1320, 1195, 'מפשעה', 'מפשעה לפני טיפולי לייזר עם שיער, ואחרי עם עור חלק')}
+   {fig('ba-face.jpg', 1400, 1001, 'פנים', 'אזור הלחי לפני טיפולי לייזר עם שיער, ואחרי עם עור חלק')}
+   {fig('ba-belly.jpg', 1312, 1199, 'בטן', 'בטן לפני טיפולי לייזר עם קו שיער, ואחרי עם עור חלק')}
+   {fig('ba-legs-new.jpg', 662, 932, 'רגליים', 'רגליים לפני ואחרי טיפולי לייזר', tags=False)}
+   {fig('ba-nape.jpg', 1312, 860, 'עורף', 'עורף לפני טיפולי לייזר עם שיער, ואחרי עם עור חלק', 'wide')}
+  </div>
+  <p class="disclaimer">התוצאות משתנות מאדם לאדם, לפי סוג העור והשיער.</p>
+ </div>
+</section>
+'''
+
+def steps():
+    return '''<section class="how" aria-labelledby="how-h">
+ <div class="wrap">
+  <div class="head"><div><p class="kicker">איך זה עובד</p><h2 id="how-h">3 צעדים לעור חלק</h2></div><p class="lead">בלי התחייבות מראש. מתחילים בשיחה, ומתקדמים רק כשמרגיש לך נכון.</p></div>
+  <ol class="steps">
+   <li class="reveal"><b>כותבת לי בוואטסאפ</b><span>מספרת מה מעניין אותך ומתי נוח לך. אני עונה אישית.</span></li>
+   <li class="reveal"><b>שיחה קצרה לפני הטיפול</b><span>מה מפריע לך, איזה עור ושיער יש לך, ומה הכי נכון לעשות.</span></li>
+   <li class="reveal"><b>טיפול נעים עם קירור</b><span>על ה-Triton, עם משקפי מגן ויחס אישי. ממשיכים רק כשמתאים לך.</span></li>
+  </ol>
+ </div>
+</section>
+'''
+
+def reviews(bg=''):
+    bq = ''.join(f'<blockquote class="reveal"><p>{t}</p><cite class="who"><span class="av">{I[g]}</span><span><b><bdi>{n}</bdi></b>{d} · באיזי</span></cite></blockquote>' for g, n, d, t in REVIEWS)
+    return f'''<section id="reviews"{bg}>
+ <div class="wrap">
+  <div class="head"><div><p class="kicker">ביקורות</p><h2>מה כותבים עליי</h2></div><p class="lead">7 ביקורות בדף של אור לי לייזר באיזי, כולן חיוביות.</p></div>
+  <div class="rv">{bq}</div>
+ </div>
+</section>
+'''
+
+def faq(items, title='לפני שמגיעים', kicker='שאלות ששואלים אותי', bg=' class="gray"'):
+    out = []
+    for q, a in items:
+        body = ('<ul>' + ''.join(f'<li>{x}</li>' for x in a) + '</ul>') if isinstance(a, list) else f'<p>{a}</p>'
+        out.append(f'<details><summary>{q}<i aria-hidden="true">+</i></summary>{body}</details>')
+    return f'''<section id="faq"{bg}>
+ <div class="wrap faq-grid">
+  <div><p class="kicker">{kicker}</p><h2>{title}</h2></div>
+  <div>{''.join(out)}</div>
+ </div>
+</section>
+'''
+
+def faq_ld(items):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": (' '.join(a) if isinstance(a, list) else a)}} for q, a in items]}
+
+def band(wa_text):
+    return f'''<section class="band" aria-label="תיאום תור">
+ <div class="wrap">
+  <div><h2>מוכנה לעור חלק?</h2><p>כתבי לי בוואטסאפ, ואחזור אלייך עם מועד שנוח לך.</p></div>
+  <div class="ctas"><a class="btn solid" href="{wa(wa_text)}" target="_blank" rel="noopener">{I['wa']}לתיאום תור</a><a class="btn line" href="tel:+972526761141">{I['tel']}<bdi dir="ltr">052-676-1141</bdi></a></div>
+ </div>
+</section>
+'''
+
+def visit():
+    hrs = ''.join(f'<li><span>{a}</span><span>{b}</span></li>' for a, b in HOURS)
+    return f'''<section id="visit">
+ <div class="wrap">
+  <div class="head"><div><p class="kicker">ביקור בקליניקה</p><h2>איפה ומתי</h2></div></div>
+  <div class="visit">
+   <div><b>איפה</b><p>ענת גוב, קריית אונו<br><a href="{WAZE}" target="_blank" rel="noopener">ניווט בוויז</a></p></div>
+   <div><b>מתי</b><ul>{hrs}</ul></div>
+   <div><b>איך קובעים</b><p>בוואטסאפ או בטלפון <bdi dir="ltr">052-676-1141</bdi>. אני עונה אישית.</p></div>
+  </div>
+ </div>
+</section>
+'''
+
+def crumbs(name, path):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "אור לי קדוש", "item": BASE},
+        {"@type": "ListItem", "position": 2, "name": name, "item": BASE + path}]}
+
+def service_ld(name, desc, path):
+    return {"@context": "https://schema.org", "@type": "Service", "name": name, "description": desc, "url": BASE + path,
+            "serviceType": name, "areaServed": "קריית אונו", "provider": {"@id": BASE + "#clinic", **{k: v for k, v in BUSINESS.items() if k not in ('@id',)}}}
+
+def write(path, html):
+    d = os.path.join(ROOT, path)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(html)
+    print('wrote', os.path.join('work/orly-kadosh', path, 'index.html'), len(html))
+
+# ================= HOME =================
+def home():
+    p, rp, wt = '', '', 'היי אור לי, אשמח לקבוע תור'
+    ld = [{"@context": "https://schema.org", **BUSINESS, "makesOffer": [
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "url": BASE + u}} for n, u in
+        [('הסרת שיער בלייזר לנשים ולגברים', 'laser/'), ('BodyFX מיצוק ושיפור מראה הצלוליט', 'bodyfx/'), ('פדיקור רפואי, מניקור ולק ג׳ל', 'nails-pedicure/')]]},
+        faq_ld(FAQ_HOME)]
+    h = head('home', 'אור לי קדוש | קליניקת בוטיק ללייזר ואסתטיקה בקריית אונו',
+             'קליניקת בוטיק ללייזר ואסתטיקה בקריית אונו. הסרת שיער בלייזר InMode Triton עם קירור, BodyFX, פדיקור רפואי ולק ג׳ל. יחס אישי ושקיפות מלאה במחיר.', p, ld)
+    h += header('home', p, wt)
+    h += hero('קליניקת בוטיק · לייזר · אסתטיקה מתקדמת · קריית אונו', 'עור חלק, <em>מהטיפול הראשון.</em>',
+              'הסרת שיער בלייזר לנשים ולגברים על InMode Triton עם מערכת קירור. יחס אישי מהרגע שנכנסת, ובלי סדרות כובלות.',
+              'img/hero-laser.jpg', 'מטופלת עם משקפי מגן בזמן טיפול לייזר בבית השחי בקליניקה של אור לי', wt, pos='50% 18%')
+    h += f'''<section id="vision" class="sand">
+ <div class="wrap vision-grid">
+  <div class="pic reveal"><img src="img/orly-vision.jpg" alt="אור לי קדוש מחזיקה את ידית הלייזר בקליניקה" width="1050" height="1400" loading="lazy"></div>
+  <div class="reveal">
+   <p class="kicker">החזון שלי</p>
+   <p class="vq">אני מאמינה שכל אחד ואחת יכולים ליהנות מעור חלק, מטופח ונעים למגע. כי עור חלק הוא לא חלום, הוא מתחיל בבחירה הנכונה!</p>
+   <p class="sign"><b>אור לי קדוש</b> · מקבלת אותך אישית, מהייעוץ ועד הטיפול האחרון</p>
+   <a class="more" href="about/">עוד עליי ←</a>
+  </div>
+ </div>
+</section>
+<section id="treatments">
+ <div class="wrap">
+  <div class="head"><div><p class="kicker">הטיפולים בקליניקה</p><h2>מה עושים אצלי</h2></div><p class="lead">כל טיפול מתחיל בשיחה קצרה: מה מפריע לך, איזה עור יש לך, ומה הכי נכון לעשות.</p></div>
+  <div class="cards">
+   <a class="card reveal" href="laser/"><div class="ph"><img src="img/smile.jpg" alt="" width="1000" height="1250" loading="lazy" style="object-position:40% 45%"></div><div class="tx"><h3>הסרת שיער בלייזר</h3><p>לנשים ולגברים, על InMode Triton עם קירור.</p><span class="go">לעמוד הלייזר ←</span></div></a>
+   <a class="card reveal" href="bodyfx/"><div class="ph word">BodyFX</div><div class="tx"><h3>מיצוק ושיפור מראה הצלוליט</h3><p>בלי ניתוח ובלי זמן החלמה.</p><span class="go">לעמוד BodyFX ←</span></div></a>
+   <a class="card reveal" href="nails-pedicure/"><div class="ph"><img src="img/clinic.jpg" alt="" width="1100" height="928" loading="lazy"></div><div class="tx"><h3>ציפורניים ופדיקור</h3><p>פדיקור רפואי, מניקור ולק ג׳ל.</p><span class="go">לעמוד הציפורניים ←</span></div></a>
+  </div>
+ </div>
+</section>
+'''
+    h += results(rp)
+    h += why(rp)
+    h += triton(rp)
+    h += steps()
+    h += reviews()
+    h += faq(FAQ_HOME)
+    h += band(wt)
+    h += footer(p, wt)
+    write(p, h)
+
+# ================= LASER =================
+def laser():
+    p, rp, wt = 'laser/', '../', 'היי אור לי, אשמח לקבוע תור להסרת שיער בלייזר'
+    desc = 'הסרת שיער בלייזר לנשים ולגברים בקריית אונו, על InMode Triton עם ידית DIOLAZE XL ומערכת קירור. מתאים לכל גווני העור, בלי סדרות כובלות.'
+    ld = [service_ld('הסרת שיער בלייזר', desc, p), faq_ld(FAQ_LASER), crumbs('הסרת שיער בלייזר', p)]
+    h = head('laser', 'הסרת שיער בלייזר בקריית אונו | InMode Triton | אור לי קדוש', desc, p, ld)
+    h += header('laser', p, wt)
+    h += hero('הסרת שיער בלייזר · נשים וגברים · קריית אונו', 'הסרת שיער בלייזר, <em>נעים וללא כאב.</em>',
+              'InMode Triton עם ידית DIOLAZE XL ומערכת קירור שמרגיעה את העור לאורך כל הטיפול. מתאים לכל גווני העור, בלי סדרות כובלות.',
+              '../img/smile.jpg', 'מטופלת מחייכת בזמן טיפול לייזר בבית השחי, עם משקפי מגן', wt, w=1000, h=1250, pos='38% 50%')
+    h += f'''<section id="areas" class="sand">
+ <div class="wrap">
+  <div class="head"><div><p class="kicker">אזורי טיפול</p><h2>לנשים ולגברים</h2></div><p class="lead">לא בטוחה אם האזור שלך מתאים? כתבי לי ונבדוק יחד.</p></div>
+  <div class="areas">
+   <div class="reveal"><h3>לנשים</h3><ul class="chiplist"><li>בית שחי</li><li>רגליים</li><li>מפשעה</li><li>פנים</li><li>בטן</li><li>עורף</li><li>ידיים</li></ul></div>
+   <div class="reveal"><h3>לגברים</h3><ul class="chiplist"><li>גב</li><li>חזה</li><li>כתפיים</li><li>זקן</li><li>עורף</li></ul></div>
+  </div>
+ </div>
+</section>
+'''
+    h += results(rp)
+    h += triton(rp, bg=' class="sand"')
+    h += steps()
+    h += faq(FAQ_LASER)
+    h += band(wt)
+    h += footer(p, wt)
+    write(p, h)
+
+# ================= BODYFX =================
+def bodyfx():
+    p, rp, wt = 'bodyfx/', '../', 'היי אור לי, אשמח לשמוע על BodyFX'
+    desc = 'BodyFX של InMode בקריית אונו: מיצוק והצרת היקפים ושיפור מראה הצלוליט, בלי ניתוח ובלי זמן החלמה. בדרך כלל סדרה של כ-6 טיפולים.'
+    ld = [service_ld('BodyFX מיצוק ושיפור מראה הצלוליט', desc, p), faq_ld(FAQ_BODYFX), crumbs('BodyFX', p)]
+    h = head('bodyfx', 'BodyFX בקריית אונו | מיצוק ושיפור מראה הצלוליט | אור לי קדוש', desc, p, ld)
+    h += header('bodyfx', p, wt)
+    h += hero('BodyFX של InMode · קריית אונו', 'מיצוק ושיפור <em>במראה הצלוליט.</em>',
+              'טיפול BodyFX של InMode, בלי ניתוח ובלי זמן החלמה. משלב גלי רדיו ופולסים של אנרגיה כדי להצר היקפים ולשפר את מראה הצלוליט.',
+              '../img/relax.jpg', 'מטופלת שוכבת רגועה על מיטת הטיפולים בקליניקה', wt, trust=False, w=1100, h=821, pos='35% 50%')
+    h += f'''<section id="how-bodyfx" class="sand">
+ <div class="wrap">
+  <div class="head"><div><p class="kicker">מה זה BodyFX</p><h2>טיפול נעים, בלי זמן החלמה</h2></div></div>
+  <ul class="points" style="grid-template-columns:repeat(3,1fr)">
+   <li class="reveal"><span class="ic">{I['waves']}</span><b>גלי רדיו ופולסים של אנרגיה</b><span>הטכנולוגיה של InMode פועלת על רקמת השומן ועל העור.</span></li>
+   <li class="reveal"><span class="ic">{I['heart']}</span><b>בלי ניתוח ובלי החלמה</b><span>תחושה של חום נעים, וחוזרים לשגרה מיד אחרי הטיפול.</span></li>
+   <li class="reveal"><span class="ic">{I['clock']}</span><b>סדרה של כ-6 טיפולים</b><span>את התוכנית המדויקת נבנה יחד בשיחה לפני הטיפול.</span></li>
+  </ul>
+ </div>
+</section>
+'''
+    h += why(rp)
+    h += faq(FAQ_BODYFX, title='שאלות על BodyFX')
+    h += band(wt)
+    h += footer(p, wt)
+    h = h.replace('<ul class="points" style="grid-template-columns:repeat(3,1fr)">', '<ul class="points three">')
+    write(p, h)
+
+# ================= NAILS / PEDICURE =================
+def nails():
+    p, rp, wt = 'nails-pedicure/', '../', 'היי אור לי, אשמח לקבוע תור לציפורניים או פדיקור'
+    desc = 'פדיקור רפואי, הסרת יבלות, מניקור ולק ג׳ל בקריית אונו, בקליניקת בוטיק שקטה ומסודרת של אור לי קדוש.'
+    ld = [service_ld('פדיקור רפואי, מניקור ולק ג׳ל', desc, p), crumbs('ציפורניים ופדיקור', p)]
+    h = head('nails', 'פדיקור רפואי, מניקור ולק ג׳ל בקריית אונו | אור לי קדוש', desc, p, ld)
+    h += header('nails', p, wt)
+    h += hero('ציפורניים ופדיקור · קריית אונו', 'כף רגל יפה <em>ומטופחת.</em>',
+              'פדיקור רפואי, הסרת יבלות, מניקור ולק ג׳ל, באותו חדר שקט ומסודר של הקליניקה, עם יחס אישי.',
+              '../img/clinic.jpg', 'חדר הטיפולים של הקליניקה בקריית אונו', wt, trust=False, w=1100, h=928, pos='50% 50%')
+    h += f'''<section id="services" class="sand">
+ <div class="wrap">
+  <div class="head"><div><p class="kicker">הטיפולים</p><h2>מה עושים אצלי</h2></div><p class="lead">רוצה לשלב כמה טיפולים בתור אחד? כתבי לי ונתאם.</p></div>
+  <ul class="svc">
+   <li class="reveal"><b>פדיקור רפואי</b><span>טיפול יסודי ומקצועי לכף הרגל.</span></li>
+   <li class="reveal"><b>הסרת יבלות</b><span>בעדינות ובהקפדה על היגיינה.</span></li>
+   <li class="reveal"><b>מניקור</b><span>ציפורניים נקיות ומטופחות.</span></li>
+   <li class="reveal"><b>לק ג׳ל</b><span>מראה מסודר שמחזיק לאורך זמן.</span></li>
+  </ul>
+ </div>
+</section>
+<section id="why-nails">
+ <div class="wrap">
+  <div class="head"><div><p class="kicker">למה אצלי</p><h2>למה דווקא אצל אור לי</h2></div></div>
+  <ul class="points">
+   <li class="reveal"><span class="ic">{I['heart']}</span><b>{WHY[2][1]}</b><span>{WHY[2][2]}</span></li>
+   <li class="reveal"><span class="ic">{I['tag']}</span><b>{WHY[3][1]}</b><span>{WHY[3][2]}</span></li>
+  </ul>
+ </div>
+</section>
+'''
+    h += reviews(bg=' class="gray"')
+    h += band(wt)
+    h += footer(p, wt)
+    write(p, h)
+
+# ================= ABOUT =================
+def about():
+    p, rp, wt = 'about/', '../', 'היי אור לי, אשמח לקבוע תור'
+    desc = 'נעים להכיר, אני אור לי קדוש. קליניקת בוטיק ללייזר ואסתטיקה בקריית אונו, עם יחס אישי מהייעוץ ועד הטיפול האחרון.'
+    ld = [{"@context": "https://schema.org", "@type": "AboutPage", "name": "אודות אור לי קדוש", "url": BASE + p, "about": {"@id": BASE + "#clinic"}},
+          {"@context": "https://schema.org", **BUSINESS}, crumbs('אודות', p)]
+    h = head('about', 'אודות | אור לי קדוש, קליניקת בוטיק ללייזר בקריית אונו', desc, p, ld)
+    h += header('about', p, wt)
+    h += f'''<section class="hero">
+ <div class="wrap vision-grid">
+  <div class="pic"><img src="../img/orly-vision.jpg" alt="אור לי קדוש מחזיקה את ידית הלייזר בקליניקה" width="1050" height="1400" fetchpriority="high"></div>
+  <div>
+   <p class="kicker">נעים להכיר</p>
+   <h1 style="font-size:clamp(36px,4.4vw,56px);margin-bottom:10px">אני אור לי קדוש</h1>
+   <p class="vq">אני מאמינה שכל אחד ואחת יכולים ליהנות מעור חלק, מטופח ונעים למגע. כי עור חלק הוא לא חלום, הוא מתחיל בבחירה הנכונה!</p>
+   <p class="lead">הקליניקה שלי בקריית אונו היא קליניקת בוטיק. מקבלת אותך אישית, מהשאלה הראשונה בוואטסאפ, דרך הייעוץ ועד הטיפול האחרון. טיפול לייזר הוא לא משהו שצריך רק לעבור ולסמן עליו וי, הוא צריך להיות חוויה שמגיעה לך.</p>
+   <div class="ctas" style="margin-top:28px"><a class="btn solid" href="{wa(wt)}" target="_blank" rel="noopener">{I['wa']}לתיאום תור בוואטסאפ</a><a class="btn line" href="https://www.instagram.com/orly_kadosh/" target="_blank" rel="noopener">{I['ig']}לאינסטגרם שלי</a></div>
+  </div>
+ </div>
+</section>
+'''
+    h += why(rp, bg=' class="sand"').replace('<section id="why" class="sand">', '<section id="why" class="sand">')
+    h += reviews()
+    h += visit().replace('<section id="visit">', '<section id="visit" class="gray">')
+    h += band(wt)
+    h += footer(p, wt)
+    write(p, h)
+
+if __name__ == '__main__':
+    home(); laser(); bodyfx(); nails(); about()
