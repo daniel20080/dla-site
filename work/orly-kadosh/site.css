@@ -272,19 +272,45 @@ footer .brand small{white-space:normal}
 @media (max-width:480px){footer .brand img{height:72px}footer .brand b{font-size:26px}}
 @media (max-width:900px){.card .ph.word{font-size:clamp(24px,7vw,40px)}}
 
-/* ===== Color options for Orly (preview with ?c=a|b|c|d) ===== */
-/* B: greige + logo aqua (like her Instagram highlight covers) */
-[data-c=b]{--cream:#F7F5F2;--sand:#E4DED5;--sand-2:#D9D2C7;--gray:#EFEDEA;--aqua:#C7DFE1;--aqua-2:#E6F0F1;--aqua-ink:#3F6B70}
-/* C: warm cream + the logo's dark ink as the accent (black & cream) */
-[data-c=c]{--cream:#FBF7F1;--sand:#EFE5D6;--sand-2:#E5D8C4;--gray:#F5F2EC;--aqua:#1E2B2B;--aqua-2:#F1EADF;--aqua-ink:#1E2B2B}
-[data-c=c] .points .ic,[data-c=c] .av{color:#fff}
-[data-c=c] .points .ic svg{color:#fff}
-[data-c=c] .band{color:#fff}[data-c=c] .band p{color:#E9E2D6}
-[data-c=c] .band .btn.solid{background:#FBF7F1;color:#1E2B2B}
-[data-c=c] .band .btn.line{color:#fff;border-color:rgba(255,255,255,.5)}
-[data-c=c] .hero-pic::before{background:var(--sand-2)}
-[data-c=c] .kicker::before{background:#B9A27E}
-[data-c=c] details[open] summary i{color:#fff}
-[data-c=c] .chiplist li{background:var(--sand)}
-/* D: very light gray + a deeper logo aqua */
-[data-c=d]{--cream:#F5F6F6;--sand:#ECE8E1;--sand-2:#E2DCD2;--gray:#EEF0F0;--aqua:#A9CDD1;--aqua-2:#DDEBEC;--aqua-ink:#2F5D62}
+/* ===== Color options for Orly (preview with ?c=a|b|c|d) — round 2, clearly different ===== */
+/* shared: avatar colors follow the palette */
+[data-c] .av svg circle:first-of-type{fill:var(--aqua)}
+[data-c] .av svg path{fill:var(--aqua-ink)}
+
+/* A: champagne gold + cream */
+[data-c=a]{--cream:#FBF7F0;--sand:#F2E8D8;--sand-2:#E9DCC6;--gray:#F7F2EA;--white:#fff;--aqua:#D8BD86;--aqua-2:#F6EEDF;--aqua-ink:#83632E;--ink:#2A231D;--ink-2:#4A3F35;--mute:#6B6055;--line:rgba(42,35,29,.13)}
+[data-c=a] .band{background:linear-gradient(120deg,#CFAF6E 0%,#EBD7AC 50%,#C49F5E 100%)}
+[data-c=a] .btn.solid:hover{background:#83632E}
+[data-c=a] .hero-pic::before{background:linear-gradient(135deg,#E9D3A4,#C9A464)}
+[data-c=a] .kicker::before{background:#C9A464}
+[data-c=a] .stars,[data-c=a] .trust svg{color:#A9843F}
+
+/* B: powder blush + nude */
+[data-c=b]{--cream:#FCF7F5;--sand:#F5E7E1;--sand-2:#ECD6CC;--gray:#FAF2EE;--white:#fff;--aqua:#E8C6BC;--aqua-2:#F8ECE8;--aqua-ink:#8D4E43;--ink:#3A2826;--ink-2:#5A4440;--mute:#7A6560;--line:rgba(58,40,38,.13)}
+[data-c=b] .band{background:linear-gradient(120deg,#EBCBC1 0%,#F6E3DC 55%,#E2B7AB 100%)}
+[data-c=b] .btn.solid:hover{background:#8D4E43}
+[data-c=b] .hero-pic::before{background:linear-gradient(135deg,#F1D5CC,#DDAA9D)}
+
+/* C: black & gold, luxury night */
+[data-c=c]{--cream:#121110;--sand:#1A1816;--sand-2:#25211D;--gray:#161413;--white:#1F1C19;--aqua:#C9A86A;--aqua-2:#2A251F;--aqua-ink:#DDBF85;--ink:#F4EEE4;--ink-2:#DCD3C6;--mute:#B3A898;--line:rgba(244,238,228,.14);color-scheme:dark}
+[data-c=c] header{background:rgba(18,17,16,.9)}
+[data-c=c] .brand img,[data-c=c] .drawer .top img{filter:invert(1) sepia(.35) saturate(1.4) hue-rotate(5deg) brightness(1.05)}
+[data-c=c] .btn.solid{background:#C9A86A;color:#121110}
+[data-c=c] .btn.solid:hover{background:#DDBF85}
+[data-c=c] .points .ic{color:#121110}
+[data-c=c] .band{background:linear-gradient(120deg,#B8954F 0%,#E6CD95 50%,#B48D45 100%);color:#121110}
+[data-c=c] .band h2{color:#121110}[data-c=c] .band p{color:#3A3127}
+[data-c=c] .band .btn.solid{background:#121110;color:#F4EEE4}
+[data-c=c] .band .btn.line{color:#121110;border-color:rgba(18,17,16,.4)}
+[data-c=c] details[open] summary i{color:#121110}
+[data-c=c] .hero-pic::before{background:linear-gradient(135deg,#E6CD95,#9C7A3C)}
+[data-c=c] .ribbon{background:#1F1C19;color:#DCD3C6}
+[data-c=c] .tag{background:rgba(18,17,16,.75)}
+[data-c=c] .card{border-color:rgba(201,168,106,.25)}
+
+/* D: her logo aqua + gold details on white */
+[data-c=d]{--cream:#FFFFFF;--sand:#EAF3F4;--sand-2:#D6E8EA;--gray:#F5F9F9;--white:#fff;--aqua:#C7DFE1;--aqua-2:#EEF6F6;--aqua-ink:#7E602A;--ink:#1E2B2B;--ink-2:#34403F;--mute:#5A6665;--line:rgba(30,43,43,.12)}
+[data-c=d] .band{background:linear-gradient(120deg,#BBD8DB 0%,#DDEDEE 55%,#B3D2D5 100%)}
+[data-c=d] .kicker::before,[data-c=d] .hero-pic::before{background:linear-gradient(135deg,#E3CB95,#B8945A)}
+[data-c=d] .points .ic{background:#C7DFE1;color:#8B6B32;box-shadow:inset 0 0 0 2px #D8BD86}
+[data-c=d] .points li,[data-c=d] .card,[data-c=d] .rv blockquote{border-color:rgba(184,148,90,.35)}
