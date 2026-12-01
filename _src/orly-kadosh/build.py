@@ -114,7 +114,7 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css?v=3011i">
+<link rel="stylesheet" href="{rp}site.css?v=0112a">
 <script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"d"}})()</script>
 {lds}</head>
 <body>
@@ -165,7 +165,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js?v=3011i" defer></script>
+<script src="{rp}site.js?v=0112a" defer></script>
 </body>
 </html>
 '''
@@ -239,20 +239,43 @@ def results(rp, bg=' class="aquabg"'):
         slide(img('ba-belly.jpg', 1312, 1199, 'בטן לפני ואחרי טיפולי לייזר'), 'בטן'),
         slide(img('ba-legs-new.jpg', 662, 932, 'רגליים לפני ואחרי טיפולי לייזר'), 'רגליים', tags=False),
         slide(img('ba-nape.jpg', 1312, 860, 'עורף לפני ואחרי טיפולי לייזר'), 'עורף'),
+        # Orly 1.12 10:11 (from her friend): another legs before/after
+        slide(img('ba-legs-2.jpg', 1148, 1048, 'שוקיים לפני ואחרי טיפולי לייזר'), 'שוקיים'),
     ]
+    return car('results', 'לפני ואחרי', 'תוצאות אמיתיות מהקליניקה', 'החליקי כדי לראות עוד תוצאות.', slides, bg,
+               'התוצאות משתנות מאדם לאדם, לפי סוג העור והשיער.')
+
+def ba_slide(rp, inner, cap, tags=True):
+    T = '<span class="tag b" aria-hidden="true">לפני</span><span class="tag a" aria-hidden="true">אחרי</span>'
+    return f'<figure class="ba-slide"><div class="im"><div class="imw">{inner}{T if tags else ""}</div></div><figcaption>{cap}</figcaption></figure>'
+
+def ba_img(rp, src, w, h, alt):
+    return f'<img src="{rp}img/{src}" alt="{alt}" width="{w}" height="{h}" decoding="async" loading="lazy">'
+
+def men_results(rp, bg=''):
+    # Orly 1.12 11:02: men's before/after (back, belly+chest). Beard line: only "before" so far -> not shown
+    duo = lambda b, a, bw, bh, aw, ah, alt: f'<div class="duo">{ba_img(rp, b, bw, bh, alt + " לפני טיפולי לייזר")}{ba_img(rp, a, aw, ah, alt + " אחרי טיפולי לייזר")}</div>'
+    slides = [
+        ba_slide(rp, duo('ba-man-back-before.jpg', 'ba-man-back-after.jpg', 526, 644, 503, 699, 'גב של גבר'), 'גב'),
+        ba_slide(rp, duo('ba-man-chest-before.jpg', 'ba-man-chest-after.jpg', 613, 896, 613, 822, 'חזה ובטן של גבר'), 'חזה ובטן'),
+    ]
+    return car('men-results', 'גם לגברים', 'תוצאות אצל גברים', 'גב, חזה ובטן. החליקו כדי לראות עוד.', slides, bg,
+               'התוצאות משתנות מאדם לאדם, לפי סוג העור והשיער.')
+
+def car(sid, kicker, title, lead, slides, bg, disc):
     n = len(slides)
-    return f'''<section id="results"{bg}>
+    return f'''<section id="{sid}"{bg}>
  <div class="wrap">
-  <div class="head"><div><p class="kicker">לפני ואחרי</p><h2>תוצאות אמיתיות מהקליניקה</h2></div><p class="lead">החליקי כדי לראות עוד תוצאות.</p></div>
+  <div class="head"><div><p class="kicker">{kicker}</p><h2>{title}</h2></div><p class="lead">{lead}</p></div>
   <div class="ba-car" data-car>
-   <div class="ba-track" tabindex="0" aria-label="תוצאות לפני ואחרי, {n} תמונות">{''.join(slides)}</div>
+   <div class="ba-track" tabindex="0" aria-label="{title}, {n} תמונות">{''.join(slides)}</div>
    <div class="ba-nav">
     <button class="ba-prev" aria-label="התמונה הקודמת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
     <span class="ba-count" aria-live="polite">1 / {n}</span>
     <button class="ba-next" aria-label="התמונה הבאה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
    </div>
   </div>
-  <p class="disclaimer">התוצאות משתנות מאדם לאדם, לפי סוג העור והשיער.</p>
+  <p class="disclaimer">{disc}</p>
  </div>
 </section>
 '''
@@ -271,11 +294,20 @@ def steps():
 '''
 
 def reviews(bg=''):
-    bq = ''.join(f'<blockquote class="reveal"><p>{t}</p><cite class="who"><span class="av">{I[g]}</span><span><b><bdi>{n}</bdi></b>{d} · באיזי</span></cite></blockquote>' for g, n, d, t in REVIEWS)
+    # Orly 1.12 10:08 (her friend): ~6 reviews as a swipe carousel, not a long scroll
+    bq = ''.join(f'<blockquote><p>{t}</p><cite class="who"><span class="av">{I[g]}</span><span><b><bdi>{n}</bdi></b>{d} · באיזי</span></cite></blockquote>' for g, n, d, t in REVIEWS)
+    n = len(REVIEWS)
     return f'''<section id="reviews"{bg}>
  <div class="wrap">
-  <div class="head"><div><p class="kicker">ביקורות</p><h2>מה כותבים עליי</h2></div><p class="lead">7 ביקורות בדף של אור לי לייזר באיזי, כולן חיוביות.</p></div>
-  <div class="rv">{bq}</div>
+  <div class="head"><div><p class="kicker">ביקורות</p><h2>מה כותבים עליי</h2></div><p class="lead">ביקורות מהדף של אור לי לייזר באיזי. החליקי כדי לקרוא עוד.</p></div>
+  <div class="ba-car rv-car" data-car>
+   <div class="ba-track rv" tabindex="0" aria-label="ביקורות, {n}">{bq}</div>
+   <div class="ba-nav">
+    <button class="ba-prev" aria-label="הביקורת הקודמת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+    <span class="ba-count" aria-live="polite">1 / {n}</span>
+    <button class="ba-next" aria-label="הביקורת הבאה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+   </div>
+  </div>
  </div>
 </section>
 '''
@@ -394,14 +426,16 @@ def laser():
     h += f'''<section id="areas" class="sand">
  <div class="wrap">
   <div class="head"><div><p class="kicker">אזורי טיפול</p><h2>לנשים ולגברים</h2></div><p class="lead">לא בטוחה אם האזור שלך מתאים? כתבי לי ונבדוק יחד.</p></div>
-  <div class="areas">
+  <div class="areas has-pic">
    <div class="reveal"><h3>לנשים</h3><ul class="chiplist"><li>בית שחי</li><li>רגליים</li><li>מפשעה</li><li>פנים</li><li>בטן</li><li>עורף</li><li>ידיים</li></ul></div>
    <div class="reveal"><h3>לגברים</h3><ul class="chiplist"><li>גב</li><li>חזה</li><li>כתפיים</li><li>זקן</li><li>עורף</li></ul></div>
+   <div class="areas-pic reveal"><img src="../img/laser-face.jpg" alt="טיפול לייזר בפנים על InMode Triton, המטופלת עם משקפי מגן" width="601" height="1182" loading="lazy"></div>
   </div>
  </div>
 </section>
 '''
     h += results(rp)
+    h += men_results(rp)
     h += triton(rp, bg=' class="sand"')
     h += steps()
     h += faq(FAQ_LASER)
@@ -430,14 +464,11 @@ def bodyfx():
  </div>
 </section>
 '''
-    h += f'''<section id="bodyfx-results" class="aquabg">
- <div class="wrap">
-  <div class="head"><div><p class="kicker">לפני ואחרי</p><h2>תוצאה של BodyFX</h2></div><p class="lead">בטן לפני ואחרי טיפולי BodyFX.</p></div>
-  <figure class="ba-single reveal"><div class="imw"><img src="../img/bodyfx-ba.jpg" alt="בטן לפני ואחרי טיפולי BodyFX" width="613" height="219" loading="lazy"><span class="tag b" aria-hidden="true">לפני</span><span class="tag a" aria-hidden="true">אחרי</span></div></figure>
-  <p class="disclaimer">התוצאות משתנות מאדם לאדם.</p>
- </div>
-</section>
-'''
+    # Orly 1.12 09:23-09:24: two more BodyFX before/after photos -> swipe carousel
+    bs = [ba_slide(rp, ba_img(rp, 'bodyfx-ba.jpg', 613, 219, 'בטן לפני ואחרי טיפולי BodyFX'), 'בטן'),
+          ba_slide(rp, ba_img(rp, 'bodyfx-ba-2.jpg', 1200, 896, 'בטן לפני ואחרי טיפולי BodyFX'), 'בטן', tags=False),
+          ba_slide(rp, ba_img(rp, 'bodyfx-ba-3.jpg', 1069, 1009, 'בטן ומותניים לפני ואחרי טיפולי BodyFX'), 'בטן ומותניים', tags=False)]
+    h += car('bodyfx-results', 'לפני ואחרי', 'תוצאות של BodyFX', 'החליקי כדי לראות עוד תוצאות.', bs, ' class="aquabg"', 'התוצאות משתנות מאדם לאדם.')
     # Orly 19:13: the 'why' block is laser content (goggles photo, Triton cooling) -> removed from BodyFX
     h += faq(FAQ_BODYFX, title='שאלות על BodyFX')
     h += band(wt, 'מוכנה להתחיל עם BodyFX?')

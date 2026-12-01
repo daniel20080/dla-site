@@ -362,3 +362,14 @@ footer .brand small{white-space:normal}
 #vision .vq{margin-inline:auto;max-width:26ch}
 #vision .vq::before{margin-inline:auto}
 #vision .kicker{justify-content:center}
+
+/* 1.12: laser photo next to treatment areas */
+.areas.has-pic{grid-template-columns:1fr 1fr .8fr;align-items:stretch}
+.areas-pic{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:320px}
+.areas-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+@media (max-width:900px){.areas.has-pic{grid-template-columns:1fr 1fr}.areas-pic{grid-column:1/-1;max-height:420px}}
+@media (max-width:760px){.areas.has-pic{grid-template-columns:1fr}}
+/* 1.12: reviews as a swipe carousel (Orly's friend) */
+.rv-car .ba-track.rv{display:flex;grid-template-columns:none}
+.rv-car .rv blockquote{flex:0 0 min(86%,420px);scroll-snap-align:center;margin:0}
+@media (min-width:1000px){.rv-car .rv blockquote{flex-basis:calc(33.333% - 11px)}}
