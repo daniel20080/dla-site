@@ -114,7 +114,7 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css?v=0112a">
+<link rel="stylesheet" href="{rp}site.css?v=0112b">
 <script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"d"}})()</script>
 {lds}</head>
 <body>
@@ -165,7 +165,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js?v=0112a" defer></script>
+<script src="{rp}site.js?v=0112b" defer></script>
 </body>
 </html>
 '''
@@ -429,7 +429,7 @@ def laser():
   <div class="areas has-pic">
    <div class="reveal"><h3>לנשים</h3><ul class="chiplist"><li>בית שחי</li><li>רגליים</li><li>מפשעה</li><li>פנים</li><li>בטן</li><li>עורף</li><li>ידיים</li></ul></div>
    <div class="reveal"><h3>לגברים</h3><ul class="chiplist"><li>גב</li><li>חזה</li><li>כתפיים</li><li>זקן</li><li>עורף</li></ul></div>
-   <div class="areas-pic reveal"><img src="../img/laser-face.jpg" alt="טיפול לייזר בפנים על InMode Triton, המטופלת עם משקפי מגן" width="601" height="1182" loading="lazy"></div>
+   <div class="areas-pic reveal"><img src="../img/laser-face.jpg" alt="טיפול לייזר בפנים על InMode Triton, המטופלת עם משקפי מגן" width="601" height="1080" loading="lazy"></div>
   </div>
  </div>
 </section>
