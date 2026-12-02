@@ -124,7 +124,7 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css?v=0212l">
+<link rel="stylesheet" href="{rp}site.css?v=0212m">
 <script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"d"}})()</script>
 {lds}</head>
 <body>
@@ -175,7 +175,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js?v=0212l" defer></script>
+<script src="{rp}site.js?v=0212m" defer></script>
 </body>
 </html>
 '''
@@ -490,9 +490,9 @@ def bodyfx():
 '''
     # Orly 1.12 09:23-09:24: two more BodyFX before/after photos -> swipe carousel
     # Orly 2.12 20:27: these 3 replace the older photos, InMode sliders stay
-    bs = [ba_slide(rp, ba_img(rp, 'bodyfx-new-3.jpg', 1254, 533, 'בטן לפני ואחרי טיפולי BodyFX'), 'בטן'),
-          ba_slide(rp, ba_img(rp, 'bodyfx-new-1.jpg', 1254, 531, 'בטן לפני ואחרי טיפולי BodyFX'), 'בטן'),
-          ba_slide(rp, ba_img(rp, 'bodyfx-new-2.jpg', 1254, 448, 'בטן לפני ואחרי טיפולי BodyFX'), 'בטן'),
+    bs = [ba_slide(rp, ba_img(rp, 'bodyfx-new-3.jpg', 1568, 666, 'בטן לפני ואחרי טיפולי BodyFX'), 'בטן'),
+          ba_slide(rp, ba_img(rp, 'bodyfx-new-1.jpg', 1568, 664, 'בטן לפני ואחרי טיפולי BodyFX'), 'בטן'),
+          ba_slide(rp, ba_img(rp, 'bodyfx-new-2.jpg', 1024, 365, 'בטן לפני ואחרי טיפולי BodyFX'), 'בטן'),
           # Orly 2.12 13:10 + 15:40: InMode's own before/after photos -> compare sliders with credit
           cmp_slide(rp, 'bodyfx-cmp1-before.jpg', 'bodyfx-cmp1-after.jpg', 1120, 1050, 'בטן', 'בטן', 'גררי את החץ כדי להשוות · באדיבות InMode', 'טיפולי BodyFX'),
           cmp_slide(rp, 'bodyfx-cmp2-before.jpg', 'bodyfx-cmp2-after.jpg', 952, 1276, 'בטן ומותניים', 'בטן ומותניים', 'גררי את החץ כדי להשוות · באדיבות InMode', 'טיפולי BodyFX'),
