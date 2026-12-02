@@ -403,3 +403,13 @@ footer .brand small{white-space:normal}
 .about-tx .chiplist a{color:inherit;text-decoration:none}
 .cmp img{object-position:50% 30%}
 details p+ul{margin-top:-14px}details ul+p{margin-top:-10px}
+/* certificates (2.12) */
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.cert{margin:0;background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cert img{display:block;width:100%;height:auto;background:#f4f4f4}
+.cert figcaption{padding:14px 18px 16px}
+.cert b{display:block;font-family:var(--serif);font-weight:500;font-size:19px;line-height:1.35}
+.cert span{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+.cert small{display:block;color:var(--mute);font-size:14px;margin-top:6px;font-style:italic}
+@media (max-width:860px){.certs{grid-template-columns:1fr}}
+#bodyfx-results .ba-slide{align-self:flex-start}

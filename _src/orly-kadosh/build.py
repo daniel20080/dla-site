@@ -124,7 +124,7 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css?v=0212j">
+<link rel="stylesheet" href="{rp}site.css?v=0212l">
 <script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"d"}})()</script>
 {lds}</head>
 <body>
@@ -175,7 +175,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js?v=0212j" defer></script>
+<script src="{rp}site.js?v=0212l" defer></script>
 </body>
 </html>
 '''
@@ -422,7 +422,7 @@ def home():
   <div class="cards">
    <a class="card reveal" href="laser/"><div class="ph"><img src="img/smile.jpg" alt="" width="1000" height="1250" loading="lazy" style="object-position:40% 45%"></div><div class="tx"><h3>הסרת שיער בלייזר</h3><p>לנשים ולגברים, על InMode Triton עם קירור.</p><span class="go">לעמוד הלייזר ←</span></div></a>
    <a class="card reveal" href="bodyfx/"><div class="ph"><img src="img/bodyfx-hero.jpg" alt="" width="769" height="1305" loading="lazy" style="object-position:50% 45%"></div><div class="tx"><h3>מיצוק ושיפור מראה הצלוליט</h3><p>עיצוב וחיטוב הגוף בטכנולוגיה של InMode.</p><span class="go">לעמוד BodyFX ←</span></div></a>
-   <a class="card reveal" href="pedicure/"><div class="ph"><img src="img/clinic.jpg" alt="" width="1100" height="928" loading="lazy"></div><div class="tx"><h3>פדיקור מקצועי</h3><p>טיפול מקצועי ויסודי בכף הרגל.</p><span class="go">לעמוד הפדיקור ←</span></div></a>
+   <a class="card reveal" href="pedicure/"><div class="ph"><img src="img/pedicure-hero.jpg" alt="" width="1400" height="783" loading="lazy" style="object-position:55% 60%"></div><div class="tx"><h3>פדיקור מקצועי</h3><p>טיפול מקצועי ויסודי בכף הרגל.</p><span class="go">לעמוד הפדיקור ←</span></div></a>
   </div>
  </div>
 </section>
@@ -489,9 +489,10 @@ def bodyfx():
 </section>
 '''
     # Orly 1.12 09:23-09:24: two more BodyFX before/after photos -> swipe carousel
-    bs = [ba_slide(rp, ba_img(rp, 'bodyfx-ba.jpg', 613, 219, 'בטן לפני ואחרי טיפולי BodyFX'), 'בטן'),
-          ba_slide(rp, ba_img(rp, 'bodyfx-ba-2.jpg', 1200, 896, 'בטן לפני ואחרי טיפולי BodyFX'), 'בטן', tags=False),
-          ba_slide(rp, ba_img(rp, 'bodyfx-ba-3.jpg', 1069, 1009, 'בטן ומותניים לפני ואחרי טיפולי BodyFX'), 'בטן ומותניים', tags=False),
+    # Orly 2.12 20:27: these 3 replace the older photos, InMode sliders stay
+    bs = [ba_slide(rp, ba_img(rp, 'bodyfx-new-3.jpg', 1254, 533, 'בטן לפני ואחרי טיפולי BodyFX'), 'בטן'),
+          ba_slide(rp, ba_img(rp, 'bodyfx-new-1.jpg', 1254, 531, 'בטן לפני ואחרי טיפולי BodyFX'), 'בטן'),
+          ba_slide(rp, ba_img(rp, 'bodyfx-new-2.jpg', 1254, 448, 'בטן לפני ואחרי טיפולי BodyFX'), 'בטן'),
           # Orly 2.12 13:10 + 15:40: InMode's own before/after photos -> compare sliders with credit
           cmp_slide(rp, 'bodyfx-cmp1-before.jpg', 'bodyfx-cmp1-after.jpg', 1120, 1050, 'בטן', 'בטן', 'גררי את החץ כדי להשוות · באדיבות InMode', 'טיפולי BodyFX'),
           cmp_slide(rp, 'bodyfx-cmp2-before.jpg', 'bodyfx-cmp2-after.jpg', 952, 1276, 'בטן ומותניים', 'בטן ומותניים', 'גררי את החץ כדי להשוות · באדיבות InMode', 'טיפולי BodyFX'),
@@ -513,7 +514,7 @@ def nails():
     h += header('nails', p, wt)
     h += hero('פדיקור מקצועי · קריית אונו', 'כף רגל יפה <em>ומטופחת.</em>',
               'פדיקור או מיני פדיקור עם לק ג׳ל, באותו חדר שקט ומסודר של הקליניקה, עם יחס אישי והקפדה על היגיינה.',
-              '../img/clinic.jpg', 'חדר הטיפולים של הקליניקה בקריית אונו', wt, trust=False, w=1100, h=928, pos='50% 50%')
+              '../img/pedicure-hero.jpg', 'כפות רגליים מטופחות אחרי פדיקור', wt, trust=False, w=1400, h=783, pos='55% 60%')
     h += f'''<section id="services" class="sand">
  <div class="wrap">
   <div class="head"><div><p class="kicker">הטיפול</p><h2>מה כולל הפדיקור</h2></div><p class="lead">לא בטוחה מה מתאים לך? כתבי לי ונבדוק יחד.</p></div>
@@ -566,6 +567,17 @@ def about():
    </div>
    <div class="ctas" style="margin-top:28px"><a class="btn solid" href="{wa(wt)}" target="_blank" rel="noopener">{I['wa']}לתיאום תור בוואטסאפ</a><a class="btn line" href="https://www.instagram.com/orly_kadosh/" target="_blank" rel="noopener">{I['ig']}לאינסטגרם שלי</a></div>
   </div>
+ </div>
+</section>
+'''
+    certs = [('cert-inmode-2024.jpg', 1160, 845, 'הכשרה קלינית מטעם InMode', '<bdi>Diolaze · Body FX</bdi> · ראשון לציון, 25.11.2024', ''),
+             ('cert-inmode-2026.jpg', 591, 450, 'קורס רענון מטעם InMode', '<bdi>Diolaze · Lumecca</bdi> · 12.04.2026', ''),
+             ('cert-nails-2003.jpg', 1168, 850, 'טכנאית לבניית ציפורניים', '<bdi>Nail Studio</bdi> · 2003', 'הונפקה על שם המשפחה הקודם שלי, כחלון')]
+    cards = ''.join(f'<figure class="cert reveal"><img src="../img/{f}" alt="תעודת הסמכה: {t}" width="{w}" height="{hh}" loading="lazy"><figcaption><b>{t}</b><span>{d}</span>{f"<small>{n}</small>" if n else ""}</figcaption></figure>' for f, w, hh, t, d, n in certs)
+    h += f'''<section id="certs">
+ <div class="wrap">
+  <div class="head"><div><p class="kicker">הסמכות</p><h2>תעודות והסמכות</h2></div><p class="lead">הכשרות מקצועיות שעברתי, כולל הכשרות של InMode על המכשירים שבקליניקה.</p></div>
+  <div class="certs">{cards}</div>
  </div>
 </section>
 '''
