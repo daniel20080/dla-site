@@ -55,7 +55,7 @@ BUSINESS = {"@type": "BeautySalon", "@id": BASE + "#clinic", "name": "אור ל�
  "sameAs": ["https://www.instagram.com/orly_kadosh/"]}
 
 # ---------- shared content ----------
-SOLE = ('heart', 'מטפלת אחת, מהטיפול הראשון עד האחרון', 'מהטיפול הראשון עד האחרון רק אני מטפלת ומכירה את העור שלך, רואה מה עובד ומה פחות ומתאימה את הטיפול. לכל לקוח ולקוחה תהיה מטפלת קבועה אחת.')  # Orly 1.12 18:16-18:17
+SOLE = ('heart', 'רק אני מטפלת', 'מהטיפול הראשון ועד האחרון, רק אני מטפלת בך.')  # Orly 2.12 voice: only 'רק אני מטפלת', no 'מטפלת קבועה'
 WHY = [  # Orly's own text, 30.11 16:19
  ('snow', '0% כאב, 100% נוחות', 'מערכת הקירור של ה-Triton הופכת את הטיפול לרגוע ונעים.'),
  ('bolt', 'פחות טיפולים, תוצאות מהירות', 'טכנולוגיה עוצמתית שמתאימה למגוון גווני עור.'),
@@ -97,10 +97,11 @@ FAQ_LASER = [
 ]
 FAQ_HOME = FAQ_LASER[:4] + [
  ('איך קובעים תור?', 'הכי פשוט בוואטסאפ. כתבי לי מה מעניין אותך ומתי נוח לך, ואחזור אלייך עם מועד. הקליניקה ברחוב ענת גוב בקריית אונו, פתוחה א׳ עד ה׳ 09:00 עד 20:00 ובשישי עד 14:00.')]
-FAQ_BODYFX = [
- ('איך מרגיש טיפול BodyFX?', 'רוב המטופלות מתארות תחושה של חום נעים באזור המטופל. אין צורך בהרדמה.'),
- ('כמה טיפולים צריך?', 'בדרך כלל סדרה של כ-6 טיפולים. בשיחה לפני הטיפול נבנה יחד את מה שמתאים לך ולמטרה שלך.'),
- ('יש זמן החלמה?', 'לא. זה טיפול בלי ניתוח ובלי זמן החלמה, וחוזרים לשגרה מיד אחריו.'),
+FAQ_BODYFX = [  # Orly 2.12: answers only from the BodyFX brochure she photographed; never mention surgery or recovery
+ ('איך פועל הטיפול ב-BodyFX?', 'BodyFX משלב טכנולוגיות ושיטות מוכחות קלינית התורמות להשגת התוצאות הטובות ביותר בעיצוב ובחיטוב הגוף. הטיפול משלב אנרגיית גלי רדיו לחימום הרקמות העמוקות באמצעות פולסים עם אנרגיית ואקום סינרגטית, ויחד הם מעניקים את התוצאות המרביות לטווח הארוך.'),
+ ('כמה טיפולים כלולים בסדרת טיפולים?', 'מומלץ לעבור טיפול בתדירות של פעמיים בשבוע. מספר הטיפולים בסדרה עשוי להשתנות ממטופל למטופל, שכן כל סדרה נקבעת באופן אישי לכל מטופל בהתאם לגילו, למצב העור שלו ולצרכים שלו. ממוצע מספר הטיפולים הנדרש הוא כ-6 טיפולים, במשך שלושה שבועות.'),
+ ('האם הטיפול בטוח?', 'הטיפולים באנרגיית RF מועברים על ידי רצף פעימות של מיליון מחזורים בשנייה, זוהי הטכנולוגיה הבטוחה ביותר כיום בזכות בקרת טמפרטורה תמידית שמעניקה את מלוא השליטה על הטמפרטורה הרצויה. מטופלים רבים מדווחים על חוויית טיפול נעימה.'),
+ ('האם הטיפול כואב?', 'לקוחות מעידים שהטיפולים נעימים ונוחים. במהלך הטיפול תיתכן תחושה של חום, ולאחריו תיתכן אדמומיות קלה שנעלמת לאחר מספר שעות.'),
 ]
 
 def esc(s):
@@ -123,7 +124,7 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css?v=0212g">
+<link rel="stylesheet" href="{rp}site.css?v=0212h">
 <script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"d"}})()</script>
 {lds}</head>
 <body>
@@ -174,7 +175,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js?v=0212g" defer></script>
+<script src="{rp}site.js?v=0212h" defer></script>
 </body>
 </html>
 '''
@@ -186,7 +187,7 @@ def hero(kicker, h1, lead, img, alt, wa_text, trust=True, w=768, h=1356, pos='50
     <li>{I['star']}7 ביקורות באיזי, כולן חיוביות</li>
     <li>{I['snow']}קירור לאורך כל הטיפול</li>
     <li>{I['check']}בלי סדרות כובלות</li>
-    <li>{I['heart']}מטפלת אחת קבועה, רק אני</li>
+    <li>{I['heart']}רק אני מטפלת</li>
    </ul>'''
     return f'''<section class="hero">
  <div class="wrap hero-grid">
@@ -420,7 +421,7 @@ def home():
   <div class="head"><div><p class="kicker">הטיפולים בקליניקה</p><h2>מה עושים אצלי</h2></div><p class="lead">כל טיפול מתחיל בשיחה קצרה: מה מפריע לך, איזה עור יש לך, ומה הכי נכון לעשות.</p></div>
   <div class="cards">
    <a class="card reveal" href="laser/"><div class="ph"><img src="img/smile.jpg" alt="" width="1000" height="1250" loading="lazy" style="object-position:40% 45%"></div><div class="tx"><h3>הסרת שיער בלייזר</h3><p>לנשים ולגברים, על InMode Triton עם קירור.</p><span class="go">לעמוד הלייזר ←</span></div></a>
-   <a class="card reveal" href="bodyfx/"><div class="ph word">BodyFX</div><div class="tx"><h3>מיצוק ושיפור מראה הצלוליט</h3><p>בלי ניתוח ובלי זמן החלמה.</p><span class="go">לעמוד BodyFX ←</span></div></a>
+   <a class="card reveal" href="bodyfx/"><div class="ph word">BodyFX</div><div class="tx"><h3>מיצוק ושיפור מראה הצלוליט</h3><p>עיצוב וחיטוב הגוף בטכנולוגיה של InMode.</p><span class="go">לעמוד BodyFX ←</span></div></a>
    <a class="card reveal" href="pedicure/"><div class="ph"><img src="img/clinic.jpg" alt="" width="1100" height="928" loading="lazy"></div><div class="tx"><h3>פדיקור רפואי</h3><p>טיפול מקצועי ויסודי בכף הרגל.</p><span class="go">לעמוד הפדיקור ←</span></div></a>
   </div>
  </div>
@@ -445,7 +446,7 @@ def laser():
     h += header('laser', p, wt)
     h += hero('הסרת שיער בלייזר · נשים וגברים · קריית אונו', 'הסרת שיער בלייזר, <em>נעים וללא כאב.</em>',
               'InMode Triton עם ידית DIOLAZE XL ומערכת קירור שמרגיעה את העור לאורך כל הטיפול. מתאים לכל גווני העור, בלי סדרות כובלות.',
-              '../img/smile.jpg', 'מטופלת מחייכת בזמן טיפול לייזר בבית השחי, עם משקפי מגן', wt, w=1000, h=1250, pos='38% 50%')
+              '../img/laser-hero-2.jpg', 'טיפול הסרת שיער בלייזר בבטן, המטופלת עם משקפי מגן', wt, w=732, h=1305, pos='50% 30%')
     h += f'''<section id="areas" class="sand">
  <div class="wrap">
   <div class="head"><div><p class="kicker">אזורי טיפול</p><h2>לנשים ולגברים</h2></div><p class="lead">לא בטוחה אם האזור שלך מתאים? כתבי לי ונבדוק יחד.</p></div>
@@ -469,20 +470,20 @@ def laser():
 # ================= BODYFX =================
 def bodyfx():
     p, rp, wt = 'bodyfx/', '../', 'היי אור לי, אשמח לשמוע על BodyFX'
-    desc = 'BodyFX של InMode בקריית אונו: מיצוק והצרת היקפים ושיפור מראה הצלוליט, בלי ניתוח ובלי זמן החלמה. בדרך כלל סדרה של כ-6 טיפולים.'
+    desc = 'BodyFX של InMode בקריית אונו: הצרת היקפים ושיפור משמעותי במראה הצלוליט, בטיפול נעים. בממוצע כ-6 טיפולים במשך שלושה שבועות.'
     ld = [service_ld('BodyFX מיצוק ושיפור מראה הצלוליט', desc, p), faq_ld(FAQ_BODYFX), crumbs('BodyFX', p)]
     h = head('bodyfx', 'BodyFX בקריית אונו | מיצוק ושיפור מראה הצלוליט | אור לי קדוש', desc, p, ld)
     h += header('bodyfx', p, wt)
     h += hero('BodyFX של InMode · קריית אונו', 'מיצוק ושיפור <em>במראה הצלוליט.</em>',
-              'טיפול BodyFX של InMode, בלי ניתוח ובלי זמן החלמה. משלב גלי רדיו ופולסים של אנרגיה כדי להצר היקפים ולשפר את מראה הצלוליט.',
-              '../img/relax.jpg', 'מטופלת שוכבת רגועה על מיטת הטיפולים בקליניקה', wt, trust=False, w=1100, h=821, pos='35% 50%')
+              'טיפול BodyFX של InMode להצרת היקפים ולשיפור משמעותי במראה הצלוליט. משלב אנרגיית גלי רדיו ואנרגיית ואקום, בטיפול נעים ונוח.',
+              '../img/bodyfx-hero.jpg', 'מטופלת מחייכת בזמן טיפול BodyFX בבטן עם ידית InMode', wt, trust=False, w=769, h=1305, pos='50% 30%')
     h += f'''<section id="how-bodyfx" class="sand">
  <div class="wrap">
-  <div class="head"><div><p class="kicker">מה זה BodyFX</p><h2>טיפול נעים, בלי זמן החלמה</h2></div></div>
+  <div class="head"><div><p class="kicker">מה זה BodyFX</p><h2>טיפול נעים ונוח</h2></div></div>
   <ul class="points" style="grid-template-columns:repeat(3,1fr)">
-   <li class="reveal"><span class="ic">{I['waves']}</span><b>גלי רדיו ופולסים של אנרגיה</b><span>הטכנולוגיה של InMode פועלת על רקמת השומן ועל העור.</span></li>
-   <li class="reveal"><span class="ic">{I['heart']}</span><b>בלי ניתוח ובלי החלמה</b><span>תחושה של חום נעים, וחוזרים לשגרה מיד אחרי הטיפול.</span></li>
-   <li class="reveal"><span class="ic">{I['clock']}</span><b>סדרה של כ-6 טיפולים</b><span>את התוכנית המדויקת נבנה יחד בשיחה לפני הטיפול.</span></li>
+   <li class="reveal"><span class="ic">{I['waves']}</span><b>גלי רדיו ואנרגיית ואקום</b><span>חימום הרקמות העמוקות באמצעות פולסים, לתוצאות לטווח הארוך.</span></li>
+   <li class="reveal"><span class="ic">{I['heart']}</span><b>טיפול נעים ונוח</b><span>במהלך הטיפול תיתכן תחושה של חום, ולאחריו אדמומיות קלה שנעלמת תוך מספר שעות.</span></li>
+   <li class="reveal"><span class="ic">{I['clock']}</span><b>כ-6 טיפולים בממוצע</b><span>פעמיים בשבוע, במשך כשלושה שבועות. את הסדרה נתאים יחד אלייך.</span></li>
   </ul>
  </div>
 </section>
@@ -492,7 +493,7 @@ def bodyfx():
           ba_slide(rp, ba_img(rp, 'bodyfx-ba-2.jpg', 1200, 896, 'בטן לפני ואחרי טיפולי BodyFX'), 'בטן', tags=False),
           ba_slide(rp, ba_img(rp, 'bodyfx-ba-3.jpg', 1069, 1009, 'בטן ומותניים לפני ואחרי טיפולי BodyFX'), 'בטן ומותניים', tags=False),
           # Orly 2.12 13:10 + 15:40: InMode's own before/after photos -> compare sliders with credit
-          cmp_slide(rp, 'bodyfx-cmp1-before.jpg', 'bodyfx-cmp1-after.jpg', 1176, 1000, 'בטן', 'בטן', 'גררי את החץ כדי להשוות · באדיבות InMode', 'טיפולי BodyFX'),
+          cmp_slide(rp, 'bodyfx-cmp1-before.jpg', 'bodyfx-cmp1-after.jpg', 1120, 1050, 'בטן', 'בטן', 'גררי את החץ כדי להשוות · באדיבות InMode', 'טיפולי BodyFX'),
           cmp_slide(rp, 'bodyfx-cmp2-before.jpg', 'bodyfx-cmp2-after.jpg', 952, 1276, 'בטן ומותניים', 'בטן ומותניים', 'גררי את החץ כדי להשוות · באדיבות InMode', 'טיפולי BodyFX'),
           cmp_slide(rp, 'bodyfx-cmp3-before.jpg', 'bodyfx-cmp3-after.jpg', 952, 1276, 'ירכיים וישבן', 'ירכיים וישבן', 'גררי את החץ כדי להשוות · באדיבות InMode', 'טיפולי BodyFX')]
     h += car('bodyfx-results', 'לפני ואחרי', 'תוצאות של BodyFX', 'החליקי כדי לראות עוד תוצאות.', bs, ' class="aquabg"', 'התוצאות משתנות מאדם לאדם.')
@@ -517,9 +518,8 @@ def nails():
  <div class="wrap">
   <div class="head"><div><p class="kicker">הטיפול</p><h2>מה כולל הפדיקור</h2></div><p class="lead">לא בטוחה מה מתאים לך? כתבי לי ונבדוק יחד.</p></div>
   <ul class="svc">
-   <li class="reveal"><b>פדיקור רפואי</b><span>טיפול יסודי ומקצועי לכף הרגל, אפשר עם לק ג׳ל.</span></li>
-   <li class="reveal"><b>מיני פדיקור</b><span>טיפוח מהיר ומסודר לכף הרגל, אפשר עם לק ג׳ל.</span></li>
-   <li class="reveal"><b>לק ג׳ל לרגליים</b><span>מוסיפים לפדיקור או למיני פדיקור, לגימור יפה שמחזיק.</span></li>
+   <li class="reveal"><b>פדיקור מקצועי</b><span>טיפול מקיף לטיפוח כפות הרגליים, הכולל טיפול בציפורניים, הסרת עור יבש וקשה, ניקוי ועיצוב הציפורניים והענקת לחות. הטיפול מעניק לכפות הרגליים מראה נקי, מטופח ונעים, תוך הקפדה על היגיינה ומקצועיות.</span></li>
+   <li class="reveal"><b>מיני פדיקור</b><span>טיפול קצר וממוקד לטיפוח ציפורני הרגליים, הכולל קיצור, עיצוב וניקוי העור סביב הציפורניים, למראה נקי, מטופח ואסתטי.</span></li>
    <li class="reveal"><b>הסרת יבלות</b><span>בעדינות ובהקפדה על היגיינה.</span></li>
   </ul>
  </div>
@@ -561,7 +561,7 @@ def about():
     <p>בקליניקה שלי אני מציעה מגוון טיפולים המשלבים טכנולוגיות מתקדמות, מקצועיות, דיוק ויחס אישי.</p>
     <p><b>תחומי ההתמחות שלי כוללים:</b></p>
     <ul class="chiplist"><li><a href="../laser/">הסרת שיער בלייזר</a></li><li><a href="../bodyfx/">טיפולי Body לעיצוב ומיצוק הגוף</a></li><li><a href="../bodyfx/">טיפולי מיצוק ועיצוב אזורים בגוף</a></li><li><a href="../pedicure/">טיפולי פדיקור וטיפוח כף הרגל</a></li></ul>
-    <p>אני מקפידה על התאמה אישית, ליווי מקצועי, הקשבה לצרכים של כל לקוח ולקוחה ויצירת חוויית טיפול נעימה ומוקפדת. מהטיפול הראשון עד האחרון רק אני מטפלת, ולכל לקוח ולקוחה תהיה מטפלת קבועה אחת.</p>
+    <p>אני מקפידה על התאמה אישית, ליווי מקצועי, הקשבה לצרכים של כל לקוח ולקוחה ויצירת חוויית טיפול נעימה ומוקפדת. מהטיפול הראשון ועד האחרון, רק אני מטפלת.</p>
     <p>החזון שלי הוא להעניק לכל אחת ואחד מקום שבו מקצועיות, אסתטיקה, טיפוח ושירות אישי נפגשים.</p>
     <p>אני מזמינה אתכם להכיר את הקליניקה שלי וליהנות מחוויית טיפוח המותאמת בדיוק לכם.</p>
    </div>
