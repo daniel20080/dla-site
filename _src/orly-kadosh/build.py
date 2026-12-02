@@ -98,6 +98,7 @@ FAQ_LASER = [
 FAQ_HOME = FAQ_LASER[:4] + [
  ('איך קובעים תור?', 'הכי פשוט בוואטסאפ. כתבי לי מה מעניין אותך ומתי נוח לך, ואחזור אלייך עם מועד. הקליניקה ברחוב ענת גוב בקריית אונו, פתוחה א׳ עד ה׳ 09:00 עד 20:00 ובשישי עד 14:00.')]
 FAQ_BODYFX = [  # Orly 2.12: answers only from the BodyFX brochure she photographed; never mention surgery or recovery
+ ('למי מתאים טיפול BodyFX?', 'הטיפול מתאים לנשים ולגברים שרוצים להצר היקפים, לשפר משמעותית את מראה הצלוליט, להפחית מצבורי שומן לא רצויים ולמצק את העור. בשיחת ההתאמה לפני הטיפול נבדוק יחד את האזור, את מצב העור ואת המטרה שלך, ונבנה סדרה שמותאמת אישית אלייך.'),  # Orly 2.12 20:52 + 21:07 asked for it; wording built from her brochure
  ('איך פועל הטיפול ב-BodyFX?', 'BodyFX משלב טכנולוגיות ושיטות מוכחות קלינית התורמות להשגת התוצאות הטובות ביותר בעיצוב ובחיטוב הגוף. הטיפול משלב אנרגיית גלי רדיו לחימום הרקמות העמוקות באמצעות פולסים עם אנרגיית ואקום סינרגטית, ויחד הם מעניקים את התוצאות המרביות לטווח הארוך.'),
  ('כמה טיפולים כלולים בסדרת טיפולים?', 'מומלץ לעבור טיפול בתדירות של פעמיים בשבוע. מספר הטיפולים בסדרה עשוי להשתנות ממטופל למטופל, שכן כל סדרה נקבעת באופן אישי לכל מטופל בהתאם לגילו, למצב העור שלו ולצרכים שלו. ממוצע מספר הטיפולים הנדרש הוא כ-6 טיפולים, במשך שלושה שבועות.'),
  ('האם הטיפול בטוח?', 'הטיפולים באנרגיית RF מועברים על ידי רצף פעימות של מיליון מחזורים בשנייה, זוהי הטכנולוגיה הבטוחה ביותר כיום בזכות בקרת טמפרטורה תמידית שמעניקה את מלוא השליטה על הטמפרטורה הרצויה. מטופלים רבים מדווחים על חוויית טיפול נעימה.'),
@@ -124,7 +125,7 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css?v=0212m">
+<link rel="stylesheet" href="{rp}site.css?v=0212n">
 <script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"d"}})()</script>
 {lds}</head>
 <body>
@@ -175,7 +176,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js?v=0212m" defer></script>
+<script src="{rp}site.js?v=0212n" defer></script>
 </body>
 </html>
 '''
@@ -492,7 +493,6 @@ def bodyfx():
     # Orly 2.12 20:27: these 3 replace the older photos, InMode sliders stay
     bs = [ba_slide(rp, ba_img(rp, 'bodyfx-new-3.jpg', 1568, 666, 'בטן לפני ואחרי טיפולי BodyFX'), 'בטן'),
           ba_slide(rp, ba_img(rp, 'bodyfx-new-1.jpg', 1568, 664, 'בטן לפני ואחרי טיפולי BodyFX'), 'בטן'),
-          ba_slide(rp, ba_img(rp, 'bodyfx-new-2.jpg', 1024, 365, 'בטן לפני ואחרי טיפולי BodyFX'), 'בטן'),
           # Orly 2.12 13:10 + 15:40: InMode's own before/after photos -> compare sliders with credit
           cmp_slide(rp, 'bodyfx-cmp1-before.jpg', 'bodyfx-cmp1-after.jpg', 1120, 1050, 'בטן', 'בטן', 'גררי את החץ כדי להשוות · באדיבות InMode', 'טיפולי BodyFX'),
           cmp_slide(rp, 'bodyfx-cmp2-before.jpg', 'bodyfx-cmp2-after.jpg', 952, 1276, 'בטן ומותניים', 'בטן ומותניים', 'גררי את החץ כדי להשוות · באדיבות InMode', 'טיפולי BodyFX'),

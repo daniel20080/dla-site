@@ -413,3 +413,8 @@ details p+ul{margin-top:-14px}details ul+p{margin-top:-10px}
 .cert small{display:block;color:var(--mute);font-size:14px;margin-top:6px;font-style:italic}
 @media (max-width:860px){.certs{grid-template-columns:1fr}}
 #bodyfx-results .ba-slide{align-self:flex-start}
+/* Orly 2.12 21:07: floating WhatsApp button in the familiar WhatsApp green, round icon */
+[data-c=d] .fab,.fab{background:#25D366;color:#fff;border:0;width:60px;height:60px;padding:0;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+[data-c=d] .fab:hover,.fab:hover{background:#1ebe5a}
+.fab svg{width:32px;height:32px}
+.fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
