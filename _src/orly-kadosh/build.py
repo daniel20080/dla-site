@@ -120,7 +120,7 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css?v=0212a">
+<link rel="stylesheet" href="{rp}site.css?v=0212c">
 <script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"d"}})()</script>
 {lds}</head>
 <body>
@@ -171,7 +171,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js?v=0212a" defer></script>
+<script src="{rp}site.js?v=0212c" defer></script>
 </body>
 </html>
 '''
@@ -253,7 +253,7 @@ def results(rp, bg=' class="aquabg"'):
 
 def cmp_slide(rp, before, after, w, h, alt, cap, hint='גררי את החץ כדי להשוות'):
     # Orly 1.12 17:53 (her friend): photos that can't be enlarged -> before/after slider with an arrow handle
-    return (f'<figure class="ba-slide"><div class="im"><div class="cmp" data-cmp style="aspect-ratio:{w}/{h}">'
+    return (f'<figure class="ba-slide"><div class="im"><div class="cmp" data-cmp style="aspect-ratio:{max(w / h, 0.8):.3f}">'
             f'<img class="cb" src="{rp}img/{before}" alt="{alt} לפני טיפולי לייזר" width="{w}" height="{h}" decoding="async" loading="lazy">'
             f'<img class="ca" src="{rp}img/{after}" alt="{alt} אחרי טיפולי לייזר" width="{w}" height="{h}" decoding="async" loading="lazy">'
             '<span class="tag b" aria-hidden="true">לפני</span><span class="tag a" aria-hidden="true">אחרי</span>'
@@ -271,7 +271,9 @@ def men_results(rp, bg=''):
     # Orly 1.12 11:02 back + chest/belly; 17:48 beard line before + after -> compare sliders
     slides = [
         cmp_slide(rp, 'ba-man-beard-before.jpg', 'ba-man-beard-after.jpg', 533, 503, 'קו זקן של גבר', 'קו זקן', 'גררו את החץ כדי להשוות'),
-        cmp_slide(rp, 'ba-man-back-before.jpg', 'ba-man-back-after.jpg', 526, 644, 'גב של גבר', 'גב', 'גררו את החץ כדי להשוות'),
+        # Orly 2.12 09:13: two new back photos, old back pair removed ("לא ממש רואים את התוצאה")
+        ba_slide(rp, ba_img(rp, 'ba-man-back-2.jpg', 1199, 850, 'גב של גבר לפני ואחרי טיפולי לייזר'), 'גב'),
+        ba_slide(rp, ba_img(rp, 'ba-man-back-3.jpg', 1214, 691, 'גב של גבר לפני ואחרי טיפולי לייזר'), 'גב'),
         cmp_slide(rp, 'ba-man-chest-before.jpg', 'ba-man-chest-after.jpg', 613, 896, 'חזה ובטן של גבר', 'חזה ובטן', 'גררו את החץ כדי להשוות'),
     ]
     return car('men-results', 'גם לגברים', 'תוצאות אצל גברים', 'קו זקן, גב, חזה ובטן. החליקו כדי לראות עוד.', slides, bg,
