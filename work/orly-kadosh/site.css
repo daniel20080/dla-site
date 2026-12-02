@@ -418,3 +418,5 @@ details p+ul{margin-top:-14px}details ul+p{margin-top:-10px}
 [data-c=d] .fab:hover,.fab:hover{background:#1ebe5a}
 .fab svg{width:32px;height:32px}
 .fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Orly 3.12 00:13: on phone, hamburger on the right (next to where the menu opens), logo on the left */
+@media (max-width:980px){.bar{flex-direction:row-reverse}.bar .brand{flex-direction:row-reverse}}
