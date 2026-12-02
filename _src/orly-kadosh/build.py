@@ -35,7 +35,7 @@ I = {
 }
 
 NAV = [('', 'בית', 'home'), ('laser/', 'לייזר', 'laser'), ('bodyfx/', 'BodyFX', 'bodyfx'),
-       ('pedicure/', 'פדיקור רפואי', 'nails'), ('about/', 'אודות', 'about')]
+       ('pedicure/', 'פדיקור מקצועי', 'nails'), ('about/', 'אודות', 'about')]
 NAV_SUB = {'home': 'עמוד הבית', 'laser': 'הסרת שיער לנשים ולגברים', 'bodyfx': 'מיצוק ושיפור מראה הצלוליט',
            'nails': 'טיפול מקצועי בכף הרגל', 'about': 'נעים להכיר'}
 
@@ -55,7 +55,7 @@ BUSINESS = {"@type": "BeautySalon", "@id": BASE + "#clinic", "name": "אור ל�
  "sameAs": ["https://www.instagram.com/orly_kadosh/"]}
 
 # ---------- shared content ----------
-SOLE = ('heart', 'רק אני מטפלת', 'מהטיפול הראשון ועד האחרון, רק אני מטפלת בך.')  # Orly 2.12 voice: only 'רק אני מטפלת', no 'מטפלת קבועה'
+SOLE = ('check', 'רק אני מטפלת', 'מהטיפול הראשון ועד האחרון, רק אני מטפלת בך.')  # Orly 2.12 voice: only 'רק אני מטפלת', no 'מטפלת קבועה'
 WHY = [  # Orly's own text, 30.11 16:19
  ('snow', '0% כאב, 100% נוחות', 'מערכת הקירור של ה-Triton הופכת את הטיפול לרגוע ונעים.'),
  ('bolt', 'פחות טיפולים, תוצאות מהירות', 'טכנולוגיה עוצמתית שמתאימה למגוון גווני עור.'),
@@ -124,7 +124,7 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css?v=0212h">
+<link rel="stylesheet" href="{rp}site.css?v=0212j">
 <script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"d"}})()</script>
 {lds}</head>
 <body>
@@ -175,7 +175,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js?v=0212h" defer></script>
+<script src="{rp}site.js?v=0212j" defer></script>
 </body>
 </html>
 '''
@@ -184,7 +184,7 @@ def hero(kicker, h1, lead, img, alt, wa_text, trust=True, w=768, h=1356, pos='50
     tr = ''
     if trust:
         tr = f'''<ul class="trust" aria-label="למה לבחור בקליניקה">
-    <li>{I['star']}7 ביקורות באיזי, כולן חיוביות</li>
+    <li>{I['star']}ביקורות מצוינות באיזי</li>
     <li>{I['snow']}קירור לאורך כל הטיפול</li>
     <li>{I['check']}בלי סדרות כובלות</li>
     <li>{I['heart']}רק אני מטפלת</li>
@@ -215,7 +215,7 @@ def why(rp, bg=''):
   <div class="pic reveal"><img src="{rp}img/orly-treating.jpg" alt="אור לי מטפלת במטופלת עם ידית הלייזר של ה-Triton בקליניקה" width="1176" height="2042" loading="lazy" style="object-position:50% 40%"></div>
   <div>
    <p class="kicker">למה אצלי</p>
-   <h2>למה דווקא אצל אור לי</h2>
+   <h2>למה דווקא אצל אור&nbsp;לי</h2>
    {points_ul([SOLE] + WHY, wide_first=True)}
   </div>
  </div>
@@ -397,10 +397,10 @@ def home():
     p, rp, wt = '', '', 'היי אור לי, אשמח לקבוע תור'
     ld = [{"@context": "https://schema.org", **BUSINESS, "makesOffer": [
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "url": BASE + u}} for n, u in
-        [('הסרת שיער בלייזר לנשים ולגברים', 'laser/'), ('BodyFX מיצוק ושיפור מראה הצלוליט', 'bodyfx/'), ('פדיקור רפואי', 'pedicure/')]]},
+        [('הסרת שיער בלייזר לנשים ולגברים', 'laser/'), ('BodyFX מיצוק ושיפור מראה הצלוליט', 'bodyfx/'), ('פדיקור מקצועי', 'pedicure/')]]},
         faq_ld(FAQ_HOME)]
     h = head('home', 'אור לי קדוש | קליניקת בוטיק ללייזר ואסתטיקה בקריית אונו',
-             'קליניקת בוטיק ללייזר ואסתטיקה בקריית אונו. הסרת שיער בלייזר InMode Triton עם קירור, BodyFX ופדיקור רפואי. יחס אישי ושקיפות מלאה במחיר.', p, ld)
+             'קליניקת בוטיק ללייזר ואסתטיקה בקריית אונו. הסרת שיער בלייזר InMode Triton עם קירור, BodyFX ופדיקור מקצועי. יחס אישי ושקיפות מלאה במחיר.', p, ld)
     h += header('home', p, wt)
     h += hero('קליניקת בוטיק · לייזר · אסתטיקה מתקדמת · קריית אונו', 'עור חלק, <em>מהטיפול הראשון.</em>',
               'הסרת שיער בלייזר לנשים ולגברים על InMode Triton עם מערכת קירור. יחס אישי מהרגע שנכנסת, ובלי סדרות כובלות.',
@@ -421,8 +421,8 @@ def home():
   <div class="head"><div><p class="kicker">הטיפולים בקליניקה</p><h2>מה עושים אצלי</h2></div><p class="lead">כל טיפול מתחיל בשיחה קצרה: מה מפריע לך, איזה עור יש לך, ומה הכי נכון לעשות.</p></div>
   <div class="cards">
    <a class="card reveal" href="laser/"><div class="ph"><img src="img/smile.jpg" alt="" width="1000" height="1250" loading="lazy" style="object-position:40% 45%"></div><div class="tx"><h3>הסרת שיער בלייזר</h3><p>לנשים ולגברים, על InMode Triton עם קירור.</p><span class="go">לעמוד הלייזר ←</span></div></a>
-   <a class="card reveal" href="bodyfx/"><div class="ph word">BodyFX</div><div class="tx"><h3>מיצוק ושיפור מראה הצלוליט</h3><p>עיצוב וחיטוב הגוף בטכנולוגיה של InMode.</p><span class="go">לעמוד BodyFX ←</span></div></a>
-   <a class="card reveal" href="pedicure/"><div class="ph"><img src="img/clinic.jpg" alt="" width="1100" height="928" loading="lazy"></div><div class="tx"><h3>פדיקור רפואי</h3><p>טיפול מקצועי ויסודי בכף הרגל.</p><span class="go">לעמוד הפדיקור ←</span></div></a>
+   <a class="card reveal" href="bodyfx/"><div class="ph"><img src="img/bodyfx-hero.jpg" alt="" width="769" height="1305" loading="lazy" style="object-position:50% 45%"></div><div class="tx"><h3>מיצוק ושיפור מראה הצלוליט</h3><p>עיצוב וחיטוב הגוף בטכנולוגיה של InMode.</p><span class="go">לעמוד BodyFX ←</span></div></a>
+   <a class="card reveal" href="pedicure/"><div class="ph"><img src="img/clinic.jpg" alt="" width="1100" height="928" loading="lazy"></div><div class="tx"><h3>פדיקור מקצועי</h3><p>טיפול מקצועי ויסודי בכף הרגל.</p><span class="go">לעמוד הפדיקור ←</span></div></a>
   </div>
  </div>
 </section>
@@ -506,12 +506,12 @@ def bodyfx():
 
 # ================= PEDICURE (Orly 30.11 18:50: foot pedicure only) =================
 def nails():
-    p, rp, wt = 'pedicure/', '../', 'היי אור לי, אשמח לקבוע תור לפדיקור רפואי'
-    desc = 'פדיקור רפואי ומיני פדיקור עם לק ג׳ל בקריית אונו: טיפול מקצועי ויסודי בכף הרגל, בקליניקת בוטיק שקטה ומסודרת של אור לי קדוש.'
-    ld = [service_ld('פדיקור רפואי', desc, p), crumbs('פדיקור רפואי', p)]
-    h = head('nails', 'פדיקור רפואי בקריית אונו | אור לי קדוש', desc, p, ld)
+    p, rp, wt = 'pedicure/', '../', 'היי אור לי, אשמח לקבוע תור לפדיקור מקצועי'
+    desc = 'פדיקור מקצועי ומיני פדיקור עם לק ג׳ל בקריית אונו: טיפול מקצועי ויסודי בכף הרגל, בקליניקת בוטיק שקטה ומסודרת של אור לי קדוש.'
+    ld = [service_ld('פדיקור מקצועי', desc, p), crumbs('פדיקור מקצועי', p)]
+    h = head('nails', 'פדיקור מקצועי בקריית אונו | אור לי קדוש', desc, p, ld)
     h += header('nails', p, wt)
-    h += hero('פדיקור רפואי · קריית אונו', 'כף רגל יפה <em>ומטופחת.</em>',
+    h += hero('פדיקור מקצועי · קריית אונו', 'כף רגל יפה <em>ומטופחת.</em>',
               'פדיקור או מיני פדיקור עם לק ג׳ל, באותו חדר שקט ומסודר של הקליניקה, עם יחס אישי והקפדה על היגיינה.',
               '../img/clinic.jpg', 'חדר הטיפולים של הקליניקה בקריית אונו', wt, trust=False, w=1100, h=928, pos='50% 50%')
     h += f'''<section id="services" class="sand">
@@ -520,13 +520,12 @@ def nails():
   <ul class="svc">
    <li class="reveal"><b>פדיקור מקצועי</b><span>טיפול מקיף לטיפוח כפות הרגליים, הכולל טיפול בציפורניים, הסרת עור יבש וקשה, ניקוי ועיצוב הציפורניים והענקת לחות. הטיפול מעניק לכפות הרגליים מראה נקי, מטופח ונעים, תוך הקפדה על היגיינה ומקצועיות.</span></li>
    <li class="reveal"><b>מיני פדיקור</b><span>טיפול קצר וממוקד לטיפוח ציפורני הרגליים, הכולל קיצור, עיצוב וניקוי העור סביב הציפורניים, למראה נקי, מטופח ואסתטי.</span></li>
-   <li class="reveal"><b>הסרת יבלות</b><span>בעדינות ובהקפדה על היגיינה.</span></li>
   </ul>
  </div>
 </section>
 <section id="why-nails">
  <div class="wrap">
-  <div class="head"><div><p class="kicker">למה אצלי</p><h2>למה דווקא אצל אור לי</h2></div></div>
+  <div class="head"><div><p class="kicker">למה אצלי</p><h2>למה דווקא אצל אור&nbsp;לי</h2></div></div>
   <ul class="points">
    <li class="reveal wide"><span class="ic">{I['heart']}</span><b>{SOLE[1]}</b><span>{SOLE[2]}</span></li>
    <li class="reveal"><span class="ic">{I['heart']}</span><b>{WHY[2][1]}</b><span>{WHY[2][2]}</span></li>
@@ -539,7 +538,7 @@ def nails():
     h += footer(p, wt)
     write(p, h)
     # old link (already sent to Orly) forwards to the new page
-    write('nails-pedicure/', '''<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="'''+BASE+'''pedicure/"><meta http-equiv="refresh" content="0; url=../pedicure/"><script>location.replace("../pedicure/"+location.search)</script><title>פדיקור רפואי</title></head><body><a href="../pedicure/">פדיקור רפואי</a></body></html>''')
+    write('nails-pedicure/', '''<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="'''+BASE+'''pedicure/"><meta http-equiv="refresh" content="0; url=../pedicure/"><script>location.replace("../pedicure/"+location.search)</script><title>פדיקור מקצועי</title></head><body><a href="../pedicure/">פדיקור מקצועי</a></body></html>''')
 
 # ================= ABOUT =================
 def about():
