@@ -43,6 +43,25 @@
   upd();
  });
 
+
+ // before/after compare slider (arrow handle; drag the handle, tap the photo, or use arrow keys)
+ document.querySelectorAll('[data-cmp]').forEach(c=>{
+  const h=c.querySelector('.cmp-h');let cur=50;
+  const set=v=>{cur=Math.max(2,Math.min(98,v));c.style.setProperty('--pos',cur+'%');h.setAttribute('aria-valuenow',Math.round(cur))};
+  const fromX=x=>{const r=c.getBoundingClientRect();set((x-r.left)/r.width*100)};
+  h.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{h.setPointerCapture(e.pointerId)}catch(_){};c.classList.add('drag');c.dataset.used=1;
+   const mv=ev=>fromX(ev.clientX);const up=()=>{h.removeEventListener('pointermove',mv);c.classList.remove('drag')};
+   h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up,{once:true});h.addEventListener('pointercancel',up,{once:true})});
+  c.addEventListener('click',e=>{if(e.target.closest('.cmp-h'))return;c.dataset.used=1;fromX(e.clientX)});
+  h.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();c.dataset.used=1;set(cur+(e.key==='ArrowRight'?5:-5))}});
+  set(50);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+   const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();if(c.dataset.used)return;const t0=performance.now();
+    const step=t=>{if(c.dataset.used)return;const p=Math.min((t-t0)/1500,1);set(50+Math.sin(p*Math.PI*2)*16*(1-p));if(p<1)requestAnimationFrame(step);else set(50)};requestAnimationFrame(step)}},{threshold:.7});
+   o.observe(c);
+  }
+ });
+
  // reveal on scroll
  const els=document.querySelectorAll('.reveal');
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('in'));

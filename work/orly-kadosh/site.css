@@ -373,3 +373,31 @@ footer .brand small{white-space:normal}
 .rv-car .ba-track.rv{display:flex;grid-template-columns:none}
 .rv-car .rv blockquote{flex:0 0 min(86%,420px);scroll-snap-align:center;margin:0}
 @media (min-width:1000px){.rv-car .rv blockquote{flex-basis:calc(33.333% - 11px)}}
+
+/* ===== round 4 (2.12.2026) ===== */
+/* before/after images fill the whole card width */
+.ba-slide .im{flex:1 1 auto;height:auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px}
+.ba-slide .imw{display:block;width:100%;max-width:none;max-height:none}
+.ba-slide img{width:100%;height:auto;max-width:100%;max-height:min(68vh,620px);object-fit:contain;margin:0 auto}
+.ba-slide figcaption small{display:block;font-family:var(--sans,inherit);font-size:13px;color:var(--mute);font-weight:400;margin-top:2px}
+/* compare slider with an arrow handle */
+.cmp{position:relative;width:100%;max-height:min(68vh,620px);overflow:hidden;border-radius:14px;direction:ltr;--pos:50%;background:var(--aqua-2);user-select:none;-webkit-user-select:none}
+.ba-slide .cmp img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0;pointer-events:none}
+.cmp .ca{clip-path:inset(0 0 0 var(--pos))}
+.cmp .tag{z-index:2}
+.cmp-h{position:absolute;top:0;bottom:0;left:var(--pos);width:48px;margin-left:-24px;z-index:3;cursor:ew-resize;touch-action:none;outline:none}
+.cmp-h::before{content:"";position:absolute;left:23px;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.35)}
+.cmp-h .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 16px rgba(0,0,0,.25);transition:transform .2s}
+.cmp-h .knob svg{width:24px;height:24px}
+.cmp-h:focus-visible .knob{outline:2px solid var(--aqua-ink);outline-offset:3px}
+.cmp.drag .knob{transform:translate(-50%,-50%) scale(1.08)}
+/* one-therapist point spans the full row */
+.points li.wide{grid-column:1/-1}
+/* free diagnosis line in the CTA band */
+.band p.free{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:rgba(255,255,255,.6);padding:6px 14px;border-radius:999px;font-weight:600;font-size:17px;color:var(--ink)}
+.band p.free svg{width:18px;height:18px}
+/* about text */
+.about-tx p{margin:0 0 12px;line-height:1.75}
+.about-tx .lead{font-size:clamp(19px,1.6vw,22px);color:var(--ink)}
+.about-tx .chiplist{margin:4px 0 16px}
+.about-tx .chiplist a{color:inherit;text-decoration:none}
