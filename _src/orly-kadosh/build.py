@@ -123,7 +123,7 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css?v=0212d">
+<link rel="stylesheet" href="{rp}site.css?v=0212e">
 <script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"d"}})()</script>
 {lds}</head>
 <body>
@@ -174,7 +174,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js?v=0212d" defer></script>
+<script src="{rp}site.js?v=0212e" defer></script>
 </body>
 </html>
 '''
@@ -254,11 +254,11 @@ def results(rp, bg=' class="aquabg"'):
     return car('results', 'לפני ואחרי', 'תוצאות אמיתיות מהקליניקה', 'החליקי כדי לראות עוד תוצאות.', slides, bg,
                'התוצאות משתנות מאדם לאדם, לפי סוג העור והשיער.')
 
-def cmp_slide(rp, before, after, w, h, alt, cap, hint='גררי את החץ כדי להשוות'):
+def cmp_slide(rp, before, after, w, h, alt, cap, hint='גררי את החץ כדי להשוות', tx='טיפולי לייזר'):
     # Orly 1.12 17:53 (her friend): photos that can't be enlarged -> before/after slider with an arrow handle
     return (f'<figure class="ba-slide"><div class="im"><div class="cmp" data-cmp style="aspect-ratio:{max(w / h, 0.8):.3f}">'
-            f'<img class="cb" src="{rp}img/{before}" alt="{alt} לפני טיפולי לייזר" width="{w}" height="{h}" decoding="async" loading="lazy">'
-            f'<img class="ca" src="{rp}img/{after}" alt="{alt} אחרי טיפולי לייזר" width="{w}" height="{h}" decoding="async" loading="lazy">'
+            f'<img class="cb" src="{rp}img/{before}" alt="{alt} לפני {tx}" width="{w}" height="{h}" decoding="async" loading="lazy">'
+            f'<img class="ca" src="{rp}img/{after}" alt="{alt} אחרי {tx}" width="{w}" height="{h}" decoding="async" loading="lazy">'
             '<span class="tag b" aria-hidden="true">לפני</span><span class="tag a" aria-hidden="true">אחרי</span>'
             f'<div class="cmp-h" role="slider" tabindex="0" aria-label="השוואת לפני ואחרי, {cap}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">'
             f'<span class="knob">{I["arrows"]}</span></div></div></div><figcaption>{cap}<small>{hint}</small></figcaption></figure>')
@@ -490,7 +490,11 @@ def bodyfx():
     # Orly 1.12 09:23-09:24: two more BodyFX before/after photos -> swipe carousel
     bs = [ba_slide(rp, ba_img(rp, 'bodyfx-ba.jpg', 613, 219, 'בטן לפני ואחרי טיפולי BodyFX'), 'בטן'),
           ba_slide(rp, ba_img(rp, 'bodyfx-ba-2.jpg', 1200, 896, 'בטן לפני ואחרי טיפולי BodyFX'), 'בטן', tags=False),
-          ba_slide(rp, ba_img(rp, 'bodyfx-ba-3.jpg', 1069, 1009, 'בטן ומותניים לפני ואחרי טיפולי BodyFX'), 'בטן ומותניים', tags=False)]
+          ba_slide(rp, ba_img(rp, 'bodyfx-ba-3.jpg', 1069, 1009, 'בטן ומותניים לפני ואחרי טיפולי BodyFX'), 'בטן ומותניים', tags=False),
+          # Orly 2.12 13:10 + 15:40: InMode's own before/after photos -> compare sliders with credit
+          cmp_slide(rp, 'bodyfx-cmp1-before.jpg', 'bodyfx-cmp1-after.jpg', 1176, 1000, 'בטן', 'בטן', 'גררי את החץ כדי להשוות · באדיבות InMode', 'טיפולי BodyFX'),
+          cmp_slide(rp, 'bodyfx-cmp2-before.jpg', 'bodyfx-cmp2-after.jpg', 952, 1276, 'בטן ומותניים', 'בטן ומותניים', 'גררי את החץ כדי להשוות · באדיבות InMode', 'טיפולי BodyFX'),
+          cmp_slide(rp, 'bodyfx-cmp3-before.jpg', 'bodyfx-cmp3-after.jpg', 952, 1276, 'ירכיים וישבן', 'ירכיים וישבן', 'גררי את החץ כדי להשוות · באדיבות InMode', 'טיפולי BodyFX')]
     h += car('bodyfx-results', 'לפני ואחרי', 'תוצאות של BodyFX', 'החליקי כדי לראות עוד תוצאות.', bs, ' class="aquabg"', 'התוצאות משתנות מאדם לאדם.')
     # Orly 19:13: the 'why' block is laser content (goggles photo, Triton cooling) -> removed from BodyFX
     h += faq(FAQ_BODYFX, title='שאלות על BodyFX')
@@ -550,7 +554,7 @@ def about():
   <div class="pic"><img src="../img/orly-vision.jpg" alt="אור לי קדוש מחזיקה את ידית הלייזר בקליניקה" width="1050" height="1400" fetchpriority="high"></div>
   <div>
    <p class="kicker">נעים להכיר</p>
-   <h1 style="font-size:clamp(36px,4.4vw,56px);margin-bottom:10px">אני אור לי קדוש</h1>
+   <h1 style="font-size:clamp(36px,4.4vw,56px);margin-bottom:10px">אור לי קדוש</h1>
    <div class="about-tx">
     <p class="lead">נעים להכיר, אני אור לי קדוש, בעלת קליניקה לאסתטיקה, טיפוח ויופי בקריית אונו.</p>
     <p>אני מאמינה שטיפוח ואסתטיקה הם הרבה מעבר למראה החיצוני. הם דרך להרגיש טוב יותר, להתחבר לעצמנו ולחזק את הביטחון האישי.</p>
