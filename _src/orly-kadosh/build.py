@@ -123,7 +123,7 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css?v=0212e">
+<link rel="stylesheet" href="{rp}site.css?v=0212f">
 <script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"d"}})()</script>
 {lds}</head>
 <body>
@@ -174,7 +174,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js?v=0212e" defer></script>
+<script src="{rp}site.js?v=0212f" defer></script>
 </body>
 </html>
 '''
@@ -556,7 +556,7 @@ def about():
    <p class="kicker">נעים להכיר</p>
    <h1 style="font-size:clamp(36px,4.4vw,56px);margin-bottom:10px">אור לי קדוש</h1>
    <div class="about-tx">
-    <p class="lead">נעים להכיר, אני אור לי קדוש, בעלת קליניקה לאסתטיקה, טיפוח ויופי בקריית אונו.</p>
+    <p class="lead">אני בעלת קליניקה לאסתטיקה, טיפוח ויופי בקריית אונו.</p>
     <p>אני מאמינה שטיפוח ואסתטיקה הם הרבה מעבר למראה החיצוני. הם דרך להרגיש טוב יותר, להתחבר לעצמנו ולחזק את הביטחון האישי.</p>
     <p>בקליניקה שלי אני מציעה מגוון טיפולים המשלבים טכנולוגיות מתקדמות, מקצועיות, דיוק ויחס אישי.</p>
     <p><b>תחומי ההתמחות שלי כוללים:</b></p>
