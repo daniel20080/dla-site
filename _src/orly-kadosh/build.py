@@ -85,7 +85,10 @@ BEFORE_COME = ('מה עושים לפני שמגיעים לטיפול לייזר?
   'את ההנחיות המדויקות לאזור שלך תקבלי ממני בוואטסאפ לפני התור.'])
 FAQ_LASER = [
  BEFORE_COME,
- ('מתי אי אפשר לטפל בלייזר?', 'יש מצבים שבהם לא מטפלים או שמחכים קצת: בהריון, על עור שזוף טרי או אחרי כוויית שמש, באזור עם פצע, דלקת או זיהום פעיל, ובזמן נטילת תרופות שמגבירות רגישות לאור, כמו רואקוטן. לכן לפני הטיפול הראשון יש תמיד שיחת התאמה, ואם משהו לא מתאים כרגע, נחכה יחד לזמן הנכון.'),
+ ('מתי לא ניתן לבצע טיפול להסרת שיער בלייזר?', ('כדי להבטיח טיפול בטוח ויעיל, ישנם מצבים שבהם לא ניתן לבצע טיפול בלייזר או שיש צורך לדחותו:',  # Orly's own text, 2.12 12:01
+  ['במהלך היריון.', 'במקרה של שיזוף טרי או כוויות שמש.', 'כאשר קיימים פצעים פתוחים, דלקות או זיהומים באזור הטיפול.', 'במקרים של מחלות עור פעילות באזור המטופל.',
+   'בעת שימוש בתרופות מסוימות המגבירות רגישות לאור.', 'באזורי עור עם קעקועים.', 'במצבים רפואיים מסוימים המחייבים אישור רפואי.'],
+  'חשוב לי לשמור על בריאות העור שלך! לפני תחילת הטיפול מתבצעת התאמה אישית ובדיקת התאמה, כדי להבטיח טיפול מקצועי, בטוח ומותאם לצרכים שלך.')),
  ('זה כואב?', 'רוב המטופלות מתארות תחושה של חום קל. מערכת הקירור מרגיעה את העור ברציפות לאורך כל הטיפול, כך שהטיפול נעים הרבה יותר ממה שמצפים.'),
  ('אני חייבת לקנות סדרה?', 'לא. אין אצלי סדרות כובלות. באים לטיפול, רואים תוצאה, וממשיכים כשמתאים לך.'),
  ('אפשר לעשות לייזר בקיץ?', 'כן. עם הטכנולוגיה בקליניקה אפשר להמשיך גם בקיץ. בשיחה לפני הטיפול נעבור יחד על מה חשוב לשים לב אליו.'),
@@ -120,7 +123,7 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css?v=0212c">
+<link rel="stylesheet" href="{rp}site.css?v=0212d">
 <script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"d"}})()</script>
 {lds}</head>
 <body>
@@ -171,7 +174,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js?v=0212c" defer></script>
+<script src="{rp}site.js?v=0212d" defer></script>
 </body>
 </html>
 '''
@@ -332,7 +335,10 @@ def reviews(bg=''):
 def faq(items, title='לפני שמגיעים', kicker='שאלות ששואלים אותי', bg=' class="gray"'):
     out = []
     for q, a in items:
-        body = ('<ul>' + ''.join(f'<li>{x}</li>' for x in a) + '</ul>') if isinstance(a, list) else f'<p>{a}</p>'
+        if isinstance(a, tuple):
+            body = f'<p>{a[0]}</p><ul>' + ''.join(f'<li>{x}</li>' for x in a[1]) + f'</ul><p>{a[2]}</p>'
+        else:
+            body = ('<ul>' + ''.join(f'<li>{x}</li>' for x in a) + '</ul>') if isinstance(a, list) else f'<p>{a}</p>'
         out.append(f'<details><summary>{q}<i aria-hidden="true">+</i></summary>{body}</details>')
     return f'''<section id="faq"{bg}>
  <div class="wrap faq-grid">
@@ -344,7 +350,7 @@ def faq(items, title='לפני שמגיעים', kicker='שאלות ששואלי�
 
 def faq_ld(items):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": (' '.join(a) if isinstance(a, list) else a)}} for q, a in items]}
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": (' '.join([a[0]] + a[1] + [a[2]]) if isinstance(a, tuple) else ' '.join(a) if isinstance(a, list) else a)}} for q, a in items]}
 
 def band(wa_text, title='מוכנה לעור חלק?'):
     return f'''<section class="band" aria-label="תיאום תור">

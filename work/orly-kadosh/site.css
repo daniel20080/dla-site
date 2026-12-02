@@ -402,3 +402,4 @@ footer .brand small{white-space:normal}
 .about-tx .chiplist{margin:4px 0 16px}
 .about-tx .chiplist a{color:inherit;text-decoration:none}
 .cmp img{object-position:50% 30%}
+details p+ul{margin-top:-14px}details ul+p{margin-top:-10px}
