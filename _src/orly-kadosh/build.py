@@ -93,7 +93,7 @@ FAQ_LASER = [
  ('אני חייבת לקנות סדרה?', 'לא. אין אצלי סדרות כובלות. באים לטיפול, רואים תוצאה, וממשיכים כשמתאים לך.'),
  ('אפשר לעשות לייזר בקיץ?', 'כן. עם הטכנולוגיה בקליניקה אפשר להמשיך גם בקיץ. בשיחה לפני הטיפול נעבור יחד על מה חשוב לשים לב אליו.'),
  ('יש אדמומיות אחרי הטיפול?', 'אדמומיות קלה אחרי לייזר היא תגובה נורמלית ועוברת מהר. תקבלי ממני הנחיות פשוטות לטיפוח בבית.'),
- ('גם גברים מגיעים?', 'בהחלט. גב, חזה, כתפיים וזקן הם מהטיפולים הנפוצים אצלי, והטיפול בגב מהיר במיוחד.'),
+ ('גם גברים מגיעים?', 'בהחלט! הקליניקה מעניקה מגוון טיפולים לנשים ולגברים כאחד, תוך התאמת הטיפול לצרכים האישיים של כל לקוח ולקוחה, באווירה נעימה, מקצועית ודיסקרטית.'),  # Orly 2.12 16:56
 ]
 FAQ_HOME = FAQ_LASER[:4] + [
  ('איך קובעים תור?', 'הכי פשוט בוואטסאפ. כתבי לי מה מעניין אותך ומתי נוח לך, ואחזור אלייך עם מועד. הקליניקה ברחוב ענת גוב בקריית אונו, פתוחה א׳ עד ה׳ 09:00 עד 20:00 ובשישי עד 14:00.')]
@@ -123,7 +123,7 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css?v=0212f">
+<link rel="stylesheet" href="{rp}site.css?v=0212g">
 <script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"d"}})()</script>
 {lds}</head>
 <body>
@@ -174,7 +174,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js?v=0212f" defer></script>
+<script src="{rp}site.js?v=0212g" defer></script>
 </body>
 </html>
 '''
