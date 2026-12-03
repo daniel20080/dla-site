@@ -125,7 +125,7 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css?v=0312d">
+<link rel="stylesheet" href="{rp}site.css?v=0312e">
 <script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"d"}})()</script>
 {lds}</head>
 <body>
@@ -176,7 +176,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js?v=0312d" defer></script>
+<script src="{rp}site.js?v=0312e" defer></script>
 </body>
 </html>
 '''
@@ -421,7 +421,7 @@ def home():
  <div class="wrap">
   <div class="head"><div><p class="kicker">הטיפולים בקליניקה</p><h2>מה עושים אצלי</h2></div><p class="lead">כל טיפול מתחיל בשיחה קצרה: מה מפריע לך, איזה עור יש לך, ומה הכי נכון לעשות.</p></div>
   <div class="cards">
-   <a class="card reveal" href="laser/"><div class="ph"><img src="img/smile.jpg" alt="" width="1000" height="1250" loading="lazy" style="object-position:40% 45%"></div><div class="tx"><h3>הסרת שיער בלייזר</h3><p>לנשים ולגברים, על InMode Triton עם קירור.</p><span class="go">לעמוד הלייזר ←</span></div></a>
+   <a class="card reveal" href="laser/"><div class="ph"><img src="img/laser-card.jpg" alt="הסרת שיער בלייזר לנשים ולגברים עם ידית ה-InMode" width="1080" height="1350" loading="lazy" style="object-position:50% 35%"></div><div class="tx"><h3>הסרת שיער בלייזר</h3><p>לנשים ולגברים, על InMode Triton עם קירור.</p><span class="go">לעמוד הלייזר ←</span></div></a>
    <a class="card reveal" href="bodyfx/"><div class="ph"><img src="img/bodyfx-hero.jpg" alt="" width="769" height="1305" loading="lazy" style="object-position:50% 45%"></div><div class="tx"><h3>מיצוק ושיפור מראה הצלוליט</h3><p>עיצוב וחיטוב הגוף בטכנולוגיה של InMode.</p><span class="go">לעמוד BodyFX ←</span></div></a>
    <a class="card reveal" href="pedicure/"><div class="ph"><img src="img/pedicure-hero.jpg" alt="" width="1400" height="783" loading="lazy" style="object-position:55% 60%"></div><div class="tx"><h3>פדיקור מקצועי</h3><p>טיפול מקצועי ויסודי בכף הרגל.</p><span class="go">לעמוד הפדיקור ←</span></div></a>
   </div>
