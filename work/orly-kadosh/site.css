@@ -418,6 +418,8 @@ details p+ul{margin-top:-14px}details ul+p{margin-top:-10px}
 [data-c=d] .fab:hover,.fab:hover{background:#1ebe5a}
 .fab svg{width:32px;height:32px}
 .fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-/* Orly 3.12 00:13: on phone, hamburger on the right (next to where the menu opens), logo on the left */
-@media (max-width:980px){.bar{position:relative}.bar .burger{margin-inline-start:auto}.bar .brand{flex-direction:row-reverse;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}}
-@media (max-width:380px){.bar .brand img{height:40px}.bar .brand b{font-size:19px}.bar .brand small{font-size:10.5px}.bar .brand{gap:8px}}
+/* Orly 3.12 11:27: on phone, logo + name centered, hamburger on the RIGHT (RTL start, next to where the drawer opens) */
+@media (max-width:980px){.bar{position:relative}.bar .burger{margin-inline-start:0;margin-inline-end:auto}.bar .brand{flex-direction:row-reverse;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}}
+@media (max-width:480px){.bar .brand img{height:40px}.bar .brand b{font-size:19px}.bar .brand small{font-size:10.5px}.bar .brand{gap:8px}}
+@media (max-width:400px){.bar .brand b{font-size:18px}.bar .brand small{font-size:10px}.bar .brand img{height:38px}}
+@media (max-width:360px){.bar .brand small{display:none}}
