@@ -125,7 +125,7 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css?v=0312g">
+<link rel="stylesheet" href="{rp}site.css?v=0312h">
 <script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"d"}})()</script>
 {lds}</head>
 <body>
@@ -176,7 +176,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js?v=0312g" defer></script>
+<script src="{rp}site.js?v=0312h" defer></script>
 </body>
 </html>
 '''
@@ -450,7 +450,7 @@ def laser():
               '../img/laser-hero-2.jpg', 'טיפול הסרת שיער בלייזר בבטן, המטופלת עם משקפי מגן', wt, w=732, h=1305, pos='50% 30%')
     h += f'''<section id="areas" class="sand">
  <div class="wrap">
-  <div class="head"><div><p class="kicker">אזורי טיפול</p><h2>לנשים ולגברים</h2></div><p class="lead">לא בטוחה אם האזור שלך מתאים? כתבי לי ונבדוק יחד.</p></div>
+  <div class="head"><div><p class="kicker">אזורי טיפול</p><h2>לנשים ולגברים</h2></div><p class="lead">לא בטוח/ה אם האזור שלך מתאים? כיתבו לי ונבדוק יחד.</p></div>
   <div class="areas has-pic one">
    <div class="reveal"><h3>לנשים ולגברים</h3><p>טיפולי לייזר לנשים ולגברים בכל אזורי הגוף, בהתאם לאזורי הטיפול המוצעים.</p><p><b>לנשים:</b> כולל אזורים אינטימיים.</p><p><b>לגברים:</b> כולל אזור המפשעות, ללא טיפול באיברי המין.</p></div>
    <div class="areas-pic reveal"><img src="../img/laser-face.jpg" alt="טיפול לייזר בפנים על InMode Triton, המטופלת עם משקפי מגן" width="601" height="1080" loading="lazy"></div>
