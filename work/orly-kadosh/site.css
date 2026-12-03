@@ -429,3 +429,9 @@ details p+ul{margin-top:-14px}details ul+p{margin-top:-10px}
 
 /* Orly 3.12 17:36: phone number never splits across two lines */
 bdi[dir=ltr],a[href^="tel:"]{white-space:nowrap}
+
+/* Orly 3.12 17:57: one laser category for women + men (text + photo side by side) */
+.areas.has-pic.one{grid-template-columns:1.2fr 1fr;align-items:start}
+.areas.has-pic.one > .areas-pic{height:300px}
+.areas.has-pic.one p{margin-bottom:6px}
+@media (max-width:760px){.areas.has-pic.one{grid-template-columns:1fr}.areas.has-pic.one > .areas-pic{height:360px}}
