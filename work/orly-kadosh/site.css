@@ -419,4 +419,5 @@ details p+ul{margin-top:-14px}details ul+p{margin-top:-10px}
 .fab svg{width:32px;height:32px}
 .fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* Orly 3.12 00:13: on phone, hamburger on the right (next to where the menu opens), logo on the left */
-@media (max-width:980px){.bar{flex-direction:row-reverse}.bar .brand{flex-direction:row-reverse}}
+@media (max-width:980px){.bar{position:relative}.bar .burger{margin-inline-start:auto}.bar .brand{flex-direction:row-reverse;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}}
+@media (max-width:380px){.bar .brand img{height:40px}.bar .brand b{font-size:19px}.bar .brand small{font-size:10.5px}.bar .brand{gap:8px}}
