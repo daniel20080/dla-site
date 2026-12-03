@@ -100,7 +100,7 @@ FAQ_HOME = FAQ_LASER[:4] + [
 FAQ_BODYFX = [  # Orly 2.12: answers only from the BodyFX brochure she photographed; never mention surgery or recovery
  ('למי מתאים טיפול BodyFX?', 'הטיפול מתאים לנשים ולגברים שרוצים להצר היקפים, לשפר משמעותית את מראה הצלוליט, להפחית מצבורי שומן לא רצויים ולמצק את העור. בשיחת ההתאמה לפני הטיפול נבדוק יחד את האזור, את מצב העור ואת המטרה שלך, ונבנה סדרה שמותאמת אישית אלייך.'),  # Orly 2.12 20:52 + 21:07 asked for it; wording built from her brochure
  ('איך פועל הטיפול ב-BodyFX?', 'BodyFX משלב טכנולוגיות ושיטות מוכחות קלינית התורמות להשגת התוצאות הטובות ביותר בעיצוב ובחיטוב הגוף. הטיפול משלב אנרגיית גלי רדיו לחימום הרקמות העמוקות באמצעות פולסים עם אנרגיית ואקום סינרגטית, ויחד הם מעניקים את התוצאות המרביות לטווח הארוך.'),
- ('כמה טיפולים כלולים בסדרת טיפולים?', 'מומלץ לעבור טיפול בתדירות של פעמיים בשבוע. מספר הטיפולים בסדרה עשוי להשתנות ממטופל למטופל, שכן כל סדרה נקבעת באופן אישי לכל מטופל בהתאם לגילו, למצב העור שלו ולצרכים שלו. ממוצע מספר הטיפולים הנדרש הוא כ-6 טיפולים, במשך שלושה שבועות.'),
+ ('כמה טיפולים כלולים בסדרת טיפולים?', 'מומלץ לעבור טיפול פעם בשבוע. מספר הטיפולים בסדרה עשוי להשתנות ממטופל למטופל, שכן כל סדרה נקבעת באופן אישי לכל מטופל בהתאם לגילו, למצב העור שלו ולצרכים שלו. ממוצע מספר הטיפולים הנדרש הוא כ-6 טיפולים.'),
  ('האם הטיפול בטוח?', 'הטיפולים באנרגיית RF מועברים על ידי רצף פעימות של מיליון מחזורים בשנייה, זוהי הטכנולוגיה הבטוחה ביותר כיום בזכות בקרת טמפרטורה תמידית שמעניקה את מלוא השליטה על הטמפרטורה הרצויה. מטופלים רבים מדווחים על חוויית טיפול נעימה.'),
  ('האם הטיפול כואב?', 'לקוחות מעידים שהטיפולים נעימים ונוחים. במהלך הטיפול תיתכן תחושה של חום, ולאחריו תיתכן אדמומיות קלה שנעלמת לאחר מספר שעות.'),
 ]
@@ -125,7 +125,7 @@ def head(page, title, desc, path, extra_ld):
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="{rp}img/logo-dark.png">
 {FONTS}
-<link rel="stylesheet" href="{rp}site.css?v=0312e">
+<link rel="stylesheet" href="{rp}site.css?v=0312f">
 <script>(function(){{var c=new URLSearchParams(location.search).get("c");document.documentElement.dataset.c=(c&&/^[a-d]$/.test(c))?c:"d"}})()</script>
 {lds}</head>
 <body>
@@ -152,7 +152,7 @@ def header(page, path, wa_text):
 <aside class="drawer" id="drawer" aria-label="תפריט" aria-hidden="true" inert>
  <div class="top"><img src="{rp}img/logo-dark.png" alt="אור לי קדוש" width="599" height="589"><button class="x" id="drawer-x" aria-label="סגירת התפריט">{I['x']}</button></div>
  <nav aria-label="תפריט צד"><ul>{dnav}</ul></nav>
- <div class="ctas"><a class="btn solid" href="{wa(wa_text)}" target="_blank" rel="noopener">{I['wa']}לתיאום תור בוואטסאפ</a><a class="btn line" href="tel:+972526761141">{I['tel']}052-676-1141</a></div>
+ <div class="ctas"><a class="btn solid" href="{wa(wa_text)}" target="_blank" rel="noopener">{I['wa']}לתיאום תור בוואטסאפ</a><a class="btn line" href="tel:+972526761141">{I['tel']}<bdi dir="ltr">052-676-1141</bdi></a></div>
 </aside>
 <main id="top">
 '''
@@ -176,7 +176,7 @@ def footer(path, wa_text):
  </div>
 </footer>
 <a class="fab" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="לתיאום תור בוואטסאפ">{I['wa']}<span>לתיאום תור</span></a>
-<script src="{rp}site.js?v=0312e" defer></script>
+<script src="{rp}site.js?v=0312f" defer></script>
 </body>
 </html>
 '''
@@ -453,7 +453,7 @@ def laser():
   <div class="head"><div><p class="kicker">אזורי טיפול</p><h2>לנשים ולגברים</h2></div><p class="lead">לא בטוחה אם האזור שלך מתאים? כתבי לי ונבדוק יחד.</p></div>
   <div class="areas has-pic">
    <div class="reveal"><h3>לנשים</h3><ul class="chiplist"><li>בית שחי</li><li>רגליים</li><li>מפשעה</li><li>פנים</li><li>בטן</li><li>עורף</li><li>ידיים</li></ul></div>
-   <div class="reveal"><h3>לגברים</h3><ul class="chiplist"><li>גב</li><li>חזה</li><li>כתפיים</li><li>זקן</li><li>עורף</li></ul></div>
+   <div class="reveal"><h3>לגברים</h3><ul class="chiplist"><li>כל אזורי הגוף</li></ul></div>
    <div class="areas-pic reveal"><img src="../img/laser-face.jpg" alt="טיפול לייזר בפנים על InMode Triton, המטופלת עם משקפי מגן" width="601" height="1080" loading="lazy"></div>
   </div>
  </div>
@@ -471,7 +471,7 @@ def laser():
 # ================= BODYFX =================
 def bodyfx():
     p, rp, wt = 'bodyfx/', '../', 'היי אור לי, אשמח לשמוע על BodyFX'
-    desc = 'BodyFX של InMode בקריית אונו: הצרת היקפים ושיפור משמעותי במראה הצלוליט, בטיפול נעים. בממוצע כ-6 טיפולים במשך שלושה שבועות.'
+    desc = 'BodyFX של InMode בקריית אונו: הצרת היקפים ושיפור משמעותי במראה הצלוליט, בטיפול נעים. בממוצע כ-6 טיפולים, פעם בשבוע.'
     ld = [service_ld('BodyFX מיצוק ושיפור מראה הצלוליט', desc, p), faq_ld(FAQ_BODYFX), crumbs('BodyFX', p)]
     h = head('bodyfx', 'BodyFX בקריית אונו | מיצוק ושיפור מראה הצלוליט | אור לי קדוש', desc, p, ld)
     h += header('bodyfx', p, wt)
@@ -484,7 +484,7 @@ def bodyfx():
   <ul class="points" style="grid-template-columns:repeat(3,1fr)">
    <li class="reveal"><span class="ic">{I['waves']}</span><b>גלי רדיו ואנרגיית ואקום</b><span>חימום הרקמות העמוקות באמצעות פולסים, לתוצאות לטווח הארוך.</span></li>
    <li class="reveal"><span class="ic">{I['heart']}</span><b>טיפול נעים ונוח</b><span>במהלך הטיפול תיתכן תחושה של חום, ולאחריו אדמומיות קלה שנעלמת תוך מספר שעות.</span></li>
-   <li class="reveal"><span class="ic">{I['clock']}</span><b>כ-6 טיפולים בממוצע</b><span>פעמיים בשבוע, במשך כשלושה שבועות. את הסדרה נתאים יחד אלייך.</span></li>
+   <li class="reveal"><span class="ic">{I['clock']}</span><b>כ-6 טיפולים בממוצע</b><span>טיפול אחד בשבוע. את הסדרה נתאים יחד אלייך.</span></li>
   </ul>
  </div>
 </section>
@@ -521,7 +521,7 @@ def nails():
   <div class="head"><div><p class="kicker">הטיפול</p><h2>מה כולל הפדיקור</h2></div><p class="lead">לא בטוחה מה מתאים לך? כתבי לי ונבדוק יחד.</p></div>
   <ul class="svc">
    <li class="reveal"><b>פדיקור מקצועי</b><span>טיפול מקיף לטיפוח כפות הרגליים, הכולל טיפול בציפורניים, הסרת עור יבש וקשה, ניקוי ועיצוב הציפורניים והענקת לחות. הטיפול מעניק לכפות הרגליים מראה נקי, מטופח ונעים, תוך הקפדה על היגיינה ומקצועיות.</span></li>
-   <li class="reveal"><b>מיני פדיקור</b><span>טיפול קצר וממוקד לטיפוח ציפורני הרגליים, הכולל קיצור, עיצוב וניקוי העור סביב הציפורניים, למראה נקי, מטופח ואסתטי.</span></li>
+   <li class="reveal"><b>מיני פדיקור</b><span>טיפול קצר וממוקד לטיפוח ציפורני הרגליים, הכולל קיצור, עיצוב וניקוי העור סביב הציפורניים, למראה נקי, מטופח ואסתטי. אפשר לשלב לק ג׳ל.</span></li>
   </ul>
  </div>
 </section>
@@ -561,7 +561,7 @@ def about():
     <p>אני מאמינה שטיפוח ואסתטיקה הם הרבה מעבר למראה החיצוני. הם דרך להרגיש טוב יותר, להתחבר לעצמנו ולחזק את הביטחון האישי.</p>
     <p>בקליניקה שלי אני מציעה מגוון טיפולים המשלבים טכנולוגיות מתקדמות, מקצועיות, דיוק ויחס אישי.</p>
     <p><b>תחומי ההתמחות שלי כוללים:</b></p>
-    <ul class="chiplist"><li><a href="../laser/">הסרת שיער בלייזר</a></li><li><a href="../bodyfx/">טיפולי Body לעיצוב ומיצוק הגוף</a></li><li><a href="../bodyfx/">טיפולי מיצוק ועיצוב אזורים בגוף</a></li><li><a href="../pedicure/">טיפולי פדיקור וטיפוח כף הרגל</a></li></ul>
+    <ul class="chiplist"><li><a href="../laser/">הסרת שיער בלייזר</a></li><li><a href="../bodyfx/">Body: מיצוק העור, פיסול הגוף ושיפור במראה הצלוליט</a></li><li><a href="../bodyfx/">הפחתת מצבורי שומן לא רצויים</a></li><li><a href="../pedicure/">טיפולי פדיקור וטיפוח כף הרגל</a></li></ul>
     <p>אני מקפידה על התאמה אישית, ליווי מקצועי, הקשבה לצרכים של כל לקוח ולקוחה ויצירת חוויית טיפול נעימה ומוקפדת. מהטיפול הראשון ועד האחרון, רק אני מטפלת.</p>
     <p>החזון שלי הוא להעניק לכל אחת ואחד מקום שבו מקצועיות, אסתטיקה, טיפוח ושירות אישי נפגשים.</p>
     <p>אני מזמינה אתכם להכיר את הקליניקה שלי וליהנות מחוויית טיפוח המותאמת בדיוק לכם.</p>

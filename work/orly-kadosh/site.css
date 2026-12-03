@@ -426,3 +426,6 @@ details p+ul{margin-top:-14px}details ul+p{margin-top:-10px}
 
 /* Orly 3.12 16:32-16:37: phone menu = plain 3 lines, no circle; name+logo nudged a bit left of exact center */
 @media (max-width:980px){.bar .burger{border:0;background:none;width:40px;height:40px;border-radius:0}.bar .burger svg{width:26px;height:26px}.bar .brand{transform:translate(calc(-50% - 14px),-50%)}}
+
+/* Orly 3.12 17:36: phone number never splits across two lines */
+bdi[dir=ltr],a[href^="tel:"]{white-space:nowrap}
