@@ -423,3 +423,6 @@ details p+ul{margin-top:-14px}details ul+p{margin-top:-10px}
 @media (max-width:480px){.bar .brand img{height:40px}.bar .brand b{font-size:19px}.bar .brand small{font-size:10.5px}.bar .brand{gap:8px}}
 @media (max-width:400px){.bar .brand b{font-size:18px}.bar .brand small{font-size:10px}.bar .brand img{height:38px}}
 @media (max-width:360px){.bar .brand small{display:none}}
+
+/* Orly 3.12 16:32-16:37: phone menu = plain 3 lines, no circle; name+logo nudged a bit left of exact center */
+@media (max-width:980px){.bar .burger{border:0;background:none;width:40px;height:40px;border-radius:0}.bar .burger svg{width:26px;height:26px}.bar .brand{transform:translate(calc(-50% - 14px),-50%)}}
