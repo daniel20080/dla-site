@@ -39,18 +39,19 @@ NAV = [('', 'בית', 'home'), ('laser/', 'לייזר', 'laser'), ('bodyfx/', 'B
 NAV_SUB = {'home': 'עמוד הבית', 'laser': 'הסרת שיער לנשים ולגברים', 'bodyfx': 'מיצוק ושיפור מראה הצלוליט',
            'nails': 'טיפול מקצועי בכף הרגל', 'about': 'נעים להכיר'}
 
-HOURS = [('א׳ עד ה׳', '09:00 עד 20:00'), ('שישי', '09:00 עד 14:00'), ('שבת', 'סגור')]
+HOURS = [('א׳, ב׳, ד׳, ה׳', '09:00 עד 20:00'), ('שלישי', '17:00 עד 20:00'), ('שישי', '09:00 עד 14:00'), ('שבת', 'סגור')]
 WAZE = 'https://waze.com/ul?q=' + urllib.parse.quote('ענת גוב קריית אונו')
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600&display=swap" rel="stylesheet">'
 
-BUSINESS = {"@type": "BeautySalon", "@id": BASE + "#clinic", "name": "אור לי קדוש | קליניקת בוטיק ללייזר ואסתטיקה",
+BUSINESS = {"@type": "BeautySalon", "@id": BASE + "#clinic", "name": "אור לי קדוש | קליניקה להסרת שיער בלייזר",
  "url": BASE, "image": BASE + "img/hero-laser.jpg", "logo": BASE + "img/logo-dark.png",
  "telephone": "+972-52-676-1141",
  "address": {"@type": "PostalAddress", "streetAddress": "ענת גוב", "addressLocality": "קריית אונו", "addressCountry": "IL"},
  "areaServed": ["קריית אונו", "גני תקווה", "יהוד", "אור יהודה", "פתח תקווה", "רמת גן"],
  "openingHoursSpecification": [
-  {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "09:00", "closes": "20:00"},
+  {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Wednesday", "Thursday"], "opens": "09:00", "closes": "20:00"},
+  {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "17:00", "closes": "20:00"},
   {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "14:00"}],
  "sameAs": ["https://www.instagram.com/orly_kadosh/"]}
 
@@ -59,7 +60,7 @@ SOLE = ('check', 'רק אני מטפלת', 'מהטיפול הראשון ועד �
 WHY = [  # Orly's own text, 30.11 16:19
  ('snow', '0% כאב, 100% נוחות', 'מערכת הקירור של ה-Triton הופכת את הטיפול לרגוע ונעים.'),
  ('bolt', 'פחות טיפולים, תוצאות מהירות', 'טכנולוגיה עוצמתית שמתאימה למגוון גווני עור.'),
- ('heart', 'יחס אישי, לא פס ייצור', 'קליניקה בוטיקית שבה את מקבלת את כל תשומת הלב.'),
+ ('heart', 'יחס אישי, לא פס ייצור', 'קליניקה שבה את מקבלת את כל תשומת הלב.'),
  ('tag', 'שקיפות מלאה', 'המחיר שראית הוא המחיר שתשלמי. בלי כוכביות ובלי הפתעות.'),
 ]
 TRITON = [  # Orly's own text, 30.11 16:25
@@ -96,7 +97,7 @@ FAQ_LASER = [
  ('גם גברים מגיעים?', 'בהחלט! הקליניקה מעניקה מגוון טיפולים לנשים ולגברים כאחד, תוך התאמת הטיפול לצרכים האישיים של כל לקוח ולקוחה, באווירה נעימה, מקצועית ודיסקרטית.'),  # Orly 2.12 16:56
 ]
 FAQ_HOME = FAQ_LASER[:4] + [
- ('איך קובעים תור?', 'הכי פשוט בוואטסאפ. כתבי לי מה מעניין אותך ומתי נוח לך, ואחזור אלייך עם מועד. הקליניקה ברחוב ענת גוב בקריית אונו, פתוחה א׳ עד ה׳ 09:00 עד 20:00 ובשישי עד 14:00.')]
+ ('איך קובעים תור?', 'הכי פשוט בוואטסאפ. כתבי לי מה מעניין אותך ומתי נוח לך, ואחזור אלייך עם מועד. הקליניקה ברחוב ענת גוב בקריית אונו, פתוחה בימים א׳, ב׳, ד׳ ו-ה׳ 09:00 עד 20:00, בשלישי 17:00 עד 20:00 ובשישי עד 14:00.')]
 FAQ_BODYFX = [  # Orly 2.12: answers only from the BodyFX brochure she photographed; never mention surgery or recovery
  ('למי מתאים טיפול BodyFX?', 'הטיפול מתאים לנשים ולגברים שרוצים להצר היקפים, לשפר משמעותית את מראה הצלוליט, להפחית מצבורי שומן לא רצויים ולמצק את העור. בשיחת ההתאמה לפני הטיפול נבדוק יחד את האזור, את מצב העור ואת המטרה שלך, ונבנה סדרה שמותאמת אישית אלייך.'),  # Orly 2.12 20:52 + 21:07 asked for it; wording built from her brochure
  ('איך פועל הטיפול ב-BodyFX?', 'BodyFX משלב טכנולוגיות ושיטות מוכחות קלינית התורמות להשגת התוצאות הטובות ביותר בעיצוב ובחיטוב הגוף. הטיפול משלב אנרגיית גלי רדיו לחימום הרקמות העמוקות באמצעות פולסים עם אנרגיית ואקום סינרגטית, ויחד הם מעניקים את התוצאות המרביות לטווח הארוך.'),
@@ -141,7 +142,7 @@ def header(page, path, wa_text):
  <div class="wrap bar">
   <a class="brand" href="{rp or "./"}" aria-label="אור לי קדוש, לעמוד הבית">
    <img src="{rp}img/logo-dark.png" alt="" width="599" height="589">
-   <span><b>אור לי קדוש</b><small>קליניקת בוטיק | לייזר | אסתטיקה</small></span>
+   <span><b>אור לי קדוש</b><small>קליניקה להסרת שיער בלייזר</small></span>
   </a>
   <nav aria-label="ניווט ראשי"><ul class="nav">{nav}</ul></nav>
   <a class="btn solid" href="{wa(wa_text)}" target="_blank" rel="noopener">{I['wa']}<span>לתיאום תור</span></a>
@@ -164,7 +165,7 @@ def footer(path, wa_text):
 <footer>
  <div class="wrap">
   <div class="f-grid">
-   <div class="brand"><img src="{rp}img/logo-dark.png" alt="" width="599" height="589"><span><b>אור לי קדוש</b><small>ענת גוב, קריית אונו · א׳ עד ה׳ 09:00 עד 20:00 · ו׳ עד 14:00</small></span></div>
+   <div class="brand"><img src="{rp}img/logo-dark.png" alt="" width="599" height="589"><span><b>אור לי קדוש</b><small>ענת גוב, קריית אונו · א׳, ב׳, ד׳, ה׳ 09:00 עד 20:00 · ג׳ 17:00 עד 20:00 · ו׳ עד 14:00</small></span></div>
    <div class="f-links">
     <a href="https://www.instagram.com/orly_kadosh/" target="_blank" rel="noopener">{I['ig']}אינסטגרם <bdi dir="ltr">orly_kadosh</bdi></a>
     <a href="{wa(wa_text)}" target="_blank" rel="noopener">{I['wa']}וואטסאפ</a>
@@ -400,10 +401,10 @@ def home():
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "url": BASE + u}} for n, u in
         [('הסרת שיער בלייזר לנשים ולגברים', 'laser/'), ('BodyFX מיצוק ושיפור מראה הצלוליט', 'bodyfx/'), ('פדיקור מקצועי', 'pedicure/')]]},
         faq_ld(FAQ_HOME)]
-    h = head('home', 'אור לי קדוש | קליניקת בוטיק ללייזר ואסתטיקה בקריית אונו',
-             'קליניקת בוטיק ללייזר ואסתטיקה בקריית אונו. הסרת שיער בלייזר InMode Triton עם קירור, BodyFX ופדיקור מקצועי. יחס אישי ושקיפות מלאה במחיר.', p, ld)
+    h = head('home', 'הסרת שיער בלייזר בקריית אונו ואסתטיקה | אור לי קדוש',
+             'קליניקה להסרת שיער בלייזר בקריית אונו. מכשיר InMode Triton עם קירור, BodyFX ופדיקור מקצועי. יחס אישי ושקיפות מלאה במחיר.', p, ld)
     h += header('home', p, wt)
-    h += hero('קליניקת בוטיק · לייזר · אסתטיקה מתקדמת · קריית אונו', 'עור חלק, <em>מהטיפול הראשון.</em>',
+    h += hero('קליניקה להסרת שיער בלייזר · אסתטיקה מתקדמת · קריית אונו', 'עור חלק, <em>מהטיפול הראשון.</em>',
               'הסרת שיער בלייזר לנשים ולגברים על InMode Triton עם מערכת קירור. יחס אישי מהרגע שנכנסת, ובלי סדרות כובלות.',
               'img/hero-laser.jpg', 'מטופלת עם משקפי מגן בזמן טיפול לייזר בבית השחי בקליניקה של אור לי', wt, pos='50% 18%')
     h += f'''<section id="vision" class="sand">
@@ -508,7 +509,7 @@ def bodyfx():
 # ================= PEDICURE (Orly 30.11 18:50: foot pedicure only) =================
 def nails():
     p, rp, wt = 'pedicure/', '../', 'היי אור לי, אשמח לקבוע תור לפדיקור מקצועי'
-    desc = 'פדיקור מקצועי ומיני פדיקור עם לק ג׳ל בקריית אונו: טיפול מקצועי ויסודי בכף הרגל, בקליניקת בוטיק שקטה ומסודרת של אור לי קדוש.'
+    desc = 'פדיקור מקצועי ומיני פדיקור עם לק ג׳ל בקריית אונו: טיפול מקצועי ויסודי בכף הרגל, בקליניקה שקטה ומסודרת של אור לי קדוש.'
     ld = [service_ld('פדיקור מקצועי', desc, p), crumbs('פדיקור מקצועי', p)]
     h = head('nails', 'פדיקור מקצועי בקריית אונו | אור לי קדוש', desc, p, ld)
     h += header('nails', p, wt)
@@ -544,10 +545,10 @@ def nails():
 # ================= ABOUT =================
 def about():
     p, rp, wt = 'about/', '../', 'היי אור לי, אשמח לקבוע תור'
-    desc = 'נעים להכיר, אני אור לי קדוש. קליניקת בוטיק ללייזר ואסתטיקה בקריית אונו, עם יחס אישי מהייעוץ ועד הטיפול האחרון.'
+    desc = 'נעים להכיר, אני אור לי קדוש. קליניקה להסרת שיער בלייזר ואסתטיקה בקריית אונו, עם יחס אישי מהייעוץ ועד הטיפול האחרון.'
     ld = [{"@context": "https://schema.org", "@type": "AboutPage", "name": "אודות אור לי קדוש", "url": BASE + p, "about": {"@id": BASE + "#clinic"}},
           {"@context": "https://schema.org", **BUSINESS}, crumbs('אודות', p)]
-    h = head('about', 'אודות | אור לי קדוש, קליניקת בוטיק ללייזר בקריית אונו', desc, p, ld)
+    h = head('about', 'אודות | אור לי קדוש, קליניקה להסרת שיער בלייזר בקריית אונו', desc, p, ld)
     h += header('about', p, wt)
     h += f'''<section class="hero">
  <div class="wrap vision-grid">
