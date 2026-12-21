@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הצעת מחיר מהשטח</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="הצעת מחיר מהשטח">
+<meta property="og:description" content="מודדים, רואים מחיר ושולחים ללקוח הצעה עם ציור וחתימה. נסו בטלפון.">
+<meta property="og:image" content="https://dlaleads.com/work/quote-demo/og.jpg">
+<meta property="og:url" content="https://dlaleads.com/work/quote-demo/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Karantina:wght@700&family=Rubik:wght@700&display=swap">
+<style>
+/* Anthracite RAL 7016, measuring-tape yellow, daylight on white render. One daylight palette in both themes. */
+:root{color-scheme:light;--ink:#22282b;--ral:#30373b;--tape:#ffd21f;--soft:#55636a;--line:#cdd6d8;--wall:#e4eaeb;--teal:#0d6970}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.5 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:Karantina,Arial Narrow,Arial,sans-serif;font-weight:700;line-height:.95;margin:0}
+.num{font-family:Rubik,Arial,sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+h2{font-size:clamp(44px,7vw,68px)}h3{margin:0;font-size:19px;font-weight:800;line-height:1.25}p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border:0;border-radius:8px;padding:0 18px;font-weight:700;background:#fff}
+.cta{display:inline-grid;place-items:center;min-height:58px;padding:0 28px;border-radius:8px;background:var(--tape);color:#1d2224;font-weight:800;font-size:20px;text-decoration:none;border:0}
+.cta:active,button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.w{max-width:1180px;margin:auto;padding-inline:18px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5ea9d6"/><stop offset=".62" stop-color="#cfe8f1"/></linearGradient>
+<linearGradient id="wallg" x2=".4" y2="1"><stop stop-color="#f4f7f7"/><stop offset="1" stop-color="#d3dbdd"/></linearGradient>
+<linearGradient id="slat" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".45"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+<linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+<linearGradient id="grass" x2="0" y2="1"><stop stop-color="#8fb469"/><stop offset="1" stop-color="#6b9450"/></linearGradient>
+<pattern id="tiles" width="46" height="46" patternUnits="userSpaceOnUse"><rect width="46" height="46" fill="#dfe8e8"/><path d="M46 0H0V46" fill="none" stroke="#fff" stroke-width="3"/></pattern>
+<filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs></svg>
+
+<style>
+.bar{background:var(--ral);color:#fff}
+.bar .w{display:flex;align-items:center;gap:12px;min-height:66px}
+.mark{flex:none;width:42px;height:42px;display:grid;place-items:center;background:var(--tape);color:#1d2224;border-radius:6px;font:700 34px/1 Karantina,Arial}
+.bar label{flex:1;font-size:14px;color:#c4ced1;max-width:420px}
+.bar input{display:block;width:100%;background:none;border:0;border-bottom:2px dashed #7d8a90;color:#fff;font-weight:800;font-size:19px;padding:0 0 2px;border-radius:0}
+.bar input:focus{outline:0;border-color:var(--tape)}
+.bar a{margin-inline-start:auto;color:#fff;font-weight:700;white-space:nowrap}
+@media(max-width:700px){.bar a{display:none}}
+.hero{position:relative;height:min(74vh,640px);min-height:520px;overflow:hidden;background:#dfe6e7}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .w{position:relative;height:100%;pointer-events:none;padding-top:clamp(18px,4vw,44px)}
+.hero h1{font-size:clamp(50px,8.2vw,104px);max-width:9.5em;color:var(--ink)}
+.hero .w p{font-size:clamp(17px,2vw,21px);font-weight:600;max-width:23em;margin-top:8px}
+.h{cursor:nwse-resize;touch-action:none}
+@media(min-width:900px){.hero h1{max-width:5.2em}.hero .w p{max-width:17em}}
+@media(max-width:600px){.hero{height:530px;min-height:0}}
+</style>
+<header class="bar"><div class="w"><span class="mark" data-letter></span><label for="biz">כתבו כאן את שם העסק שלכם<input id="biz" autocomplete="off" maxlength="40"></label><a href="#start">כמה זה עולה</a></div></header>
+
+<section class="hero" aria-label="מדידה"><svg id="scene" role="img" aria-label="המוצר מצויר לפי המידות שנבחרו"></svg>
+<div class="w"><h1>ההצעה אצל הלקוח לפני שיצאת מהבית שלו</h1><p>גררו את העיגול הצהוב, או הזינו מידות. המחיר מתעדכן לבד.</p></div></section>
+
+<style>
+.tool{background:#fff;position:relative;z-index:2}
+.kinds{display:flex;overflow-x:auto;gap:8px;padding-block:16px;scrollbar-width:none}
+.kinds button{flex:1 0 104px;height:104px;padding:8px 6px;background:var(--wall);display:grid;place-items:center;font-size:15px;line-height:1.1}
+.kinds svg{width:70px;height:54px;display:block}
+.kinds button[aria-pressed=true]{background:var(--ral);color:#fff;box-shadow:inset 0 -6px 0 var(--tape)}
+.ctl{display:grid;gap:22px 40px;padding-block:8px 28px}
+@media(min-width:900px){.ctl{grid-template-columns:1.1fr 1fr .9fr;align-items:start}}
+.dim{display:grid;grid-template-columns:1fr 104px;gap:0 14px;align-items:center;margin-bottom:10px;font-weight:700}
+.dim input[type=number]{height:56px;border:2px solid var(--line);border-radius:8px;text-align:center;font:700 24px/1 Rubik,Arial;background:#fff;-moz-appearance:textfield}
+.dim input::-webkit-inner-spin-button{display:none}
+input[type=range]{width:100%;height:44px;accent-color:var(--ral);direction:ltr;margin:0}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
+.sw button{width:48px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 4px var(--tape),0 0 0 6px var(--ral)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.seg button{background:var(--wall);padding:0 14px}.seg button[aria-pressed=true]{background:var(--ral);color:#fff}
+.tag{background:var(--tape);border-radius:10px;padding:18px 20px}
+.tag .num{font-size:50px}.tag small{font-size:15px;font-weight:600;display:block}
+.tag .go{width:100%;background:var(--ral);color:#fff;min-height:58px;font-size:19px;margin-top:10px}
+.tag .add{width:100%;background:none;text-decoration:underline;margin-top:2px}
+.rows{list-style:none;margin:10px 0 0;padding:0;border-top:2px solid #0002}
+.rows li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #0002;font-weight:600;font-size:16px;min-height:44px}
+.rows button{background:none;padding:0 6px;text-decoration:underline;font-size:15px;min-height:44px}
+.note{font-size:15px;color:var(--soft)}
+</style>
+<section class="tool"><div class="w"><div class="kinds" id="kinds" role="group" aria-label="סוג מוצר"></div>
+<div class="ctl"><div>
+<div class="dim"><label for="w">רוחב בס"מ</label><input type="number" id="w" inputmode="numeric"><input type="range" id="wr" aria-label="רוחב" style="grid-column:1/-1"></div>
+<div class="dim"><label for="h" id="hl">גובה בס"מ</label><input type="number" id="h" inputmode="numeric"><input type="range" id="hr" aria-label="גובה" style="grid-column:1/-1"></div></div>
+<div><b>צבע: <span id="cname"></span></b><div class="sw" id="colors"></div>
+<div id="glassbox"><b>זכוכית</b><div class="seg" id="glass"></div></div>
+<div style="margin-top:18px"><b>כמות</b><div class="seg" style="align-items:center"><button data-q="-1" aria-label="פחות">−</button><span class="num" id="qv" style="font-size:24px;min-width:36px;text-align:center"></span><button data-q="1" aria-label="עוד">+</button></div></div></div>
+<div class="tag"><small id="tagn"></small><div class="num" id="price" aria-live="polite"></div><small>כולל התקנה ומע"מ</small><ul class="rows" id="rows"></ul><button class="go" data-go="quote">להצעה המוכנה</button><button class="add" id="add">יש עוד פתח בבית? להוסיף</button></div>
+</div><p class="note" style="padding-bottom:22px">המחירים והלקוחות בהדגמה הם לדוגמה. אצלכם הכלי מחשב לפי המחירון שלכם.</p></div></section>
+
+<style>
+.quote{background:var(--teal);color:#fff;padding-block:clamp(48px,8vw,90px);overflow:hidden}
+.quote .w{display:grid;gap:36px 70px}
+@media(min-width:900px){.quote .w{grid-template-columns:1fr 430px;align-items:center}}
+.quote .say p{font-size:20px;max-width:26em;margin:14px 0 24px}
+.quote input{display:block;width:100%;max-width:340px;height:54px;border:0;border-radius:8px;padding:0 14px;background:#fff;color:var(--ink);font-size:18px;margin:4px 0 18px}
+.quote .plain{background:none;color:#fff;text-decoration:underline;font-size:17px}
+.phone{background:#15191b;border-radius:38px;padding:12px;box-shadow:0 30px 60px #0006}
+.doc{background:#fff;color:var(--ink);border-radius:28px;overflow:hidden}
+.doc .top{background:var(--ral);color:#fff;padding:20px;display:flex;gap:12px;align-items:center}
+.doc .in{padding:18px 20px 22px}
+.li{display:grid;grid-template-columns:84px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.li svg{width:84px;height:66px;background:var(--wall);border-radius:6px}.li span{font-size:15px;color:var(--soft);display:block}
+.tl{display:flex;justify-content:space-between;margin-top:8px}.tl.big{align-items:end;margin-top:4px}.tl.big .num{font-size:36px}
+.pad{position:relative;margin-top:14px;border:2px dashed #9fb0b5;border-radius:10px;height:112px;background:#f6f9f9}
+.pad canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.pad i{position:absolute;inset-inline-start:14px;top:8px;font-style:normal;font-size:15px;color:var(--soft);pointer-events:none}
+.pad button{position:absolute;inset-inline-end:2px;top:0;background:none;font-size:15px;text-decoration:underline;padding:0 10px;min-height:44px}
+.doc .ok{width:100%;margin-top:12px;min-height:58px;font-size:20px;background:var(--tape)}
+.done{background:#d9f0dc;color:#114a20;border-radius:10px;padding:14px 16px;margin-top:14px;font-weight:700;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+</style>
+<section class="quote" id="quote"><div class="w"><div class="say"><h2>זה מה שהלקוח מקבל</h2><p>הצעה עם השם שלכם, ציור של כל פתח ומחיר סופי. הוא חותם באצבע, ואתם רואים את זה מיד.</p>
+<label for="cust">שם הלקוח</label><input id="cust" autocomplete="off" maxlength="40">
+<a class="cta" id="wa" target="_blank" rel="noopener">שליחה ב-WhatsApp</a> <button class="plain" id="copy">העתקת ההודעה</button><p id="msg" role="status" style="font-size:16px;margin:10px 0 0"></p></div>
+<div class="phone"><article class="doc"><div class="top"><span class="mark" data-letter></span><div><h3 data-biz></h3><span id="meta" style="font-size:15px;color:#c4ced1"></span></div></div>
+<div class="in"><div id="lines"></div><div class="tl"><span>התקנה</span><span id="inst"></span></div><div class="tl"><span>מע"מ 18%</span><span id="vat"></span></div><div class="tl big"><b>סה"כ לתשלום</b><span class="num" id="tot"></span></div>
+<div id="signbox"><div class="pad"><canvas id="pad" aria-label="אזור חתימה"></canvas><i id="padhint">חתמו כאן באצבע</i><button id="clear">ניקוי</button></div><button class="ok" id="ok">אישור ההצעה</button><p id="signmsg" role="status" class="note"></p></div>
+<div class="done" id="done" hidden>ההצעה אושרה ונחתמה. בעל העסק רואה את זה עכשיו במעקב.<br><button id="unsign" style="background:none;padding:0;text-decoration:underline">לנסות שוב</button></div></div></article></div></div></section>
+
+<style>
+.track{background:#fff;padding-block:clamp(48px,8vw,90px)}
+.track .lead{font-size:20px;max-width:32em;margin:12px 0 28px}
+.money{display:grid;grid-template-columns:1fr;gap:0;border-radius:12px;overflow:hidden;color:#fff}
+@media(min-width:700px){.money{grid-template-columns:1.6fr 1fr 1fr}}
+.money div{background:var(--ral);padding:18px 22px}.money div:nth-child(2){background:var(--tape);color:#1d2224}.money div:nth-child(3){background:var(--teal)}
+.money .num{font-size:42px;display:block}
+.cards{display:grid;gap:12px;margin-top:16px}
+@media(min-width:900px){.cards{grid-template-columns:1fr 1fr}}
+.q{background:var(--wall);border-radius:10px;padding:16px 18px;display:grid;gap:10px;align-content:start}
+.q.hot{background:#fff3b8}.q.won{background:#d9f0dc}
+.q .hd{display:flex;justify-content:space-between;gap:10px}.q .num{font-size:23px}
+.q button{min-height:46px;font-size:16px;padding:0 14px}.q .main{background:var(--ral);color:#fff}
+.bub{background:#fff;border-radius:12px 12px 12px 3px;padding:12px 14px;font-size:16px;animation:pop .25s ease-out}
+.bt{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<section class="track" id="track"><div class="w"><h2>אף הצעה לא נשכחת</h2><p class="lead">לקוח לא ענה 3 ימים? הוא קופץ לראש הרשימה, וההודעה אליו כבר כתובה.</p>
+<div class="money"><div><b>כסף שמחכה לתשובה</b><span class="num" id="wait"></span></div><div><b>לחזור היום</b><span class="num" id="due"></span></div><div><b>נסגר החודש</b><span class="num" id="won"></span></div></div>
+<div class="cards" id="cards"></div><p id="msg2" role="status" class="note" style="margin-top:10px"></p></div></section>
+
+<style>
+.buy{background:var(--ral);color:#fff;padding-block:clamp(48px,8vw,96px)}
+.buy .w{display:grid;gap:40px 70px}
+@media(min-width:900px){.buy .w{grid-template-columns:1fr 1fr}}
+.buy dl{margin:24px 0 0}.buy dt{font-weight:800;font-size:20px}.buy dd{margin:0 0 16px;color:#d3dbde;font-size:18px}
+.offer{background:var(--tape);color:#1d2224;border-radius:14px;padding:28px 26px;align-self:start}
+.offer .num{font-size:clamp(62px,9vw,88px)}.offer ul{margin:8px 0 22px;padding:0;list-style:none;font-size:18px;font-weight:600}
+.offer li{padding:9px 0;border-top:1px solid #0003}.offer .cta{background:#1d2224;color:#fff;width:100%}
+.offer p{margin-top:12px;font-weight:600;text-align:center}
+.faq{background:var(--wall);padding-block:clamp(40px,7vw,80px)}
+.faq details{border-top:2px solid var(--ral);padding:4px 0}.faq details:last-child{border-bottom:2px solid var(--ral)}
+.faq summary{cursor:pointer;font-weight:800;font-size:20px;min-height:54px;display:flex;align-items:center}
+.faq details p{padding:0 0 18px;max-width:42em;font-size:18px}
+footer{background:var(--wall);padding:0 0 32px;font-size:15px;color:var(--soft)}
+</style>
+<section class="buy" id="start"><div class="w"><div><h2>אנחנו בונים אותו בשבילכם</h2><dl>
+<dt>המוצרים והמחירון שלכם</dt><dd>שולחים לנו את המחירון, גם צילום של דף. אנחנו מכניסים הכול.</dd>
+<dt>הלוגו והתנאים שלכם</dt><dd>כל הצעה יוצאת עם השם, הטלפון ותנאי התשלום של העסק.</dd>
+<dt>נפתח בכל טלפון</dt><dd>אין מה להתקין. קישור אחד, וזה עובד אצל הלקוח בסלון.</dd></dl></div>
+<div class="offer"><b>ל-2 העסקים הראשונים</b><div class="num">₪2,000</div><ul><li>תשלום אחד, בלי מנוי</li><li>₪500 מקדמה, והיתרה כשהכלי עובד</li><li>לא מוכן תוך 14 יום? המקדמה חוזרת</li><li>30 יום של תיקונים כלולים</li></ul><a class="cta" id="buy" target="_blank" rel="noopener">אני רוצה כלי כזה</a><p>דניאל, DLA <bdi>055-460-8911</bdi></p></div></div></section>
+<section class="faq"><div class="w"><h2 style="margin-bottom:22px">שאלות שבטח יש לכם</h2>
+<details><summary>המחירים שלי משתנים. מה עושים?</summary><p>יש מסך מחירון. משנים מספר, וההצעה הבאה כבר יוצאת לפי המחיר החדש.</p></details>
+<details><summary>יש לי כבר תוכנת חשבוניות</summary><p>אפשר להמשיך איתה. הכלי הזה עושה את מה שקורה לפני החשבונית: מדידה, הצעה וחזרה ללקוח.</p></details>
+<details><summary>ואם העבודה שלי לא מתאימה למחיר לפי מ"ר?</summary><p>קובעים יחד את החישוב, לפי מטר, יחידה או תוספות. בונים את הכלי סביב הדרך שבה אתם מתמחרים היום.</p></details></div></section>
+<footer><div class="w">הדגמה של DLA. מה שמקלידים כאן נשמר רק בדפדפן שלכם.</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='quote-demo-2',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nis=n=>'₪'+Math.round(n).toLocaleString('he-IL');
+// k: name, price per sqm, install per unit, [min,max,start] for width and height
+const P={slide:['חלון הזזה',1150,180,[60,240,180],[50,170,120]],tilt:['דריי קיפ',1450,180,[50,140,90],[50,180,130]],shop:['ויטרינה',1300,350,[160,400,320],[190,260,230]],shut:['תריס גלילה',750,150,[60,220,160],[60,190,140]],shower:['מקלחון',1100,250,[70,180,120],[170,220,195]],perg:['פרגולה',620,900,[250,600,450],[200,420,320]]};
+const C=[['לבן','#f3f5f5',0],['אנתרציט','#3b4246',0],['שחור','#1b1d1e',.04],['ברונזה','#5d4535',.05],['דמוי עץ','#a06a38',.12]];
+const G=[['בידודית',0],['מחוסמת',90],['אקוסטית',260]];
+const fresh=()=>({biz:'',cust:'משפחת לוי',sel:0,signed:false,items:[{k:'slide',w:180,h:120,q:2,c:1,g:0}],quotes:[['רונית, פרגולה וסלון',14800,6,'open'],['דני, 4 חלונות',9350,4,'open'],['משרד ברחוב הראשי',22400,1,'open'],['יעל, מקלחון',3100,9,'won']].map(([c,t,d,s])=>({c,t,d:Date.now()-d*864e5,s}))});
+let S=fresh();
+const I=()=>S.items[S.sel],hasGlass=k=>!['shut','perg'].includes(k);
+const net=i=>{const a=Math.max(1,i.w*i.h/1e4);return a*(P[i.k][1]*(1+C[i.c][2])+(hasGlass(i.k)?G[i.g][1]:0))*i.q},ins=i=>P[i.k][2]*i.q;
+const sums=l=>{const n=l.reduce((a,i)=>a+net(i),0),s=l.reduce((a,i)=>a+ins(i),0);return{n,s,v:(n+s)*.18,t:(n+s)*1.18}};
+const bizName=()=>S.biz.trim()||'העסק שלכם';
+
+/* ---- drawing ---- */
+const R=(x,y,w,h,e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" ${e}/>`;
+const cyp=(x,b,s)=>`<path d="M${x} ${b}c${-9*s} ${-8*s} ${-9*s} ${-44*s} 0 ${-72*s}c${9*s} ${28*s} ${9*s} ${64*s} 0 ${72*s}" fill="#3f6b4a"/>`;
+const VIEW=`${R(0,0,400,260,'fill="url(#sky)"')}<g fill="#fff" opacity=".85"><ellipse cx="92" cy="62" rx="44" ry="11"/><ellipse cx="118" cy="53" rx="26" ry="11"/><ellipse cx="300" cy="88" rx="40" ry="8"/></g><path d="M0 178Q90 132 190 168T400 146V260H0Z" fill="#9cc0a4"/><path d="M0 206Q120 170 240 200T400 188V260H0Z" fill="#6f9f72"/>${cyp(64,212,1)}${cyp(86,216,.75)}${cyp(318,204,.95)}<path d="M0 232Q160 212 400 230V260H0Z" fill="#547f55"/>`;
+const glass=(x,y,w,h)=>`<svg x="${x}" y="${y}" width="${Math.max(1,w)}" height="${Math.max(1,h)}" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">${VIEW}</svg><path d="M${x+w*.08} ${y+h}L${x+w*.5} ${y}H${x+w*.72}L${x+w*.3} ${y+h}Z" fill="url(#shine)" opacity=".55"/>`;
+const pane=(x,y,w,h,c,t)=>R(x,y,w,h,`fill="${c}"`)+`<path d="M${x} ${y+h}V${y}H${x+w}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>`+glass(x+t,y+t,w-2*t,h-2*t)+R(x+t,y+t,w-2*t,h-2*t,'fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.5"');
+function product(k,x,y,w,h,ci){
+ const c=C[ci][1],t=Math.max(3,Math.min(9,w*.035,h*.05)),dk=ci===0?'#8b979b':'#0d0f10';
+ if(k==='slide')return R(x,y,w,h,`fill="${c}"`)+pane(x+t*.6,y+t*.6,w/2+t*.4,h-t*1.2,c,t)+pane(x+w/2-t,y+t*.6,w/2+t*.4,h-t*1.2,c,t)+R(x+w/2-t*.7,y+h*.43,t*.4,h*.14,`fill="${dk}" rx="1"`);
+ if(k==='tilt')return pane(x,y,w,h,c,t*1.5)+R(x+w-t*1.1,y+h*.46,t*.6,h*.13,`fill="${dk}" rx="2"`);
+ if(k==='shop'){const n=w>h*1.7?4:3;return R(x,y,w,h,`fill="${c}"`)+Array.from({length:n},(_,j)=>pane(x+j*w/n,y,w/n,h,c,t*.8)).join('')+R(x+w/2-3,y+h*.44,2.5,h*.16,`fill="${dk}"`)}
+ if(k==='shut'){const b=Math.max(8,h*.11),n=Math.max(4,Math.round((h-b)/9)),s=(h-b)/n;return R(x+t,y+b,w-2*t,h-b,`fill="${c}"`)+Array.from({length:n},(_,j)=>R(x+t,y+b+j*s,w-2*t,s-.6,'fill="url(#slat)"')).join('')+R(x,y+b,t,h-b,`fill="${c}" stroke="#0004"`)+R(x+w-t,y+b,t,h-b,`fill="${c}" stroke="#0004"`)+R(x-2,y,w+4,b,`fill="${c}" stroke="#0004" rx="2"`)+R(x-2,y,w+4,b,'fill="url(#slat)" rx="2"')}
+ if(k==='shower'){const m=x+w*.42;return R(x,y,w,h,'fill="#bfe0e0" opacity=".5"')+`<path d="M${x+w*.05} ${y+h}L${x+w*.5} ${y}H${x+w*.75}L${x+w*.3} ${y+h}Z" fill="url(#shine)" opacity=".8"/>`+R(x,y,w,h,'fill="none" stroke="#fff" stroke-width="2.5"')+R(m-1,y,2.5,h,'fill="#fff"')+R(x-3,y-t*.6,w+6,t*.8,`fill="${c}"`)+[.12,.82].map(v=>R(x+w-t*1.2,y+h*v,t*1.8,h*.06,`fill="${c}" rx="1"`)).join('')+R(m+w*.07,y+h*.42,t*.6,h*.18,`fill="${c}" rx="2"`)}
+ const d=h*.34,p=Math.max(4,w*.022),top=y+h*.32,back=top-d*.55,ox=w*.09,n=Math.max(7,Math.round(w/17));
+ return R(x+ox,back,p*.8,h*.82-d*.2,`fill="${c}" opacity=".75"`)+R(x+w-ox-p*.8,back,p*.8,h*.82-d*.2,`fill="${c}" opacity=".75"`)+Array.from({length:n},(_,j)=>{const a=j/(n-1);return`<path d="M${x+a*(w-p)+p/2} ${top}L${x+ox+a*(w-2*ox)} ${back}" stroke="${c}" stroke-width="${p*.75}"/>`}).join('')+R(x+ox-2,back-2,w-2*ox+4,p,`fill="${c}"`)+R(x-4,top-p*.6,w+8,p*1.8,`fill="${c}"`)+R(x-4,top-p*.6,w+8,p*.5,'fill="#fff" opacity=".3"')+R(x,top,p*1.3,y+h-top,`fill="${c}"`)+R(x+w-p*1.3,top,p*1.3,y+h-top,`fill="${c}"`);
+}
+let geo;
+function scene(){
+ const el=$('scene'),W=el.clientWidth,H=el.clientHeight,i=I(),big=W>=900,pr=P[i.k];
+ const area={cx:big?W*.36:W/2+14,b:H-74,w:big?W*.54:W-92,h:big?H-150:H-(W<420?270:280)};
+ const k=Math.min(area.w/pr[3][1],area.h/pr[4][1]),w=i.w*k,h=i.h*k,x=area.cx-w/2;
+ const floor=['shop','shower','perg'].includes(i.k),y=(floor?H-62:area.b-(big?26:4)-(area.h-pr[4][1]*k)/2)-h;
+ geo={k,w,h};
+ let s;
+ if(i.k==='perg')s=`<svg width="${W}" height="${H}" viewBox="0 0 400 260" preserveAspectRatio="none">${R(0,0,400,260,'fill="#d9edf4"')}<path d="M0 170Q120 140 240 166T400 152V260H0Z" fill="#a9cbaa"/></svg>`+R(0,H*.78,W,H*.22,'fill="url(#grass)"')+`<ellipse cx="${area.cx}" cy="${H-58}" rx="${w*.6}" ry="17" fill="#2c4a22" opacity=".28" filter="url(#blur)"/>`;
+ else if(i.k==='shower')s=R(0,0,W,H,'fill="url(#tiles)"')+R(0,H-62,W,62,'fill="#aebcbe"')+R(0,H-62,W,5,'fill="#fff" opacity=".6"');
+ else s=R(0,0,W,H,'fill="url(#wallg)"')+`<g fill="#7d8f95" opacity=".2" filter="url(#blur)"><path d="M${W*.62} 0L${W*.95} ${H}H${W*1.1}V0Z"/>${Array.from({length:9},(_,j)=>`<ellipse cx="${W*.06+j*W*.055}" cy="${30+(j*47)%110}" rx="42" ry="13" transform="rotate(${(j*53)%90-40} ${W*.06+j*W*.055} ${30+(j*47)%110})"/>`).join('')}</g>`+R(0,H-40,W,40,'fill="#b4bfc2"')+R(0,H-40,W,4,'fill="#fff" opacity=".5"');
+ if(!['perg','shower'].includes(i.k))s+=R(x+10,y+14,w,h,'fill="#28363c" opacity=".38" filter="url(#blur)"');
+ s+=product(i.k,x,y,w,h,i.c);
+ if(['slide','tilt','shut'].includes(i.k))s+=R(x-12,y+h,w+24,9,'fill="#f8fafa"')+R(x-12,y+h+9,w+24,5,'fill="#8d9ba0"');
+ const ty=y+h+(floor?16:22),tx=x-(i.k==='perg'?40:38),tick=(n,f)=>Array.from({length:n},(_,j)=>f(j)).join(''),nx=Math.max(3,Math.round(w/10)),ny=Math.max(3,Math.round(h/10));
+ const lab=(a,b,v)=>R(a-31,b-16,62,32,'fill="#22282b" rx="4"')+`<text x="${a}" y="${b+7.5}" text-anchor="middle" fill="#ffd21f" font-family="Rubik,Arial" font-weight="700" font-size="21">${v}</text>`;
+ s+=R(x,ty,w,24,'fill="#ffd21f"')+tick(nx,j=>`<path d="M${x+j*w/nx} ${ty}v${j%5?6:11}" stroke="#22282b"/>`)+R(tx,y,24,h,'fill="#ffd21f"')+tick(ny,j=>`<path d="M${tx+24} ${y+j*h/ny}h${j%5?-6:-11}" stroke="#22282b"/>`)+lab(x+w/2,ty+12,i.w)+lab(tx+(big?6:12),y+h/2,i.h);
+ s+=`<g class="h" id="grip"><circle cx="${x+w}" cy="${y}" r="32" fill="transparent"/><circle cx="${x+w}" cy="${y}" r="19" fill="#ffd21f" stroke="#22282b" stroke-width="3"/><path d="M${x+w-7} ${y+7}L${x+w+7} ${y-7}M${x+w+1} ${y-7}h6v6M${x+w-7} ${y+1}v6h6" fill="none" stroke="#22282b" stroke-width="2.6"/></g>`;
+ el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=s;
+}
+const thumb=(i,W=84,H=66)=>{const k=Math.min((W-16)/i.w,(H-14)/i.h);return`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${product(i.k,(W-i.w*k)/2,(H-i.h*k)/2,i.w*k,i.h*k,i.c)}</svg>`};
+
+/* ---- everything that follows from the state ---- */
+const text=()=>`שלום ${S.cust}, הצעת המחיר מ${bizName()}:\n\n`+S.items.map(i=>`${P[i.k][0]} ${i.w}×${i.h} ס"מ, ${i.q} יח'`).join('\n')+`\n\nסה"כ כולל התקנה ומע"מ: ${nis(sums(S.items).t)}`;
+const age=q=>Math.floor((Date.now()-q.d)/864e5);
+const remind=q=>`היי ${q.c.split(',')[0]}, מה שלומך? רציתי לבדוק אם הספקת לעבור על הצעת המחיר ששלחתי, ${nis(q.t)}. אם יש שאלה על המידות או על המחיר, אני כאן. ${bizName()}`;
+let openRem=-1;
+function out(){
+ const i=I(),pr=P[i.k],a=sums(S.items);
+ document.querySelectorAll('[data-biz]').forEach(e=>e.textContent=bizName());document.querySelectorAll('[data-letter]').forEach(e=>e.textContent=bizName()[0]);
+ $('kinds').innerHTML||($('kinds').innerHTML=Object.keys(P).map(k=>`<button data-kind="${k}">${thumb({k,w:P[k][3][2],h:P[k][4][2],c:1},70,54)}<span>${P[k][0]}</span></button>`).join(''));
+ document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===i.k));
+ $('hl').textContent=i.k==='perg'?'עומק בס"מ':'גובה בס"מ';$('hr').setAttribute('aria-label',i.k==='perg'?'עומק':'גובה');
+ for(const[d,n]of[['w',3],['h',4]]){for(const e of[$(d),$(d+'r')]){e.min=pr[n][0];e.max=pr[n][1];if(e!==document.activeElement||e.type==='range')e.value=i[d]}}
+ $('colors').innerHTML=C.map((c,n)=>`<button data-c="${n}" aria-label="${c[0]}" aria-pressed="${n===i.c}" style="background:${c[1]}"></button>`).join('');$('cname').textContent=C[i.c][0];
+ $('glassbox').hidden=!hasGlass(i.k);$('glass').innerHTML=G.map((g,n)=>`<button data-g="${n}" aria-pressed="${n===i.g}">${g[0]}</button>`).join('');
+ $('qv').textContent=i.q;$('price').textContent=nis(a.t);$('tagn').textContent=S.items.length>1?`${S.items.length} פריטים בהצעה`:`${pr[0]}, ${i.w}×${i.h} ס"מ, ${i.q} יח'`;
+ $('rows').hidden=S.items.length<2;$('rows').innerHTML=S.items.map((t,n)=>`<li><button data-sel="${n}" style="${n===S.sel?'font-weight:800;text-decoration-thickness:3px':''}">${P[t.k][0]} ${t.w}×${t.h}</button><button data-del="${n}" aria-label="מחיקת ${P[t.k][0]}">מחיקה</button></li>`).join('');
+ $('meta').textContent=`הצעת מחיר עבור ${S.cust||'הלקוח'}, ${new Date().toLocaleDateString('he-IL')}`;
+ $('lines').innerHTML=S.items.map(t=>`<div class="li">${thumb(t)}<div><b>${P[t.k][0]}</b><span>${t.w}×${t.h} ס"מ, ${t.q} יח'</span><span>${C[t.c][0]}${hasGlass(t.k)?', '+G[t.g][0]:''}</span></div><b>${nis(net(t))}</b></div>`).join('');
+ $('inst').textContent=nis(a.s);$('vat').textContent=nis(a.v);$('tot').textContent=nis(a.t);
+ $('signbox').hidden=S.signed;$('done').hidden=!S.signed;
+ $('wa').href='https://wa.me/?text='+encodeURIComponent(text());
+ $('buy').href='https://wa.me/972554608911?text='+encodeURIComponent(`היי דניאל, ניסיתי את ההדגמה ואני רוצה כלי כזה ל${S.biz.trim()||'עסק שלי'}`);
+ const all=[{c:(S.cust||'הלקוח')+', ההצעה שבניתם עכשיו',t:a.t,d:Date.now(),s:S.signed?'won':'open',me:1},...S.quotes],op=all.filter(q=>q.s==='open'),hot=q=>q.s==='open'&&age(q)>=3;
+ $('wait').textContent=nis(op.reduce((x,q)=>x+q.t,0));$('due').textContent=op.filter(hot).length;$('won').textContent=nis(all.filter(q=>q.s==='won').reduce((x,q)=>x+q.t,0));
+ $('cards').innerHTML=all.map((q,n)=>({q,n})).sort((x,y)=>hot(y.q)-hot(x.q)||(x.q.s!=='open')-(y.q.s!=='open')||x.q.d-y.q.d).map(({q,n})=>`<article class="q ${hot(q)?'hot':q.s==='won'?'won':''}"><div class="hd"><div><h3>${esc(q.c)}</h3><span>${q.s==='won'?(q.me?'נחתמה עכשיו':'נסגרה'):q.me?'נשלחה היום':age(q)===1?'נשלחה אתמול':`לא ענה כבר ${age(q)} ימים`}</span></div><span class="num">${nis(q.t)}</span></div>${openRem===n?`<div class="bub">${esc(remind(q))}</div>`:''}<div class="bt">${q.s==='open'&&!q.me?(openRem===n?`<button class="main" data-cp="${n}">העתקת ההודעה</button>`:`<button class="main" data-rem="${n}">הודעה מוכנה</button>`):''}${q.me?'':`<button data-win="${n}">${q.s==='won'?'החזרה לפתוחות':'נסגר'}</button>`}</div></article>`).join('');
+ scene();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+}
+const clamp=(v,r)=>Math.min(r[1],Math.max(r[0],Math.round(v)||r[0]));
+const size=(d,v)=>{I()[d]=clamp(v,P[I().k][d==='w'?3:4]);S.signed=false};
+const clip=async(id,s,ok)=>{try{await navigator.clipboard.writeText(s);$(id).textContent=ok}catch(e){$(id).textContent='הדפדפן חסם את ההעתקה. אפשר לסמן את הטקסט ידנית: '+s}setTimeout(()=>$(id).textContent='',6000)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,i=I();stop=true;
+ if(d.kind){Object.assign(i,{k:d.kind,w:P[d.kind][3][2],h:P[d.kind][4][2]});S.signed=false}
+ else if(d.c){i.c=+d.c;S.signed=false}else if(d.g){i.g=+d.g;S.signed=false}else if(d.q){i.q=Math.min(50,Math.max(1,i.q+ +d.q));S.signed=false}
+ else if(d.sel)S.sel=+d.sel;
+ else if(d.del){S.items.splice(+d.del,1);S.sel=Math.min(S.sel,S.items.length-1);S.signed=false}
+ else if(b.id==='add'){S.items.push({k:'tilt',w:90,h:130,q:1,c:i.c,g:0});S.sel=S.items.length-1;S.signed=false;$('scene').scrollIntoView({block:'start'})}
+ else if(d.go){$(d.go).scrollIntoView();return}
+ else if(d.rem)openRem=+d.rem;
+ else if(d.cp){clip('msg2',remind(S.quotes[d.cp-1]),'ההודעה הועתקה. נשאר להדביק ב-WhatsApp.');return}
+ else if(d.win){const q=S.quotes[d.win-1];q.s=q.s==='won'?'open':'won';openRem=-1}
+ else if(b.id==='copy'){clip('msg',text(),'ההודעה הועתקה.');return}
+ else if(b.id==='clear'){wipe();return}
+ else if(b.id==='ok'){if(!inked){$('signmsg').textContent='צריך לחתום בתיבה לפני האישור.';return}S.signed=true;$('signmsg').textContent=''}
+ else if(b.id==='unsign'){S.signed=false;out();wipe();return}
+ else return;
+ out()});
+document.addEventListener('input',e=>{const t=e.target,n=t.id;stop=true;
+ if(n==='wr'||n==='hr')size(n[0],+t.value);
+ else if(n==='w'||n==='h'){const r=P[I().k][n==='w'?3:4];if(+t.value<r[0]||+t.value>r[1])return;size(n,+t.value)}
+ else if(n==='biz'||n==='cust')S[n]=t.value;else return;
+ out()});
+document.addEventListener('focusout',e=>{const n=e.target.id;if(n==='w'||n==='h'){size(n,+e.target.value);e.target.value=I()[n];out()}});
+/* drag the window corner */
+let drag=null,stop=false;
+$('scene').addEventListener('pointerdown',e=>{if(!e.target.closest('#grip'))return;e.preventDefault();stop=true;drag={x:e.clientX,y:e.clientY,w:I().w,h:I().h,k:geo.k};$('scene').setPointerCapture(e.pointerId)});
+$('scene').addEventListener('pointermove',e=>{if(!drag)return;size('w',drag.w+2*(e.clientX-drag.x)/drag.k);size('h',drag.h-(e.clientY-drag.y)/drag.k);out()});
+for(const v of['pointerup','pointercancel'])$('scene').addEventListener(v,()=>drag=null);
+$('scene').addEventListener('touchstart',e=>{if(e.target.closest('#grip'))e.preventDefault()},{passive:false});
+/* signature */
+const cv=$('pad'),cx=cv.getContext('2d');let inked=false,pen=null;
+function wipe(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.scale(d,d);cx.lineWidth=3;cx.lineCap=cx.lineJoin='round';cx.strokeStyle='#123a7a';inked=false;$('padhint').hidden=false}
+const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{if(!cv.width||cv.width<50)wipe();pen=at(e);cv.setPointerCapture(e.pointerId);$('padhint').hidden=true});
+cv.addEventListener('pointermove',e=>{if(!pen)return;const p=at(e);cx.beginPath();cx.moveTo(...pen);cx.lineTo(...p);cx.stroke();pen=p;inked=true});
+for(const v of['pointerup','pointercancel'])cv.addEventListener(v,()=>pen=null);
+/* start */
+function boot(d){if(d&&d.items)S=d;const p=new URLSearchParams(location.search).get('b');if(p)S.biz=p.slice(0,40);$('biz').value=S.biz;$('biz').placeholder='לדוגמה: אלומיניום כהן';$('cust').value=S.cust;out();if(!S.signed)wipe()}
+let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+boot(saved);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?.(d=>{if(d&&d.items){stop=true;boot(d)}});
+/* one opening move: the window grows to its size, so the drag is understood */
+if(!saved&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const t0=performance.now(),go=t=>{if(stop)return;const a=Math.min(1,Math.max(0,(t-t0-400)/1100)),z=1-(1-a)**3;I().w=Math.round(100+80*z);I().h=Math.round(80+40*z);out();if(a<1)requestAnimationFrame(go)};requestAnimationFrame(go)}
+let lw=0;const ro=new ResizeObserver(()=>{const n=$('scene').clientWidth;if(n!==lw){lw=n;scene();if(!S.signed&&!inked)wipe()}});ro.observe($('scene'));
+document.fonts?.ready.then(scene);
+}
+</script>
+</body>
+</html>
