@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>הפרגולה אצלך בחצר</title>
+<meta name="description" content="הדגמה: בוחרים פרגולה ורואים אותה בתמונה של החצר.">
+<meta property="og:title" content="הפרגולה אצלך בחצר">
+<meta property="og:description" content="בוחרים פרגולה ורואים אותה בתמונה של החצר. הדגמה.">
+<meta property="og:image" content="https://d8j0ntlcm91z4.cloudfront.net/user_3HuDlAzDM15ufVUmc5uh1zZqBZd/hf_20261222_113549_c1879065-6ff4-49de-bd98-b3821647ebd9.2d83dd29f88d619bd4e1c7ce89c829a1c3dbfaf9a56dd3a128828631d9f8e363.jpeg">
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#1f6fb8;--deep:#123a5e;--stone:#f3e6d3;--ink:#1d2730;--leaf:#2f6b34;--lemon:#f5c93a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--lemon);outline-offset:3px}
+.w{max-width:1160px;margin:auto;padding-inline:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#fff;padding:14px 0 20px}
+.brand{font-weight:700;font-size:18px}
+.top h1{font-size:clamp(30px,5vw,46px);margin-top:12px}
+.top p{margin:6px 0 0;max-width:56ch}
+.tool{background:linear-gradient(var(--deep) 130px,var(--stone) 130px);padding-bottom:34px}
+.grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:940px){.grid{grid-template-columns:minmax(0,1fr) 320px;align-items:start}.panel{padding-top:150px}}
+.view{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:#9fb9cc;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;direction:ltr}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#after{clip-path:inset(0 0 0 var(--x,50%))}
+.bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff}
+.bar i{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 10px #0006}
+.tag{position:absolute;bottom:12px;padding:3px 12px;background:#fff;border-radius:4px;font-weight:700;font-size:15px;direction:rtl}
+#tb{left:12px}#ta{right:12px}
+.view input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;pointer-events:none}
+.view:has(input:focus-visible){outline:3px solid var(--lemon);outline-offset:3px}
+.hint{font-size:15px;margin:8px 0 0}
+.panel h2{font-size:24px;margin-bottom:12px}
+.opts{display:grid;gap:10px;border:0;padding:0;margin:0}
+.opt{display:flex;gap:14px;align-items:center;width:100%;min-height:64px;padding:8px 12px;border:2px solid transparent;border-radius:6px;background:#fff;text-align:start;cursor:pointer;color:inherit}
+.opt[aria-pressed=true]{border-color:var(--sky)}
+.opt b{display:block;line-height:1.2}.opt span span{font-size:15px}
+.sw{flex:none;width:44px;height:44px;border-radius:4px;border:1px solid #0003}
+.go{display:block;width:100%;margin-top:16px;min-height:54px;border:0;border-radius:6px;background:var(--lemon);color:#1d2730;font-weight:700;font-size:19px;cursor:pointer;text-align:center;text-decoration:none;padding:12px}
+</style>
+<header class="top"><div class="w">
+  <div class="brand" id="biz">כאן יופיע הלוגו של העסק</div>
+  <h1>ככה הפרגולה תיראה אצלך בחצר</h1>
+  <p>בוחרים דגם ומזיזים את הקו כדי לראות לפני ואחרי.</p>
+</div></header>
+<main>
+<section class="tool"><div class="w grid">
+  <div>
+    <div class="view" id="view">
+      <img id="before" alt="החצר בלי פרגולה" draggable="false">
+      <img id="after" alt="אותה חצר עם פרגולה" draggable="false">
+      <div class="bar"><i><svg width="26" height="16" viewBox="0 0 26 16" fill="none" stroke="#123a5e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 2 8l6 6M18 2l6 6-6 6"/></svg></i></div>
+      <span class="tag" id="tb">לפני</span><span class="tag" id="ta">אחרי</span>
+      <input type="range" id="rng" min="0" max="100" value="50" aria-label="הזזת הקו בין לפני לאחרי">
+    </div>
+    <p class="hint">תמונות לדוגמה שנוצרו ב-AI. בכלי האמיתי הלקוח מצלם את החצר שלו.</p>
+  </div>
+  <div class="panel">
+    <h2>איזו פרגולה?</h2>
+    <div class="opts" id="opts"></div>
+    <a class="go" href="#price">כמה זה עולה?</a>
+  </div>
+</div></section>
+
+<style>
+.price{padding:44px 0;background:#fff}
+.two{display:grid;gap:30px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.two{grid-template-columns:1fr 1fr}}
+.price h2{font-size:clamp(26px,4vw,36px)}
+label{display:block;font-weight:700;margin-top:16px}
+.price input{display:block;width:100%;min-height:50px;margin-top:6px;padding:8px 12px;border:2px solid #9aa9b5;border-radius:6px;background:#fff;color:inherit}
+.err{color:#a3201b;font-weight:700;min-height:1.5em;margin:8px 0 0}
+.phone{background:#e4dbcf;border-radius:22px;padding:14px;border:8px solid #22282d;max-width:390px;width:100%;margin-inline:auto}
+.phone header{font-weight:700;background:#0b6b57;color:#fff;margin:-14px -14px 14px;padding:12px 16px;border-radius:13px 13px 0 0}
+.msg{background:#fff;border-radius:10px;padding:8px;box-shadow:0 1px 2px #0003}
+.msg img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.msg p{margin:8px 4px 2px;white-space:pre-line}
+</style>
+<section class="price" id="price"><div class="w two">
+  <form id="f" novalidate>
+    <h2>השאר פרטים לקבלת מחיר</h2>
+    <label for="n">שם</label><input id="n" autocomplete="name" placeholder="יוסי כהן">
+    <label for="p">טלפון</label><input id="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" dir="ltr" style="text-align:right">
+    <label for="c">עיר</label><input id="c" placeholder="חדרה">
+    <p class="err" id="e" role="alert"></p>
+    <button class="go" style="margin-top:4px">שלח לבעל העסק</button>
+    <p class="hint">זו הדגמה: שום פרט לא נשלח ולא נשמר. ההודעה מופיעה רק כאן בעמוד.</p>
+  </form>
+  <div>
+    <h2 style="margin-bottom:16px">וזה מה שבעל העסק מקבל</h2>
+    <div class="phone" aria-live="polite"><header>פנייה חדשה מהאתר</header>
+      <div class="msg"><img id="mi" alt="ההדמיה שהלקוח בחר"><p id="mt"></p></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.own{background:var(--leaf);color:#fff;padding:44px 0}
+.own h2{font-size:clamp(28px,4.4vw,40px)}
+.own ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:18px 34px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.own b{display:block;font-size:20px;line-height:1.25}
+.note{margin:26px 0 0;font-size:15px;max-width:70ch}
+</style>
+<section class="own"><div class="w">
+  <h2>אצלך זה יעבוד עם הדגמים שלך</h2>
+  <ul>
+    <li><b>הקטלוג שלך</b>הדגמים, הצבעים והלוגו של העסק.</li>
+    <li><b>החצר של הלקוח</b>הוא מצלם בטלפון ורואה את הפרגולה אצלו.</li>
+    <li><b>הפנייה ישר אליך</b>שם, טלפון, הדגם שנבחר והתמונה.</li>
+    <li><b>גם בפגישה</b>מצלמים במקום ומראים ללקוח כמה אפשרויות.</li>
+  </ul>
+  <p class="note">ההדמיה נועדה להמחשה. מידות, מיקום עמודים ומחיר נקבעים אחרי מדידה בשטח.</p>
+</div></section>
+</main>
+
+<script>
+{
+const IMG={"before": "https://d8j0ntlcm91z4.cloudfront.net/user_3HuDlAzDM15ufVUmc5uh1zZqBZd/hf_20261222_113442_0d487bc2-a50e-459d-bd92-b01cdc65e2fa.372bbbf4b872dbfc89c2b750e74d0dd175bb59119d2dafde8a6fa3ac6125ef7e.jpeg", "gray": "https://d8j0ntlcm91z4.cloudfront.net/user_3HuDlAzDM15ufVUmc5uh1zZqBZd/hf_20261222_113549_c1879065-6ff4-49de-bd98-b3821647ebd9.2d83dd29f88d619bd4e1c7ce89c829a1c3dbfaf9a56dd3a128828631d9f8e363.jpeg", "wood": "https://d8j0ntlcm91z4.cloudfront.net/user_3HuDlAzDM15ufVUmc5uh1zZqBZd/hf_20261222_113649_68205014-2557-4926-b213-142214411321.ee26e50cc00e7093b9aedc709f7f73830b7494cb8015382b9fb9248fcc157980.jpeg", "white": "https://d8j0ntlcm91z4.cloudfront.net/user_3HuDlAzDM15ufVUmc5uh1zZqBZd/hf_20261222_113752_51e10a6a-84fc-41e3-8b02-bc247464304b.e8785a2cc07324857406cc244f72dd08ac96da05ca511f21f75e6f8e1748b7ce.jpeg"};
+const M=[
+ {k:'gray',n:'אלומיניום אפור כהה',d:'גג רפפות מתכוונן',c:'#3b444c'},
+ {k:'white',n:'אלומיניום לבן',d:'גג רפפות מתכוונן',c:'#f7f7f4'},
+ {k:'wood',n:'עץ טבעי',d:'קורות עבות ושלבים',c:'#c99355'}
+].filter(m=>IMG[m.k]);
+const $=i=>document.getElementById(i);
+let cur=M[0],sent=null;
+const b=new URLSearchParams(location.search).get('b');
+if(b)$('biz').textContent=b.slice(0,60);
+$('before').src=IMG.before;
+M.forEach(m=>{new Image().src=IMG[m.k]});
+function msg(){
+ const s=sent||{n:'יוסי כהן',p:'050-0000000',c:'חדרה'};
+ $('mt').textContent=`${s.n}${s.c?', '+s.c:''}\nרוצה מחיר על: ${cur.n}\nטלפון: ${s.p}`;
+ $('mi').src=IMG[cur.k];
+}
+function pick(m){cur=m;$('after').src=IMG[m.k];$('after').alt='אותה חצר עם פרגולה: '+m.n;
+ document.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o.dataset.k===m.k));msg()}
+$('opts').innerHTML=M.map(m=>`<button type="button" class="opt" data-k="${m.k}"><span class="sw" style="background:${m.c}"></span><span><b>${m.n}</b><span>${m.d}</span></span></button>`).join('');
+$('opts').addEventListener('click',e=>{const o=e.target.closest('.opt');if(o)pick(M.find(m=>m.k===o.dataset.k))});
+const v=$('view');
+function set(x){x=Math.max(0,Math.min(100,x));v.style.setProperty('--x',x+'%');$('rng').value=x;$('tb').style.opacity=x>14?1:0;$('ta').style.opacity=x<86?1:0}
+let drag=false;const at=e=>{const r=v.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)};
+v.addEventListener('pointerdown',e=>{drag=true;v.setPointerCapture(e.pointerId);at(e)});
+v.addEventListener('pointermove',e=>drag&&at(e));
+['pointerup','pointercancel'].forEach(t=>v.addEventListener(t,()=>drag=false));
+$('rng').addEventListener('input',e=>set(+e.target.value));
+$('f').addEventListener('submit',e=>{e.preventDefault();
+ const n=$('n').value.trim(),p=$('p').value.trim(),c=$('c').value.trim();
+ if(!n)return $('e').textContent='חסר שם',$('n').focus();
+ if(p.replace(/\D/g,'').length<9)return $('e').textContent='מספר הטלפון לא מלא',$('p').focus();
+ $('e').textContent='';sent={n,p,c};msg();
+ document.querySelector('.phone').scrollIntoView({behavior:'smooth',block:'center'})});
+set(22);pick(cur);
+}
+</script>
+</body>
+</html>
