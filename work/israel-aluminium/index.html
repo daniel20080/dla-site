@@ -34,9 +34,9 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .call{color:#fff;font-weight:600;white-space:nowrap;direction:ltr}
 .stage{background:var(--deep)}
 .stage .in{display:grid;grid-template-columns:minmax(0,1fr)}
-.room{position:relative;height:min(46vh,400px);min-height:320px}
+.room{position:sticky;top:0;z-index:3;height:35vh;min-height:235px;overflow:hidden;background:#e9ddca}
 #scene{display:block;width:100%;height:100%}
-.move{position:absolute;bottom:12px;left:12px;min-height:46px;padding:0 18px;border:0;border-radius:23px;background:#fff;font-weight:600;box-shadow:0 2px 10px #0005}
+.moves{position:absolute;bottom:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:8px;direction:ltr}.moves button{direction:rtl;min-height:44px;padding:0 16px;border:0;border-radius:23px;background:#fff;font-weight:600;box-shadow:0 2px 10px #0005}
 .panel{background:#fff;padding:20px 18px 26px}
 .panel h1{font-size:30px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--foam);padding:4px;border-radius:10px;margin-top:16px}
@@ -60,7 +60,21 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sea);cursor
 .sum p{color:var(--mute);font-size:14px;margin-top:4px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:12px;padding:8px 18px;border:0;border-radius:8px;background:var(--go);color:#fff;font-weight:700;font-size:18px;text-decoration:none;text-align:center}
 .btn.alt{background:#fff;color:var(--sea);border:2px solid var(--sea)}
-@media(min-width:940px){.stage .in{grid-template-columns:420px minmax(0,1fr)}.panel{order:-1;padding:26px 30px 32px}.room{height:auto;min-height:680px}#scene{position:absolute;inset:0;height:100%}.move{position:absolute;bottom:22px;left:22px}}
+.sec{border-top:1px solid var(--line);margin-top:16px}
+.sec summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;cursor:pointer;list-style:none;font-weight:700;font-size:18px}
+.sec summary::-webkit-details-marker{display:none}
+.sec summary small{font-weight:400;font-size:14px;color:var(--mute);text-align:left;margin-inline-start:auto}
+.sec summary::after{content:"";flex:none;width:10px;height:10px;border:solid var(--sea);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-top:-5px}
+.sec[open] summary::after{transform:rotate(225deg);margin-top:5px}
+.sec .f:first-of-type{margin-top:2px}.sec>*:last-child{margin-bottom:18px}
+.chips button small{display:block;font-size:13px;font-weight:400;opacity:.85;line-height:1.25}
+.chips button{border-radius:12px;text-align:start}
+.cols{flex-wrap:wrap}
+.sum{position:sticky;bottom:0;z-index:2;background:#fff;margin:20px -18px -26px;padding:12px 18px 16px;border-top:2px solid var(--ink)}
+.sum .btn{margin-top:8px}
+select{width:100%;min-height:50px;border:1.5px solid #7f98a1;border-radius:8px;background:#fff;color:inherit;font:inherit;padding:8px 12px;margin-top:6px}
+@media(max-width:939px){.sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding-block:10px 12px}.sum .big{font-size:21px}.sum p{font-size:13px;margin:0;grid-column:1;line-height:1.3}.sum .btn{grid-column:2;grid-row:1/3;width:auto;min-height:50px;margin:0;font-size:16px}.sum #added{grid-column:1/-1}.sum #added:empty{display:none}}
+@media(min-width:940px){.stage .in{grid-template-columns:440px minmax(0,1fr)}.panel{order:-1;padding:26px 30px 0}.sum{margin:20px -30px 0;padding-inline:30px}.room{height:100vh;align-self:start}.panel{min-height:100vh;display:flex;flex-direction:column}.panel .sum{margin-top:auto}.moves{bottom:auto;top:20px;left:20px}}
 </style>
 <div class="demo">הדגמה שהכין דניאל מ-DLA לישראל אלומיניום. המחירים לדוגמה בלבד.</div>
 <header class="top"><div class="w">
@@ -69,26 +83,24 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sea);cursor
 </div></header>
 <main>
 <section class="stage"><div class="in">
-  <div class="room"><svg id="scene" role="img" aria-label="ציור של העבודה שנבחרה בתוך חדר"></svg><button class="move" id="move"></button></div>
+  <div class="room"><svg id="scene" role="img" aria-label="ציור של העבודה שנבחרה בתוך חדר"></svg><div class="moves" id="moves"></div></div>
   <div class="panel" id="panel">
     <h1>כמה זה יעלה לך?</h1>
-    <div class="tabs"><button data-mode="new">משהו חדש</button><button data-mode="fix">תיקון תריס</button></div>
+    <div class="tabs"><button data-mode="new">משהו חדש</button><button data-mode="fix">תיקון</button></div>
     <div class="kinds" id="kinds"></div>
-    <div id="sizes">
-      <div class="f"><label class="l" for="wr"><span>רוחב <small>בס"מ</small></span><output id="wo"></output></label><input type="range" id="wr" step="5"></div>
+    <details class="sec" id="s1" open><summary>סוג ומידות<small id="t1"></small></summary><div id="b1"></div>
+      <div id="sizes"><div class="f"><label class="l" for="wr"><span>רוחב <small>בס"מ</small></span><output id="wo"></output></label><input type="range" id="wr" step="5"></div>
       <div class="f" style="margin-top:4px"><label class="l" for="hr"><span>גובה <small>בס"מ</small></span><output id="ho"></output></label><input type="range" id="hr" step="5"></div>
-      <p style="font-size:14px;color:var(--mute)">לא יודע בדיוק? מספיק בערך. מודדים אצלך לפני שמזמינים.</p>
-    </div>
-    <div class="f" id="colbox"><div class="l"><span>צבע</span><small id="cn"></small></div><div class="cols" id="cols"></div></div>
-    <div class="f" id="glassbox"><div class="l"><span>זכוכית</span></div><div class="chips" id="glass"></div></div>
-    <div class="row"><span id="ql">כמה יחידות?</span><div class="step"><button data-q="1" aria-label="עוד אחד">+</button><b id="qv"></b><button data-q="-1" aria-label="אחד פחות">−</button></div></div>
-    <label class="sw" id="oldbox"><input type="checkbox" id="old"><span>לפרק ולפנות את הישן</span></label>
-    <div class="f"><div class="l"><span>איפה בבית?</span></div><div class="chips" id="rooms"></div></div>
-    <div class="sum"><div class="big" id="now"></div><p>כולל התקנה ומע"מ. המחיר הסופי נקבע אחרי מדידה.</p>
+      <p style="font-size:14px;color:var(--mute)">מספיק בערך. מודדים אצלך לפני שמזמינים.</p></div>
+      <div class="row"><span id="ql"></span><div class="step"><button data-q="1" aria-label="עוד אחד">+</button><b id="qv"></b><button data-q="-1" aria-label="אחד פחות">−</button></div></div></details>
+    <details class="sec" id="s2"><summary><span id="h2"></span><small id="t2"></small></summary><div id="b2"></div></details>
+    <details class="sec" id="s3"><summary>תריס ורשת<small id="t3"></small></summary><div id="b3"></div></details>
+    <details class="sec" id="s4"><summary>הקיר והפתח<small id="t4"></small></summary><div id="b4"></div></details>
+    <div class="f sec" style="padding-top:16px"><div class="l"><span>איפה בבית?</span></div><div class="chips" id="rooms"></div></div>
+    <div class="sum"><div class="big" id="now"></div><p>כולל התקנה ומע"מ, לפני נסיעה. סופי אחרי מדידה.</p>
       <button class="btn" id="add">הוספה להצעה</button><p id="added" role="status" style="font-size:15px;color:var(--sea);font-weight:600"></p></div>
   </div>
 </div></section>
-
 <style>
 .quote{background:var(--foam);padding:46px 0}
 .quote>.w>h2,.boss h2{font-size:clamp(28px,4.4vw,40px)}
@@ -110,16 +122,32 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sea);cursor
 .send input[type=text],.send input[type=tel]{display:block;width:100%;min-height:50px;margin-top:6px;padding:8px 12px;border:1.5px solid #7f98a1;border-radius:8px;background:#fff}
 .err{color:#a5230a;font-weight:600;min-height:1.5em;margin-top:8px}
 .tiny{font-size:14px;color:var(--mute);margin-top:10px}
+.lines{grid-column:1/-1;font-size:14px;margin-top:8px}
+.lines div,.sumr div{display:flex;justify-content:space-between;gap:14px;padding:4px 0;border-top:1px dotted var(--line)}
+.lines span:last-child,.sumr span:last-child{white-space:nowrap}
+.it{align-items:start}.it p{line-height:1.45}
+.sumr{padding-top:12px;font-size:15px}.sumr div{border:0}
+.job{background:#fff;padding:20px 18px;margin-top:22px}@media(min-width:600px){.job{padding:24px 34px}}
+.job h3{font-size:22px}.j2{display:grid;gap:0 34px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
 </style>
+
 <section class="quote" id="quote"><div class="w">
   <h2>הצעת המחיר שלך</h2>
+  <div class="job"><h3>איפה הבית ואיך מגיעים אליו?</h3><div class="j2">
+    <div class="f"><label for="city" style="font-weight:600">עיר</label><select id="city"></select></div>
+    <div class="f"><label class="l" for="km"><span>מרחק מנתניה <small>בק"מ, בערך</small></span><output id="kmo"></output></label><input type="range" id="km" min="0" max="150"></div>
+    <div class="row"><span>קומה</span><div class="step"><button data-fl="1" aria-label="קומה למעלה">+</button><b id="flv"></b><button data-fl="-1" aria-label="קומה למטה">−</button></div></div>
+    <div class="f"><div class="l"><span>יש מעלית?</span></div><div class="chips" id="lift"></div></div>
+    <div class="f"><div class="l"><span>כמה זה דחוף?</span></div><div class="chips" id="urg"></div></div>
+  </div></div>
   <div class="q2">
     <article class="paper">
       <header><div><b>ישראל אלומיניום</b><span>אחד העם 22, נתניה</span></div><div style="text-align:left"><b style="font-size:16px">הצעת מחיר ראשונית</b><span id="date"></span></div></header>
       <div id="items"></div>
       <p id="empty" style="padding:26px 0">עוד אין כאן כלום. בוחרים למעלה עבודה ולוחצים "הוספה להצעה".</p>
-      <div class="tot" id="tot"><span>סך הכול</span><b id="total"></b></div>
-      <ul><li>כולל התקנה ומע"מ</li><li>המחיר הסופי נקבע אחרי מדידה בבית</li></ul>
+      <div class="sumr" id="sumr"></div>
+      <div class="tot" id="tot"><span>סך הכול כולל מע"מ</span><b id="total"></b></div>
+      <ul id="notes"></ul>
     </article>
     <form class="send" id="form" novalidate>
       <h3 style="font-size:22px">לתאם מדידה</h3>
@@ -133,7 +161,6 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sea);cursor
     </form>
   </div>
 </div></section>
-
 <style>
 .boss{background:var(--deep);color:#fff;padding:50px 0}
 .boss .q2{margin-top:26px;gap:36px}
@@ -149,13 +176,20 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sea);cursor
 .pl input{width:100%;min-height:44px;border:0;border-radius:6px;background:#fff;color:var(--ink);text-align:center;font-weight:600;font-size:16px}
 .pl .hd{padding:0;font-size:14px;text-align:center}
 .boss .btn{max-width:420px}.boss .btn.alt{background:none;color:#fff;border-color:#fff;min-height:46px;font-size:16px}
+.pl summary::before{content:"+";width:26px;font-size:22px;font-weight:500}.pl details[open]>summary::before{content:"−"}
+.pl summary{min-height:50px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:17px;border-bottom:1px solid #ffffff55}
+.pl div{grid-template-columns:minmax(0,1fr) 96px}
+.pl label.on{display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer}.pl label.on input,.see input{width:24px;height:24px;min-height:0;flex:none;margin:0;accent-color:#f2a900}
+.see{display:flex;gap:12px;align-items:center;min-height:46px;margin-top:14px;cursor:pointer}
 </style>
+
 <section class="boss" id="boss"><div class="w">
   <h2>עד כאן מה שהלקוח רואה. זה מה שישראל מקבל</h2>
   <div class="q2">
     <div><div class="phone"><header>WhatsApp, לקוח חדש</header><div><p class="bub" id="msg"></p></div></div>
       <a class="btn alt" id="wa" target="_blank" rel="noopener" style="margin-inline:auto">לשלוח את ההודעה לעצמי לבדיקה</a></div>
-    <div><h3>המחירון בידיים שלך</h3><p style="margin-top:6px">תשנה כאן מספר, וההצעה למעלה מתעדכנת מיד. המספרים עכשיו הם רק לדוגמה.</p>
+    <div><h3>המחירון בידיים שלך</h3><p style="margin-top:6px">תשנה כל מספר, וההצעה למעלה מתעדכנת מיד. המחירים לפני מע"מ, ועכשיו הם רק לדוגמה.</p>
+      <label class="see"><input type="checkbox" id="see"><span>להראות ללקוח את פירוט המחיר</span></label>
       <div class="pl" id="pl"></div>
       <button class="btn alt" id="reset" style="width:auto;margin-top:16px">חזרה למחירי הדוגמה</button>
       <a class="btn" style="margin-top:26px" target="_blank" rel="noopener" href="https://wa.me/972554608911?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%94%D7%93%D7%92%D7%9E%D7%94%20%D7%A9%D7%9C%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20%D7%90%D7%9C%D7%95%D7%9E%D7%99%D7%A0%D7%99%D7%95%D7%9D">לדבר עם דניאל על הכלי</a></div>
@@ -165,137 +199,239 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sea);cursor
 
 <script>
 {
-const $=i=>document.getElementById(i),KEY='israel-alu-1',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-/* n name, u unit (m = per sqm, 1 = each), p sample price range, w/h = [min,max,start], act = labels of the move button [open it, close it] */
+const $=i=>document.getElementById(i),KEY='israel-alu-2',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* ===== PRICE LIST. key: [group, label, unit, sample price before VAT]. The owner edits these on the page. ===== */
+const D={
+ s7000:['חלונות','הזזה, סדרה 7000','למ"ר',900],s1700:['חלונות','הזזה בלגי, 1700','למ"ר',1200],s9000:['חלונות','הזזה, סדרה 9000','למ"ר',1100],
+ s4500:['חלונות','ציר ודריי קיפ, 4500','למ"ר',1350],s4300:['חלונות','ציר ודריי קיפ בלגי, 4300','למ"ר',1550],s4400:['חלונות','קיפ, 4400','למ"ר',1000],
+ sfix:['חלונות','חלון קבוע','למ"ר',650],sfixb:['חלונות','חלון קבוע בלגי','למ"ר',1100],s7300:['חלונות','יציאה בלגי, 7300','למ"ר',1550],slift:['חלונות','יציאה מתרוממת','למ"ר',1700],
+ pocket:['חלונות','הזזה לתוך כיס בקיר','ליחידה',400],sash:['חלונות','כל כנף מעל שתיים','ליחידה',180],kip:['חלונות','מנגנון דריי קיפ','ליחידה',250],
+ foam:['תריסים','שלב מוקצף','למ"ר',550],ext:['תריסים','שלב משוך','למ"ר',900],light:['תריסים','שלב אור','למ"ר',1050],shslide:['תריסים','תריס הזזה','למ"ר',700],
+ man:['תריסים','מנגנון ידני עם רצועה','ליחידה',250],mot:['תריסים','מנוע חשמלי','ליחידה',900],rem:['תריסים','שלט רחוק','ליחידה',150],app:['תריסים','שליטה מהטלפון','ליחידה',350],crank:['תריסים','גיבוי ידני להפסקת חשמל','ליחידה',300],
+ gins:['זכוכית','בידודית','למ"ר',150],gtem:['זכוכית','מחוסמת','למ"ר',120],gtri:['זכוכית','טריפלקס','למ"ר',180],gaco:['זכוכית','אקוסטית','למ"ר',320],gmil:['זכוכית','חלבית','למ"ר',90],gsmo:['זכוכית','כהה','למ"ר',110],
+ nsl:['רשתות','רשת הזזה','ליחידה',180],nro:['רשתות','רשת נגללת','ליחידה',320],npl:['רשתות','רשת פליסה','ליחידה',450],
+ cstd:['צבעים','כל צבע שאינו לבן','תוספת ב-%',8],cwood:['צבעים','דמוי עץ','תוספת ב-%',15],
+ wcon:['קיר ופתח','קיר בטון','ליחידה',180],wgyp:['קיר ופתח','קיר גבס','ליחידה',80],wsto:['קיר ופתח','חיפוי אבן','ליחידה',250],orem:['קיר ופתח','פירוק ופינוי הישן','ליחידה',165],ocut:['קיר ופתח','פתיחה או הגדלה של פתח','ליחידה',900],
+ ins:['התקנה ונסיעה','התקנה, בסיס','ליחידה',250],insm:['התקנה ונסיעה','התקנה, לפי גודל','למ"ר',120],km:['התקנה ונסיעה','נסיעה','לק"מ',6],free:['התקנה ונסיעה','ק"מ ראשונים בלי תשלום','ק"מ',10],stair:['התקנה ונסיעה','סחיבה בלי מעלית','לקומה, לכל חלון',40],urg:['התקנה ונסיעה','עבודה דחופה','תוספת ב-%',10],
+ rmot:['תיקונים','מנוע שלא עובד','ליחידה',650],rsl:['תיקונים','החלפת שלב','לשלב',250],rstr:['תיקונים','החלפת רצועה','ליחידה',220],rup:['תיקונים','מידני לחשמלי','ליחידה',1100],rwh:['תיקונים','חלון שנתקע','ליחידה',280],rgl:['תיקונים','החלפת זכוכית','למ"ר',350],
+ minm:['כללי','מינימום לחישוב','מ"ר',1],disc:['כללי','הנחה מ-4 חלונות ומעלה','ב-%',5],vat:['כללי','מע"מ','ב-%',18],spread:['כללי','טווח למעלה ולמטה','ב-%',7]};
+/* products. ser: series [key, name, hint, belgian?] */
 const P={
- slide:{m:'new',n:'חלון הזזה',u:'m',p:[950,1150],w:[60,240,160],h:[50,140,120],act:['לפתוח את החלון','לסגור את החלון']},
- shut:{m:'new',n:'תריס חשמלי',u:'m',p:[1100,1350],w:[60,240,160],h:[60,140,120],act:['להוריד את התריס','להרים את התריס']},
- tilt:{m:'new',n:'דריי קיפ',u:'m',p:[1300,1550],w:[50,120,80],h:[60,140,120],act:['לפתוח את החלון','לסגור את החלון']},
- patio:{m:'new',n:'יציאה למרפסת',u:'m',p:[1050,1300],w:[140,300,240],h:[190,235,215],act:['לפתוח את הדלת','לסגור את הדלת']},
- net:{m:'new',n:'רשת לחלון',u:'1',p:[180,280],w:[60,240,160],h:[50,140,120],act:['להזיז את הרשת','להחזיר את הרשת']},
- motor:{m:'fix',n:'המנוע לא עובד',u:'1',p:[420,1100]},
- slats:{m:'fix',n:'שלבים שבורים',u:'1',p:[250,350]},
- strap:{m:'fix',n:'הרצועה נקרעה',u:'1',p:[180,280]},
- up:{m:'fix',n:'מידני לחשמלי',u:'1',p:[900,1600],act:['לראות אחרי','לראות לפני']}};
-const OLD=[120,200],C=[['לבן','#f4f6f6',0],['כסף','#b9c2c6',0],['אנתרציט','#3d474c',.05],['שחור','#1e2224',.05],['חום','#5a3f2f',.05]];
-const G=[['בידודית',0],['מחוסמת',90],['אקוסטית',260]],ROOMS=['סלון','מטבח','חדר שינה','חדר ילדים','ממ"ד'],WHEN=['בוקר','צהריים','אחר הצהריים'];
-const mk=t=>({t,w:P[t].w?.[2]||160,h:P[t].h?.[2]||120,q:t==='slats'?3:1,c:0,g:0,old:false,r:0});
-const fresh=()=>({cur:mk('shut'),items:[],pr:{},when:0});
+ slide:{m:'new',n:'חלון הזזה',w:[60,300,160],h:[50,150,120],ser:[['s7000','קלאסי 7000','למפתח בינוני'],['s1700','בלגי 1700','מסגרת דקה',1],['s9000','קלאסי 9000','למפתח גדול ורוח']]},
+ tilt:{m:'new',n:'דריי קיפ',w:[50,130,80],h:[60,150,120],ser:[['s4500','4500','קלאסי'],['s4300','בלגי 4300','מסגרת דקה',1]]},
+ side:{m:'new',n:'חלון ציר',w:[50,200,100],h:[60,150,120],ser:[['s4500','4500','קלאסי'],['s4300','בלגי 4300','מסגרת דקה',1]]},
+ kip:{m:'new',n:'חלון קיפ',w:[40,140,80],h:[40,100,60],ser:[['s4400','4400','לאמבטיה ולמטבח']]},
+ fix:{m:'new',n:'חלון קבוע',w:[40,250,120],h:[40,150,120],ser:[['sfix','קלאסי','לא נפתח'],['sfixb','בלגי','עם חלוקה',1]]},
+ patio:{m:'new',n:'יציאה למרפסת',w:[140,360,240],h:[190,235,215],ser:[['s9000','קלאסי 9000','הזזה'],['s7300','בלגי 7300','מסגרת דקה',1],['slift','מתרוממת','לכנפיים כבדות']]},
+ shut:{m:'new',n:'תריס גלילה',w:[60,300,160],h:[60,150,120]},
+ net:{m:'new',n:'רשת לחלון',w:[60,240,160],h:[50,150,120]},
+ motor:{m:'fix',n:'המנוע לא עובד',k:'rmot'},slats:{m:'fix',n:'שלבים שבורים',k:'rsl'},strap:{m:'fix',n:'הרצועה נקרעה',k:'rstr'},up:{m:'fix',n:'מידני לחשמלי',k:'rup'},wheel:{m:'fix',n:'חלון שנתקע',k:'rwh'},
+ gfix:{m:'fix',n:'זכוכית שבורה',k:'rgl',w:[40,200,140],h:[40,150,110]}};
+const C=[['לבן','#f4f6f6'],['שמנת','#efe3c4'],['כסף','#b9c2c6'],['אפור','#858f94'],['אנתרציט','#3d474c'],['שחור','#1e2224'],['ברונזה','#6b5038'],['חום','#4a3021'],['ירוק כהה','#234a3b'],['כחול כהה','#23405f'],['אלון','url(#oak)',1],['אגוז','url(#nut)',1]];
+const CSS=['','','','','','','','','','','linear-gradient(90deg,#c6935a,#b57f45 40%,#cd9c65 60%,#b98549)','linear-gradient(90deg,#6f4527,#5c371d 45%,#7c5030 65%,#623c21)'];
+const G=[['שקופה רגילה',0],['בידודית','gins','פחות חום ורעש'],['מחוסמת','gtem','חזקה יותר'],['טריפלקס','gtri','לא מתפזרת'],['אקוסטית','gaco','לרחוב רועש'],['חלבית','gmil','לפרטיות'],['כהה','gsmo','פחות סינוור']];
+const SL=[['מוקצף','foam','מבודד'],['משוך','ext','עבה וחזק'],['אור','light','מכניס אור ואוויר']],CT=[['מתג בקיר',0],['שלט רחוק','rem'],['מהטלפון','app']];
+const NT=[['בלי',0],['הזזה','nsl'],['נגללת','nro'],['פליסה','npl']],SH=[['בלי תריס'],['הזזה'],['גלילה ידני'],['גלילה חשמלי']];
+const WL=[['בלוק',0],['בטון','wcon'],['גבס','wgyp'],['אבן','wsto'],['לא יודע',0]],OP=[['מחליפים חלון קיים','orem','כולל פירוק ופינוי'],['הפתח מוכן',0,'בנייה או שיפוץ'],['צריך לפתוח או להגדיל','ocut','עבודה בקיר']];
+const ROOMS=['סלון','מטבח','חדר שינה','חדר ילדים','ממ"ד','אמבטיה','מרפסת'],WHEN=['בוקר','צהריים','אחר הצהריים'];
+const CITY=[['נתניה',0],['כפר יונה',10],['אבן יהודה',10],['קדימה צורן',13],['הרצליה',20],['רעננה',20],['כפר סבא',22],['הוד השרון',24],['חדרה',25],['פרדס חנה',32],['תל אביב',32],['פתח תקווה',32],['ראשון לציון',45],['חיפה',62],['מקום אחר',null]];
+const nw=t=>P[t].m==='new',opens=t=>['slide','tilt','side','kip','fix','patio'].includes(t),ser=i=>P[i.t].ser?.[i.s]||P[i.t].ser?.[0];
+const mk=t=>({t,w:P[t].w?.[2]||160,h:P[t].h?.[2]||120,q:t==='slats'?3:1,s:0,k:0,n:2,d:0,c:0,g:opens(t)?1:0,sh:t==='shut'?3:0,sl:0,ct:0,bk:0,nt:t==='net'?1:0,wl:0,op:nw(t)?0:1,r:0});
+const fresh=()=>({cur:mk('slide'),items:[],pr:{},off:{},see:true,job:{city:0,km:0,fl:1,lift:0,urg:0,when:0}});
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&P[s.cur?.t])S={...S,...s}}catch(e){}
-const price=t=>S.pr[t]||P[t].p,r10=n=>Math.round(n/10)*10,num=n=>n.toLocaleString('he-IL');
-const rng=([a,b])=>a===b?`${num(a)} ₪`:`${num(a)} עד ${num(b)} ₪`;
-const glassy=t=>['slide','tilt','patio'].includes(t),isNew=t=>P[t].m==='new';
-function cost(i){const p=price(i.t),area=Math.max(1,i.w*i.h/1e4);
- return[0,1].map(k=>r10(((P[i.t].u==='m'?area*(p[k]*(1+C[i.c][2])+(glassy(i.t)?G[i.g][1]:0)):p[k])+(i.old&&isNew(i.t)?OLD[k]:0))*i.q))}
-const total=()=>S.items.reduce((a,i)=>{const c=cost(i);return[a[0]+c[0],a[1]+c[1]]},[0,0]);
-const desc=i=>[isNew(i.t)?`רוחב ${i.w}, גובה ${i.h} ס"מ`:'',isNew(i.t)?C[i.c][0]:'',glassy(i.t)?'זכוכית '+G[i.g][0]:'',i.t==='slats'?`${i.q} שלבים`:i.q>1?`${i.q} יחידות`:'',i.old&&isNew(i.t)?'כולל פירוק הישן':''].filter(Boolean).join(', ');
+const V=k=>S.pr[k]??D[k][3],r10=n=>Math.round(n/10)*10,nis=n=>Math.round(n).toLocaleString('he-IL')+' ₪';
+const rng=n=>{const a=r10(n*(1-V('spread')/100)),b=r10(n*(1+V('spread')/100));return a===b?nis(a):`${a.toLocaleString('he-IL')} עד ${nis(b)}`};
 
-/* ---------- drawing, in centimetres ---------- */
-const R=(x,y,w,h,e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" ${e}/>`;
-const frame=(x,y,w,h,c,t)=>`<path fill-rule="evenodd" fill="${c}" d="M${x} ${y}h${w}v${h}h${-w}zM${x+t} ${y+t}v${h-2*t}h${w-2*t}v${-(h-2*t)}z"/><path d="M${x+.4} ${y+h}V${y+.4}H${x+w}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/>`+R(x+t,y+t,w-2*t,h-2*t,'fill="none" stroke="#000" stroke-opacity=".32" stroke-width=".7"')+R(x,y,w,h,'fill="none" stroke="#000" stroke-opacity=".28" stroke-width=".5"');
-const sash=(x,y,w,h,c,t)=>R(x+t,y+t,w-2*t,h-2*t,'fill="#cfeaf0" opacity=".2"')+`<path d="M${x+w*.12} ${y+h-t}L${x+w*.55} ${y+t}h${w*.16}L${x+w*.28} ${y+h-t}z" fill="#fff" opacity=".22"/>`+frame(x,y,w,h,c,t);
-const outside=V=>R(0,0,V,130,'fill="url(#sky)"')+`<circle cx="${V*.63}" cy="58" r="11" fill="#fff6cf"/><g fill="#fff" opacity=".9"><ellipse cx="${V*.4}" cy="52" rx="19" ry="4.5"/><ellipse cx="${V*.43}" cy="48" rx="11" ry="4.5"/></g>`
- +`<path d="M${V*.515} 76q9 -9 19 0q-9.500 -3.500 -19 0z" fill="#e2562f"/><path d="M${V*.515+1} 76l8 11l9 -11" fill="none" stroke="#33505a" stroke-width=".4"/><circle cx="${V*.515+9}" cy="88" r="1.500" fill="#22343b"/>`
+/* ===== pricing: every choice becomes a line ===== */
+function lines(i){const L=[],p=P[i.t],ar=p.w?Math.max(V('minm'),i.w*i.h/1e4):0,add=(n,v)=>v&&L.push([n,v*i.q]);
+ if(!nw(i.t)){add(p.n,V(p.k)*(i.t==='gfix'?ar:1));if(i.t==='gfix'&&G[i.g][1])add('זכוכית '+G[i.g][0],V(G[i.g][1])*ar);if(i.t==='up'){if(CT[i.ct][1])add(CT[i.ct][0],V(CT[i.ct][1]));if(i.bk)add('גיבוי ידני',V('crank'))}return L}
+ let base=0;
+ if(p.ser){const s=ser(i);base=V(s[0])*ar;add(`${p.n}, ${s[1]}`,base);
+  if(i.t==='slide'||i.t==='patio'){if(i.k)add('הזזה לתוך כיס',V('pocket'));if(i.n>2)add(`${i.n} כנפיים`,V('sash')*(i.n-2))}
+  if(i.t==='tilt')add('מנגנון דריי קיפ',V('kip'));
+  if(G[i.g][1])add('זכוכית '+G[i.g][0],V(G[i.g][1])*ar)}
+ let sh=0;
+ if(i.sh===1){sh=V('shslide')*ar;add('תריס הזזה',sh)}
+ if(i.sh>1){sh=V(SL[i.sl][1])*ar;add('תריס, שלב '+SL[i.sl][0],sh);add(i.sh===2?'מנגנון ידני':'מנוע',V(i.sh===2?'man':'mot'));if(i.sh===3){if(CT[i.ct][1])add(CT[i.ct][0],V(CT[i.ct][1]));if(i.bk)add('גיבוי ידני',V('crank'))}}
+ if(i.nt)add('רשת '+NT[i.nt][0],V(NT[i.nt][1]));
+ if(i.c)add('צבע '+C[i.c][0],(base+sh+(i.t==='net'?V(NT[i.nt][1]):0))*V(C[i.c][2]?'cwood':'cstd')/100);
+ if(i.t!=='net'){add('התקנה',V('ins')+V('insm')*ar);if(WL[i.wl][1])add('קיר '+WL[i.wl][0],V(WL[i.wl][1]));if(OP[i.op][1])add(i.op===2?'פתיחת הפתח':'פירוק ופינוי',V(OP[i.op][1]))}
+ return L}
+const sum=L=>L.reduce((a,l)=>a+l[1],0),vat=n=>n*(1+V('vat')/100);
+function bill(items){const j=S.job,E=[],sub=items.reduce((a,i)=>a+sum(lines(i)),0),big=items.filter(i=>nw(i.t)&&i.t!=='net'),u=big.reduce((a,i)=>a+i.q,0);
+ if(u>=4&&V('disc'))E.push([`הנחה על ${u} חלונות`,-big.reduce((a,i)=>a+sum(lines(i)),0)*V('disc')/100]);
+ const kmx=Math.max(0,j.km-V('free'));if(kmx)E.push([`נסיעה, ${kmx} ק"מ × ${V('km')} ₪`,kmx*V('km')]);
+ if(j.lift&&j.fl>1&&u)E.push([`קומה ${j.fl} בלי מעלית`,(j.fl-1)*V('stair')*u]);
+ if(j.urg)E.push(['עבודה דחופה',sub*V('urg')/100]);
+ const net=sub+sum(E);return{sub,E,net,tax:net*V('vat')/100,all:vat(net)}}
+const spec=i=>{const a=[];if(P[i.t].w)a.push(`רוחב ${i.w}, גובה ${i.h} ס"מ`);
+ if(P[i.t].ser&&P[i.t].ser.length>1)a.push(ser(i)[1]);
+ if(i.t==='slide'||i.t==='patio')a.push(i.k?'נכנס לכיס בקיר':`${i.n} כנפיים`);if(i.t==='tilt'||(i.t==='side'&&i.n<2))a.push('נפתח ל'+(i.d?'שמאל':'ימין'));if(i.t==='side'&&i.n>1)a.push('2 כנפיים');
+ if(opens(i.t)||i.t==='gfix')a.push('זכוכית '+G[i.g][0]);if(nw(i.t))a.push(C[i.c][0]);
+ if(i.sh===1)a.push('תריס הזזה');if(i.sh>1)a.push(`${i.t==='shut'?'':'תריס '}${i.sh===2?'ידני':'חשמלי'}, שלב ${SL[i.sl][0]}`);if(i.sh===3||i.t==='up'){a.push(CT[i.ct][0]);if(i.bk)a.push('גיבוי ידני')}
+ if(i.nt)a.push('רשת '+NT[i.nt][0]);if(nw(i.t)&&i.t!=='net'){a.push(WL[i.wl][0]==='לא יודע'?'סוג קיר לבדיקה':'קיר '+WL[i.wl][0]);a.push(['כולל פירוק הישן','הפתח מוכן','צריך לפתוח בקיר'][i.op])}
+ if(i.q>1)a.push(i.t==='slats'?`${i.q} שלבים`:`${i.q} יחידות`);return a.join(', ')};
+
+/* ===== drawing, in centimetres ===== */
+const R=(x,y,w,h,e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" ${e}/>`,pts=a=>a.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+const frame=(x,y,w,h,c,t)=>`<path fill-rule="evenodd" fill="${c}" d="M${x} ${y}h${w}v${h}h${-w}zM${x+t} ${y+t}v${h-2*t}h${w-2*t}v${-(h-2*t)}z"/>`+R(x+t,y+t,w-2*t,h-2*t,'fill="none" stroke="#000" stroke-opacity=".32" stroke-width=".7"')+R(x,y,w,h,'fill="none" stroke="#000" stroke-opacity=".28" stroke-width=".5"');
+/* one sash as a quad (tl,tr,br,bl), so it can swing or tip */
+function quad(A,B,Cc,Dd,w,h,c,t,g,bel){const p=(u,v)=>[0,1].map(k=>(A[k]*(1-u)+B[k]*u)*(1-v)+(Dd[k]*(1-u)+Cc[k]*u)*v),a=t/w,b=t/h,I=[p(a,b),p(1-a,b),p(1-a,1-b),p(a,1-b)],ov=[['#cfeaf0',.1],['#cfeaf0',.2],['#cfeaf0',.18],['#d4ebe4',.24],['#bfe0ea',.28],['#fbfdfd',.8],['#14242b',.5]][g]||['#cfeaf0',.18];let m='';
+ if(bel){const n=Math.max(1,Math.round(w/42)),k=Math.max(2,Math.round(h/42));for(let j=1;j<n;j++)m+=`M${pts([p(j/n,b),p(j/n,1-b)])}`;for(let j=1;j<k;j++)m+=`M${pts([p(a,j/k),p(1-a,j/k)])}`}
+ return`<path d="M${pts(I)}z" fill="${ov[0]}" opacity="${ov[1]}"/><path d="M${pts([p(.14,1-b),p(.52,b),p(.68,b),p(.3,1-b)])}z" fill="#fff" opacity="${g===5?.35:.2}"/>`+(m?`<path d="${m}" stroke="#000" stroke-opacity=".35" stroke-width="2.6" fill="none"/><path d="${m}" stroke="${c}" stroke-width="1.8" fill="none"/>`:'')
+ +`<path fill-rule="evenodd" fill="${c}" d="M${pts([A,B,Cc,Dd])}zM${pts(I)}z"/><path d="M${pts([Dd,A,B])}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/><path d="M${pts(I)}zM${pts([A,B,Cc,Dd])}z" fill="none" stroke="#000" stroke-opacity=".32" stroke-width=".6"/>`}
+const sash=(x,y,w,h,c,t,g=1,bel=0)=>quad([x,y],[x+w,y],[x+w,y+h],[x,y+h],w,h,c,t,g,bel);
+const outside=V=>R(0,0,V,130,'fill="url(#sky)"')+`<circle cx="${V*.63}" cy="58" r="11" fill="#fff6cf"/><g fill="#fff" opacity=".9"><ellipse cx="${V*.4}" cy="52" rx="19" ry="4.5"/><ellipse cx="${V*.43}" cy="48" rx="11" ry="4.5"/></g><path d="M${V*.515} 76q9 -9 19 0q-9.5 -3.5 -19 0z" fill="#e2562f"/><path d="M${V*.515+1} 76l8 11l9 -11" fill="none" stroke="#33505a" stroke-width=".4"/><circle cx="${V*.515+9}" cy="88" r="1.5" fill="#22343b"/>`
  +R(0,118,V,80,'fill="url(#seag)"')+Array.from({length:14},(_,j)=>`<path d="M${(j*61)%V} ${124+(j*17)%48}h${9+j%4*4}" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/>`).join('')
- +`<path d="M0 178q${V*.25} -13 ${V*.5} -4t${V*.5} -6v60H0z" fill="#7fa65f"/><path d="M0 192q${V*.3} -9 ${V*.6} 0t${V*.4} -4v50H0z" fill="#5f8a4b"/>`
- +R(0,212,V,60,'fill="#d9cbb3"')+R(0,172,V,40,'fill="#fff" opacity=".28"')+R(0,170,V,2.500,'fill="#eef2f3"')+Array.from({length:Math.ceil(V/45)},(_,j)=>R(j*45+12,170,2,44,'fill="#eef2f3"')).join('');
-const curtain=(x,y,w,h,c,roll,tilt=0)=>`<g clip-path="url(#hole)"><g transform="translate(0 ${-(1-roll)*h}) rotate(${tilt} ${x+w/2} ${y+h})">${R(x-4,y-30,w+8,h+30,`fill="${c}"`)}${R(x-4,y-30,w+8,h+30,'fill="url(#slat)"')}${R(x-4,y+h-5,w+8,5,`fill="${c}" stroke="#0005" stroke-width=".5"`)}</g></g>`;
-const box=(x,y,w,h,c)=>R(x-4,y-22,w+8,22,`fill="${c}" stroke="#0004" stroke-width=".5" rx="1"`)+R(x-4,y-22,w+8,6,'fill="#fff" opacity=".35"')+R(x-4,y,5,h,`fill="${c}" stroke="#0004" stroke-width=".5"`)+R(x+w-1,y,5,h,`fill="${c}" stroke="#0004" stroke-width=".5"`);
-const wallSwitch=(x,y)=>R(x,y,11,15,'fill="#fff" stroke="#9aaab0" stroke-width=".6" rx="1.500"')+`<path d="M${x+5.500} ${y+2.500}l3 4h-6zM${x+5.500} ${y+12.500}l3 -4h-6z" fill="#0d6079"/>`;
-function thing(i,x,y,o){ // o: 0 rest, 1 moved
- const c=C[i.c][1],w=i.w,h=i.h,t=i.t,old='#e6e3da';
- if(t==='slide'||t==='patio'){const s=w/2+2,T=t==='patio'?6:4.500;return frame(x-2,y-2,w+4,h+4,c,3.500)+sash(x+1,y+1,s-1,h-2,c,T)+sash(x+w/2-2-o*(w/2-6),y+1,s,h-2,c,T)+R(x+w/2-.2-o*(w/2-6),y+h*.42,1.500,h*.15,'fill="#0008" rx=".7"')}
- if(t==='tilt'){const k=1-o*.62,ww=w*k;return frame(x-2,y-2,w+4,h+4,c,4)+(o?`<g transform="translate(${x+1} ${y+1}) skewY(${o*7})">${sash(0,0,ww-1,h-2,c,5)}${R(ww-4.500,h*.44,2,h*.13,'fill="#0008"')}</g>`:sash(x+1,y+1,w-2,h-2,c,5.500)+R(x+w-5,y+h*.44,2,h*.13,'fill="#0008"'))}
- if(t==='net'){const s=w/2+2,nx=x+w/2-2-o*(w/2-4);return frame(x-2,y-2,w+4,h+4,'#f4f6f6',3.500)+sash(x+1,y+1,s-1,h-2,'#f4f6f6',4.500)+R(nx+2,y+2,s-4,h-4,'fill="#1b2a30" opacity=".18"')+R(nx+2,y+2,s-4,h-4,'fill="url(#mesh)"')+frame(nx,y+1,s,h-2,c,3)}
- const fr=frame(x-2,y-2,w+4,h+4,'#f1f1ee',3)+sash(x+1,y+1,w/2+1,h-2,'#f1f1ee',4)+sash(x+w/2-2,y+1,w/2+1,h-2,'#f1f1ee',4);
- if(t==='shut')return fr+curtain(x,y,w,h,c,.06+o*.94)+box(x,y,w,h,c)+wallSwitch(x+w+14,y+h*.5);
- if(t==='motor')return fr+curtain(x,y,w,h,old,.55,3.200)+box(x,y,w,h,old)+wallSwitch(x+w+14,y+h*.5);
- if(t==='slats'){let s='';const n=Math.min(i.q,9);for(let j=0;j<n;j++){const yy=y+h*.22+((j*.382)%1)*h*.68,a=[7,-5,10,-8][j%4],xx=x+w*(.08+.1*(j%4));s+=R(x+2,yy,w-4,4.600,'fill="#16262d"')+`<g transform="rotate(${a} ${xx+w*.3} ${yy})">${R(xx,yy+2.500,w*.66,4.600,`fill="${old}" stroke="#0007" stroke-width=".5"`)}</g>`}return fr+curtain(x,y,w,h,old,1)+`<g clip-path="url(#hole)">${s}</g>`+box(x,y,w,h,old)}
- const strap=(a,b)=>`<path d="${a}" fill="none" stroke="#8c7a5c" stroke-width="2.600"/>`+R(x+w+9,y+h+8,8,16,'fill="#efece4" stroke="#9aaab0" stroke-width=".6" rx="1"')+(b||'');
- if(t==='strap')return fr+curtain(x,y,w,h,old,.72,0)+box(x,y,w,h,old)+strap(`M${x+w+12} ${y-6}V${y+h*.34}q0 5 5 8M${x+w+13} ${y+h+9}V${y+h*.72}q0 -6 -6 -9`);
- const after=o>.5,cc=after?'#f4f6f6':old;return fr+curtain(x,y,w,h,cc,after?.5:.72)+box(x,y,w,h,cc)+(after?wallSwitch(x+w+14,y+h*.5):strap(`M${x+w+13} ${y-6}V${y+h+9}`));
-}
-const DEFS=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7cc4e6"/><stop offset="1" stop-color="#e2f4f7"/></linearGradient><linearGradient id="seag" x2="0" y2="1"><stop stop-color="#1c7fa4"/><stop offset="1" stop-color="#4fb7c4"/></linearGradient><linearGradient id="wall" x1="0" x2="1" y2=".5"><stop stop-color="#e9ddca"/><stop offset=".5" stop-color="#f4ebdc"/><stop offset="1" stop-color="#ddcfb9"/></linearGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#b98d62"/><stop offset="1" stop-color="#95693f"/></linearGradient><pattern id="slat" width="10" height="5" patternUnits="userSpaceOnUse"><rect width="10" height="1.300" fill="#fff" opacity=".45"/><rect y="3.300" width="10" height="1.200" fill="#000" opacity=".12"/><rect y="4.400" width="10" height=".6" fill="#000" opacity=".5"/></pattern><pattern id="mesh" width="2.400" height="2.400" patternUnits="userSpaceOnUse"><path d="M0 0H2.400M0 0V2.400" stroke="#1b2a30" stroke-width=".35" opacity=".6"/></pattern>`;
-const FL=262;let op=0,V=380;
+ +`<path d="M0 178q${V*.25} -13 ${V*.5} -4t${V*.5} -6v60H0z" fill="#7fa65f"/><path d="M0 192q${V*.3} -9 ${V*.6} 0t${V*.4} -4v50H0z" fill="#5f8a4b"/>`+R(0,212,V,60,'fill="#d9cbb3"')+R(0,172,V,40,'fill="#fff" opacity=".28"')+R(0,170,V,2.5,'fill="#eef2f3"')+Array.from({length:Math.ceil(V/45)},(_,j)=>R(j*45+12,170,2,44,'fill="#eef2f3"')).join('');
+const curtain=(x,y,w,h,c,roll,tilt=0,sl=0)=>`<g clip-path="url(#hole)"><g transform="translate(0 ${-(1-roll)*h}) rotate(${tilt} ${x+w/2} ${y+h})">${R(x-4,y-30,w+8,h+30,`fill="${c}"`)}${R(x-4,y-30,w+8,h+30,`fill="url(#slat${sl})"`)}${R(x-4,y+h-5,w+8,5,`fill="${c}" stroke="#0005" stroke-width=".5"`)}</g></g>`;
+const box=(x,y,w,h,c,rail=1)=>R(x-4,y-22,w+8,20,`fill="${c}" stroke="#0004" stroke-width=".5" rx="1"`)+R(x-4,y-22,w+8,6,'fill="#fff" opacity=".3"')+(rail?R(x-4,y-2,5,h+2,`fill="${c}" stroke="#0004" stroke-width=".5"`)+R(x+w-1,y-2,5,h+2,`fill="${c}" stroke="#0004" stroke-width=".5"`):'');
+const sw=(x,y)=>R(x,y,11,15,'fill="#fff" stroke="#9aaab0" stroke-width=".6" rx="1.5"')+`<path d="M${x+5.5} ${y+2.5}l3 4h-6zM${x+5.5} ${y+12.5}l3 -4h-6z" fill="#0d6079"/>`;
+const remote=(x,y)=>R(x,y,9,24,'fill="#22323a" rx="2.5"')+`<circle cx="${x+4.5}" cy="${y+6}" r="2" fill="#fff"/><circle cx="${x+4.5}" cy="${y+12}" r="2" fill="#8fb7c4"/><circle cx="${x+4.5}" cy="${y+18}" r="2" fill="#fff"/>`;
+const phone=(x,y)=>R(x,y,12,24,'fill="#16262d" rx="2"')+R(x+1,y+2,10,19,'fill="#d8f0f5"')+`<path d="M${x+6} ${y+5}l3 4h-6zM${x+6} ${y+18}l3 -4h-6z" fill="#0d6079"/>`;
+const strap=(x,y,w,h,d)=>`<path d="${d}" fill="none" stroke="#8c7a5c" stroke-width="2.6"/>`+R(x+w+9,y+h+8,8,16,'fill="#efece4" stroke="#9aaab0" stroke-width=".6" rx="1"');
+const mesh=(x,y,w,h)=>R(x,y,w,h,'fill="#1b2a30" opacity=".16"')+R(x,y,w,h,'fill="url(#mesh)"');
+const ctl=(i,x,y,w,h)=>[sw,remote,phone][i.ct](x+w+14,y+h*.45);
+function thing(i,x,y,o,ro,md){
+ const c=C[i.c][1],w=i.w,h=i.h,t=i.t,old='#e6e3da',g=i.g,bel=ser(i)?.[3]?1:0,T=(t==='patio'?6:4.6)*(bel?.72:1),of=.1;let s='';
+ if(opens(t)){
+  if(i.sh>1)s+=curtain(x,y,w,h,c,ro,0,i.sl);
+  if(i.sh===1){const lv=(a)=>`<g transform="translate(${a} 0)">${R(0,y,w/2,h,`fill="${c}"`)}${R(4,y+4,w/2-8,h-8,'fill="url(#slat1)"')}${R(0,y,w/2,h,'fill="none" stroke="#0006" stroke-width=".7"')}</g>`;s+=`<g clip-path="url(#hole)">${lv(x-(1-ro)*w/2)}${lv(x+w/2+(1-ro)*w/2)}</g>`}
+  if(i.nt)s+=mesh(x+w/2,y,w/2,h);
+  s+=frame(x-2,y-2,w+4,h+4,c,bel?2.6:3.6);
+  if(t==='slide'||t==='patio'){const n=i.k?Math.min(2,i.n):i.n,a=(w+(n-1)*4)/n,st=a-4;let q='';
+   for(let j=0;j<n;j++){let m=0;if(i.k)m=(n===1||j===0?-1:1)*(n===1?w:a)*o;else if(n===4)m=j===1?-st*o:j===2?st*o:0;else m=-j*st*o;const sx=x+j*st+m;q+=sash(sx,y+1,a,h-2,c,T,g,bel);if(j===n-1||(n===4&&j===1)||(i.k&&j===0))q+=R(sx+(j===0||n===4&&j===2?(n===4?2:a-3.5):1.6),y+h*.43,1.5,h*.14,'fill="#000b" rx=".7"')}
+   s+=`<g clip-path="url(#hole)">${q}</g>`;
+   if(i.k&&o>.05)s+=(n===1?[x-w]:[x-w/2,x+w]).map(a=>R(a-(a<x?3:-3),y+2,n===1?w:w/2,h-4,`fill="#0d6079" fill-opacity="${.08*o}" stroke="#0d6079" stroke-width="1" stroke-dasharray="4 3" opacity="${o}"`)).join('')}
+  else if(t==='fix')s+=sash(x+1,y+1,w-2,h-2,c,T*.8,g,bel);
+  else{const n=t==='side'?i.n:1,a=(w-2)/n;
+   for(let j=0;j<n;j++){const X=x+1+j*a,rt=n>1?j===1:!i.d,X2=X+a,y1=y+1,y2=y+h-1; // rt: hinge on the right
+    if(o>.02&&(t==='kip'||(t==='tilt'&&md==='kip'))){const e=o*Math.min(7,h*.07);s+=quad([X-e*.5,y1+e*1.6],[X2+e*.5,y1+e*1.6],[X2,y2],[X,y2],a,h,c,T,g,bel)}
+    else{const m=a*(1-o*.6),e=o*6;s+=rt?quad([X2-m,y1-e*.2+e*.9],[X2,y1],[X2,y2],[X2-m,y2+e],m,h,c,Math.min(T,m*.2),g,bel)+R(X2-m+1.4,y+h*.45,1.7,h*.12,'fill="#000b" rx=".7"'):quad([X,y1],[X+m,y1-e*.2+e*.9],[X+m,y2+e],[X,y2],m,h,c,Math.min(T,m*.2),g,bel)+R(X+m-3.2,y+h*.45,1.7,h*.12,'fill="#000b" rx=".7"')}}}
+  if(i.sh>1)s+=box(x,y,w,h,c,0)+(i.sh===3?ctl(i,x,y,w,h):strap(x,y,w,h,`M${x+w+13} ${y-6}V${y+h+9}`));
+  return s}
+ const plain=(cr=0)=>frame(x-2,y-2,w+4,h+4,'#f1f1ee',3)+sash(x+1,y+1,w/2+1,h-2,'#f1f1ee',4)+(cr?`<g transform="rotate(${cr} ${x+w*.75} ${y+h})">${sash(x+w/2-2,y+1,w/2+1,h-2,'#f1f1ee',4)}</g>`:sash(x+w/2-2,y+1,w/2+1,h-2,'#f1f1ee',4));
+ if(t==='net'){const a=w/2+2,nx=x+w/2-2-o*(w/2-4);if(i.nt===1)return plain()+mesh(nx+2,y+2,a-4,h-4)+frame(nx,y+1,a,h-2,c,3);const k=(w-2)*(1-o*.86);return plain()+mesh(x+1,y+1,k,h-2)+(i.nt===3?Array.from({length:Math.max(3,Math.round(w/9))},(_,j,n=Math.max(3,Math.round(w/9)))=>`<path d="M${x+1+j*k/n} ${y+1}v${h-2}" stroke="#16262d" stroke-opacity="${j%2?.45:.2}" stroke-width=".7"/>`).join(''):'')+R(x+k-2,y+1,4,h-2,`fill="${c}" stroke="#0005" stroke-width=".5"`)+frame(x-2,y-2,w+4,h+4,c,3)}
+ if(t==='shut')return plain()+curtain(x,y,w,h,c,.06+ro*.94,0,i.sl)+box(x,y,w,h,c)+(i.sh===3?ctl(i,x,y,w,h):strap(x,y,w,h,`M${x+w+13} ${y-6}V${y+h+9}`));
+ if(t==='motor')return plain()+curtain(x,y,w,h,old,.55,3.2)+box(x,y,w,h,old)+sw(x+w+14,y+h*.5);
+ if(t==='slats'){let q='';const n=Math.min(i.q,9);for(let j=0;j<n;j++){const yy=y+h*.22+((j*.382)%1)*h*.68,a=[7,-5,10,-8][j%4],xx=x+w*(.08+.1*(j%4));q+=R(x+2,yy,w-4,4.6,'fill="#16262d"')+`<g transform="rotate(${a} ${xx+w*.3} ${yy})">${R(xx,yy+2.5,w*.66,4.6,`fill="${old}" stroke="#0007" stroke-width=".5"`)}</g>`}return plain()+curtain(x,y,w,h,old,1)+`<g clip-path="url(#hole)">${q}</g>`+box(x,y,w,h,old)}
+ if(t==='strap')return plain()+curtain(x,y,w,h,old,.72)+box(x,y,w,h,old)+strap(x,y,w,h,`M${x+w+12} ${y-6}V${y+h*.34}q0 5 5 8M${x+w+13} ${y+h+9}V${y+h*.72}q0 -6 -6 -9`);
+ if(t==='wheel')return plain(-3.4)+`<path d="M${x+w*.52} ${y+h+1}q${w*.2} 3 ${w*.42} 0" fill="none" stroke="#a5230a" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+ if(t==='gfix'){const X=x+w*.74,Y=y+h*.42;return plain()+`<g clip-path="url(#hole)"><path d="M${X-6} ${Y-4}l7 -5l6 6l-3 8l-9 1z" fill="#6fb6cf"/><path d="${[0,40,85,130,170,215,262,310].map((d,j)=>{const a=d*Math.PI/180,l=(j%2?.3:.2)*w;return`M${X} ${Y}l${(Math.cos(a)*l*.5+2).toFixed(1)} ${(Math.sin(a)*l*.5-1).toFixed(1)}l${(Math.cos(a+.25)*l*.55).toFixed(1)} ${(Math.sin(a+.25)*l*.55).toFixed(1)}`}).join('')}" fill="none" stroke="#fff" stroke-width="1"/></g>`}
+ const af=o>.5,cc=af?'#f4f6f6':old;return plain()+curtain(x,y,w,h,cc,af?.5:.72)+box(x,y,w,h,cc)+(af?ctl(i,x,y,w,h):strap(x,y,w,h,`M${x+w+13} ${y-6}V${y+h+9}`))}
+const pat=(id,h,a)=>`<pattern id="${id}" width="10" height="${h}" patternUnits="userSpaceOnUse">${a}</pattern>`,wood=(id,a,b,c)=>`<pattern id="${id}" width="46" height="23" patternUnits="userSpaceOnUse"><rect width="46" height="23" fill="${a}"/><path d="M0 3q12 2 23 0t23 0M0 8q9 -3 20 0t26 0M0 13q14 3 25 0t21 0M0 19q11 -2 22 0t24 0" fill="none" stroke="${b}" stroke-width="1.1"/><path d="M0 5.500h46M0 16h46" stroke="${c}" stroke-width=".6"/></pattern>`;
+const DEFS=`<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7cc4e6"/><stop offset="1" stop-color="#e2f4f7"/></linearGradient><linearGradient id="seag" x2="0" y2="1"><stop stop-color="#1c7fa4"/><stop offset="1" stop-color="#4fb7c4"/></linearGradient><linearGradient id="shade" x1="0" x2="1" y2=".5"><stop stop-color="#3a2a10" stop-opacity=".09"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#3a2a10" stop-opacity=".16"/></linearGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#b98d62"/><stop offset="1" stop-color="#95693f"/></linearGradient>`
+ +pat('slat0',5,'<rect width="10" height="1.3" fill="#fff" opacity=".42"/><rect y="3.3" width="10" height="1.2" fill="#000" opacity=".12"/><rect y="4.4" width="10" height=".6" fill="#000" opacity=".5"/>')
+ +pat('slat1',7,'<rect width="10" height="2" fill="#fff" opacity=".42"/><rect y="4.6" width="10" height="1.6" fill="#000" opacity=".2"/><rect y="6.2" width="10" height=".8" fill="#000" opacity=".6"/>')
+ +pat('slat2',8,'<rect width="10" height="1.6" fill="#fff" opacity=".4"/><rect y="6" width="10" height="2" fill="#000" opacity=".4"/><rect x="1" y="6.300" width="8" height="1.3" rx=".6" fill="#fff3bd"/>')
+ +`<pattern id="mesh" width="2.4" height="2.4" patternUnits="userSpaceOnUse"><path d="M0 0H2.4M0 0V2.4" stroke="#1b2a30" stroke-width=".35" opacity=".6"/></pattern><pattern id="stone" width="90" height="50" patternUnits="userSpaceOnUse"><rect width="90" height="50" fill="#cdb78f"/><rect x=".6" y=".6" width="52" height="23.500" fill="#e2cfa8"/><rect x="54" y=".6" width="35" height="23.500" fill="#d8c398"/><rect x=".6" y="25.600" width="28" height="23.500" fill="#dbc79e"/><rect x="30" y="25.600" width="59" height="23.500" fill="#e6d5b1"/></pattern><pattern id="conc" width="120" height="90" patternUnits="userSpaceOnUse"><rect width="120" height="90" fill="#b9bcba"/><path d="M0 .4H120M.4 0V90" stroke="#8f9492" stroke-width=".9"/><g fill="#8a8f8d"><circle cx="18" cy="18" r="1.700"/><circle cx="102" cy="18" r="1.700"/><circle cx="18" cy="72" r="1.700"/><circle cx="102" cy="72" r="1.700"/></g></pattern><pattern id="gyp" width="120" height="400" patternUnits="userSpaceOnUse"><rect width="120" height="400" fill="#f3f1ec"/><path d="M.5 0V400" stroke="#d9d5cb" stroke-width="1"/></pattern>`
+ +wood('oak','#c18d55','#a87440','#d3a26c')+wood('nut','#6b4326','#50301a','#825636');
+const FL=262,A={op:0,ro:0},goal={op:0,ro:0};let md='side',raf=0;
 function scene(){
- const el=$('scene'),i=S.cur,W=el.clientWidth||390,H=el.clientHeight||360;
- const need=(i.t==='patio'?i.w+40:Math.max(i.w+76,250)),HT=Math.max(285,need*H/W);V=HT*W/H;const up=HT-285; // extra ceiling on narrow screens
- const w=i.w,h=i.h,x=(V-w)/2,y=i.t==='patio'?FL-h:FL-95-h,fs=15*HT/H,shutter=['shut','motor','slats','strap','up'].includes(i.t);
- const dark=i.t==='shut'?.94*op+.06:i.t==='slats'?.66:shutter?.6:0,lit=1-dark,b=y+h;
- let s=DEFS+`<clipPath id="hole">${R(x,y,w,h)}</clipPath></defs><g transform="translate(0 ${up})">`;
- s+=R(0,-up,V,FL+up,'fill="url(#wall)"')+R(0,FL,V,30,'fill="url(#floor)"')+Array.from({length:Math.ceil(V/52)},(_,j)=>`<path d="M${j*52+16} ${FL}l${(j*52+16-V/2)*.12} 24" stroke="#6d4724" stroke-opacity=".5" stroke-width=".6"/>`).join('')+R(0,FL-7,V,7,'fill="#fffaf0"')+R(0,FL-7,V,.7,'fill="#0002"');
- s+=`<g clip-path="url(#hole)">${outside(V)}</g>`+R(x,y,w,h,'fill="none" stroke="#a8977b" stroke-width="2.500"');
- s+=thing(i,x,y,op);
- if(i.t!=='patio')s+=R(x-7,b+2,w+14,4,'fill="#fffdf8" stroke="#0002" stroke-width=".4"')+R(x-5,b+6,w+10,3,'fill="#000" opacity=".12"');
- s+=`<path d="M${x+6} ${i.t==='patio'?FL:FL-7}L${x-16} ${FL+24}H${x+w*.86}L${x+w-6} ${i.t==='patio'?FL:FL-7}z" fill="#fff3c4" opacity="${.42*lit}"/>`;
- const sx=i.t==='patio'?x-150:Math.max(8,x-34); // sofa is 170 cm wide: it gives the scale
- if(i.t!=='patio')s+=`<g transform="translate(${sx} 0)"><path d="M6 ${FL-4}v6M160 ${FL-4}v6" stroke="#4d3320" stroke-width="4"/>${R(4,FL-70,160,46,'fill="#2f7388" rx="9"')}${R(12,FL-46,72,20,'fill="#3b869c" rx="5"')}${R(85,FL-46,72,20,'fill="#3b869c" rx="5"')}${R(0,FL-52,15,48,'fill="#276478" rx="6"')}${R(154,FL-52,15,48,'fill="#276478" rx="6"')}${R(8,FL-27,154,23,'fill="#276478" rx="4"')}${R(22,FL-66,27,26,'fill="#f0b23a" rx="5" transform="rotate(-9 35 '+(FL-50)+')"')}</g>`;
- const px=V-(i.t==='patio'?12:30);s+=`<g transform="translate(${px} 0)"><path d="M0 ${FL-28}C-3 ${FL-70} -20 ${FL-76} -24 ${FL-62}C-14 ${FL-66} -4 ${FL-52} 0 ${FL-28}C2 ${FL-86} 15 ${FL-102} 23 ${FL-88}C11 ${FL-86} 5 ${FL-60} 0 ${FL-28}C-1 ${FL-96} -9 ${FL-112} -15 ${FL-104}C-7 ${FL-98} -3 ${FL-70} 0 ${FL-28}" fill="#3f7a49"/><path d="M-12 ${FL-30}h24l-3 31h-18z" fill="#f5f1e8"/><path d="M-12 ${FL-30}h24l-.5 5h-23z" fill="#0002"/></g>`;
- s+=R(0,-up,V,HT,`fill="#0b1a24" opacity="${dark*.5}" pointer-events="none"`);
- const tag=(a,c,v)=>R(a-fs*1.500,c-fs*.8,fs*3,fs*1.600,`fill="#12262e" rx="${fs*.25}"`)+`<text x="${a}" y="${c+fs*.36}" text-anchor="middle" fill="#fff" font-family="Rubik,Arial" font-weight="600" font-size="${fs}">${v}</text>`;
- if(isNew(i.t)){const ty=Math.max(-up+fs,y-(i.t==='shut'?26:6)-fs*.9),lx=x-(i.t==='shut'?8:6)-fs*.7;
-  s+=`<path d="M${x} ${ty}H${x+w}M${lx} ${y}V${b}M${x} ${ty-4}v8M${x+w} ${ty-4}v8M${lx-4} ${y}h8M${lx-4} ${b}h8" stroke="#12262e" stroke-width="${fs*.09}"/>`+tag(x+w/2,ty,w)+tag(Math.max(fs*1.600,lx),y+h/2,h)}
- el.setAttribute('viewBox',`0 0 ${V} ${HT}`);el.innerHTML=s+'</g>';
- // a second copy of ids in thumbnails is avoided: thumbnails draw without gradients
-}
-const thumb=i=>{const k=Math.min(66/i.w,46/i.h),w=i.w*k,h=i.h*k,x=(78-w)/2,y=(68-h)/2+3,c=isNew(i.t)?C[i.c][1]:'#e6e3da',L=[];
- L.push(R(0,0,78,66,'fill="#e3f1f4"'),R(x,y,w,h,'fill="#8fcbe0"'),R(x,y+h*.6,w,h*.4,'fill="#3f97b0"'));
- const F=(a,b,e,g)=>R(a,b,e,g,`fill="none" stroke="#12262e" stroke-width="4.500"`)+R(a,b,e,g,`fill="none" stroke="${c}" stroke-width="3"`);
- if(['shut','motor','slats','strap','up'].includes(i.t)){const q=i.t==='shut'?.7:.8;L.push(R(x,y,w,h*q,`fill="${c}" stroke="#12262e" stroke-width=".8"`));for(let j=1;j<8;j++)L.push(`<path d="M${x} ${y+j*h*q/8}h${w}" stroke="#12262e" stroke-opacity=".55" stroke-width=".7"/>`);L.push(F(x,y,w,h),R(x-3,y-6,w+6,7,`fill="${c}" stroke="#12262e" stroke-width=".8"`))}
- else{L.push(F(x,y,w,h));if(i.t!=='tilt')L.push(`<path d="M${x+w/2} ${y}v${h}" stroke="#12262e" stroke-width="4"/><path d="M${x+w/2} ${y}v${h}" stroke="${c}" stroke-width="2.600"/>`)}
- return`<svg viewBox="0 0 78 66" aria-hidden="true">${L.join('')}</svg>`};
+ const el=$('scene'),i=S.cur,W=el.clientWidth||390,H=el.clientHeight||360,t=i.t,pa=t==='patio',rep=['motor','slats','strap','up'].includes(t);
+ const need=pa?i.w+50:Math.max(i.w+(i.k?i.w*.7:0)+84,250),HT=Math.max(285,need*H/W),VW=HT*W/H,up=(HT-285)*.6,dn=(HT-285)*.4;
+ const w=i.w,h=i.h,x=(VW-w)/2,y=pa?FL-h:FL-95-h,b=y+h,fs=Math.min(15*HT/H,13),rolls=i.sh>1||rep;
+ const cl=i.sh?A.ro*(i.sl===2&&i.sh>1?.62:.94):t==='slats'?.66:rep?.6:0,lit=(1-cl)*(i.g===5?.7:i.g===6?.6:1),wall=['#efe4d2','url(#conc)','url(#gyp)','url(#stone)','#efe4d2'][nw(t)&&t!=='net'?i.wl:0];
+ let s=`<defs>${DEFS}<clipPath id="hole">${R(x,y,w,h)}</clipPath></defs><g transform="translate(0 ${up})">`;
+ s+=R(0,-up,VW,FL+up,`fill="${wall}"`)+R(0,-up,VW,FL+up,'fill="url(#shade)"')+R(0,FL,VW,30+dn,'fill="url(#floor)"')+Array.from({length:Math.ceil(VW/52)},(_,j)=>`<path d="M${j*52+16} ${FL}l${(j*52+16-VW/2)*.005*(24+dn)} ${24+dn}" stroke="#6d4724" stroke-opacity=".5" stroke-width=".6"/>`).join('')+R(0,FL-7,VW,7,'fill="#fffaf0"')+R(0,FL-7,VW,.7,'fill="#0002"');
+ s+=`<g clip-path="url(#hole)">${outside(VW)}</g>`+R(x,y,w,h,'fill="none" stroke="#8d7c60" stroke-width="2.5"')+thing(i,x,y,A.op,A.ro,md);
+ if(!pa)s+=R(x-7,b+2,w+14,4,'fill="#fffdf8" stroke="#0002" stroke-width=".4"')+R(x-5,b+6,w+10,3,'fill="#000" opacity=".12"');
+ s+=`<path d="M${x+6} ${pa?FL:FL-7}L${x-16} ${FL+24}H${x+w*.86}L${x+w-6} ${pa?FL:FL-7}z" fill="#fff3c4" opacity="${.42*lit}"/>`;
+ if(!pa)s+=`<g transform="translate(${Math.max(8,Math.min(x-34,VW-240))} 0)"><path d="M6 ${FL-4}v6M160 ${FL-4}v6" stroke="#4d3320" stroke-width="4"/>${R(4,FL-70,160,46,'fill="#2f7388" rx="9"')}${R(12,FL-46,72,20,'fill="#3b869c" rx="5"')}${R(85,FL-46,72,20,'fill="#3b869c" rx="5"')}${R(0,FL-52,15,48,'fill="#276478" rx="6"')}${R(154,FL-52,15,48,'fill="#276478" rx="6"')}${R(8,FL-27,154,23,'fill="#276478" rx="4"')}${R(22,FL-66,27,26,'fill="#f0b23a" rx="5" transform="rotate(-9 35 '+(FL-50)+')"')}</g>`;
+ s+=`<g transform="translate(${VW-(pa?12:30)} 0)"><path d="M0 ${FL-28}C-3 ${FL-70} -20 ${FL-76} -24 ${FL-62}C-14 ${FL-66} -4 ${FL-52} 0 ${FL-28}C2 ${FL-86} 15 ${FL-102} 23 ${FL-88}C11 ${FL-86} 5 ${FL-60} 0 ${FL-28}C-1 ${FL-96} -9 ${FL-112} -15 ${FL-104}C-7 ${FL-98} -3 ${FL-70} 0 ${FL-28}" fill="#3f7a49"/><path d="M-12 ${FL-30}h24l-3 31h-18z" fill="#f5f1e8"/><path d="M-12 ${FL-30}h24l-.5 5h-23z" fill="#0002"/></g>`;
+ s+=R(0,-up,VW,HT,`fill="#0b1a24" opacity="${cl*.5}" pointer-events="none"`);
+ if(P[t].w){const tag=(a,c,v)=>R(a-fs*1.5,c-fs*.8,fs*3,fs*1.6,`fill="#12262e" rx="${fs*.25}"`)+`<text x="${a}" y="${c+fs*.36}" text-anchor="middle" fill="#fff" font-family="Rubik,Arial" font-weight="600" font-size="${fs}">${v}</text>`,ty=Math.max(-up+fs,y-(rolls?26:6)-fs*.9),lx=Math.max(fs*1.6,x-7-fs*.8);
+  s+=`<path d="M${x} ${ty}H${x+w}M${lx} ${y}V${b}M${x} ${ty-4}v8M${x+w} ${ty-4}v8M${lx-4} ${y}h8M${lx-4} ${b}h8" stroke="#12262e" stroke-width="${fs*.09}"/>`+tag(x+w/2,ty,w)+tag(lx,y+h/2,h)}
+ el.setAttribute('viewBox',`0 0 ${VW} ${HT}`);el.innerHTML=s+'</g>'}
+const thumb=i=>{const k=Math.min(66/i.w,46/i.h),w=i.w*k,h=i.h*k,x=(78-w)/2,y=(68-h)/2+3,c=nw(i.t)?C[i.c][1]:'#e6e3da',L=[R(0,0,78,66,'fill="#e3f1f4"'),R(x,y,w,h,'fill="#8fcbe0"'),R(x,y+h*.6,w,h*.4,'fill="#3f97b0"')],ro=i.sh>1||['motor','slats','strap','up'].includes(i.t);
+ const ln=(d,a=4.2,b=2.8)=>`<path d="${d}" fill="none" stroke="#12262e" stroke-width="${a}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${b}"/>`;
+ if(ro||i.sh===1){const q=opens(i.t)?.45:.78;L.push(R(x,y,w,h*q,`fill="${c}" stroke="#12262e" stroke-width=".8"`));for(let j=1;j<7;j++)L.push(`<path d="M${x} ${y+j*h*q/7}h${w}" stroke="#12262e" stroke-opacity=".55" stroke-width=".7"/>`)}
+ L.push(ln(`M${x} ${y}h${w}v${h}h${-w}z`));const n=['slide','patio'].includes(i.t)?i.n:i.t==='side'?i.n:['net','wheel','gfix'].includes(i.t)?2:1;for(let j=1;j<n;j++)L.push(ln(`M${x+j*w/n} ${y}v${h}`,3.8,2.4));
+ if(ro)L.push(R(x-3,y-6,w+6,7,`fill="${c}" stroke="#12262e" stroke-width=".8"`));return`<svg viewBox="0 0 78 66" aria-hidden="true">${L.join('')}</svg>`};
 
-/* ---------- page follows state ---------- */
-const chips=(id,list,attr,on)=>$(id).innerHTML=list.map((t,n)=>`<button type="button" data-${attr}="${n}" aria-pressed="${n===on}">${esc(t)}</button>`).join('');
-function message(){const t=total(),L=S.items.length?S.items:[S.cur],tt=S.items.length?t:cost(S.cur),v=k=>$(k).value.trim();
- return`פנייה חדשה מהאתר\n\n${v('n')||'יוסי כהן'}\n${v('p')||'050-0000000'}\n${v('a')||'הרצל 10, נתניה'}\nנוח למדידה: ${WHEN[S.when]}\n\n`+L.map((i,n)=>`${n+1}. ${P[i.t].n}, ${ROOMS[i.r]}\n${[desc(i),rng(cost(i))].filter(Boolean).join('\n')}`).join('\n\n')+`\n\nסך הכול: ${rng(tt)}`}
+/* ===== page follows state ===== */
+const chip=(f,list,on,a='f')=>`<div class="chips">${list.map((t,n)=>`<button type="button" data-${a}="${f}" data-v="${t.v??n}" aria-pressed="${(t.v??n)===on}">${esc(t[0])}${t[2]?`<small>${t[2]}</small>`:''}</button>`).join('')}</div>`;
+const F=(t,h)=>`<div class="f"><div class="l"><span>${t}</span></div>${h}</div>`,opt=(v,n,h)=>Object.assign([n,0,h],{v});
+function message(){const L=S.items.length?S.items:[S.cur],B=bill(L),j=S.job,v=k=>$(k).value.trim(),ex=!v('n')&&!v('p');
+ return`פנייה חדשה מהאתר\n\n${v('n')||(ex?'יוסי כהן':'בלי שם')}\n${v('p')||(ex?'050-0000000':'בלי טלפון')}\n${[v('a')||(ex?'הרצל 10':''),CITY[j.city][0]].filter(Boolean).join(', ')}\nקומה ${j.fl}, ${j.lift?'אין':'יש'} מעלית, כ-${j.km} ק"מ\nנוח למדידה: ${WHEN[j.when]}${j.urg?'\nדחוף':''}\n\n`+L.map((i,n)=>`${n+1}. ${P[i.t].n}, ${ROOMS[i.r]}\n${spec(i)||'לפי בדיקה במקום'}\n${nis(sum(lines(i)))}`).join('\n\n')+(B.E.length?'\n\n'+B.E.map(e=>`${e[0]}: ${nis(e[1])}`).join('\n'):'')+`\n\nלפני מע"מ: ${nis(B.net)}\nכולל מע"מ: ${rng(B.all)}`}
 function out(full=true){
- const i=S.cur,p=P[i.t],nw=isNew(i.t);
+ const i=S.cur,p=P[i.t],n=nw(i.t),j=S.job,O=opens(i.t),roll=i.sh>1||i.t==='up',act=document.activeElement?.dataset,keep=act&&(act.f||act.j)?`[data-${act.f?'f':'j'}="${act.f||act.j}"][data-v="${act.v}"]`:'';
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===p.m));
- $('kinds').innerHTML=Object.keys(P).filter(k=>P[k].m===p.m).map(k=>`<button data-kind="${k}" aria-pressed="${k===i.t}">${P[k].n}</button>`).join('');
- for(const id of['sizes','colbox','oldbox'])$(id).hidden=!nw;$('glassbox').hidden=!glassy(i.t);
- if(nw){for(const d of['w','h']){const r=$(d+'r');r.min=p[d][0];r.max=p[d][1];r.value=i[d];$(d+'o').textContent=i[d]}
-  $('cols').innerHTML=C.map((c,n)=>`<button data-c="${n}" aria-label="${c[0]}" aria-pressed="${n===i.c}" style="background:${c[1]}"></button>`).join('');$('cn').textContent=C[i.c][0]}
- chips('glass',G.map(g=>g[0]),'g',i.g);chips('rooms',ROOMS,'r',i.r);chips('when',WHEN,'when',S.when);
- $('ql').textContent=i.t==='slats'?'כמה שלבים?':nw?'כמה יחידות?':'כמה תריסים?';$('qv').textContent=i.q;$('old').checked=i.old;$('now').textContent=rng(cost(i));
- $('move').hidden=!p.act;if(p.act)$('move').textContent=p.act[goal];
- $('items').innerHTML=S.items.map((t,n)=>`<div class="it">${thumb(t)}<div><h3>${P[t.t].n}, ${esc(ROOMS[t.r])}</h3><p>${desc(t)}</p></div><div class="pr"><span>${rng(cost(t))}</span><button data-del="${n}" aria-label="הסרה: ${P[t.t].n}">הסרה</button></div></div>`).join('');
- $('empty').hidden=!!S.items.length;$('tot').hidden=!S.items.length;$('total').textContent=rng(total());
- const m=message();$('msg').textContent=m;$('wa').href='https://wa.me/?text='+encodeURIComponent(m);
- if(full)$('pl').innerHTML=`<div class="hd"><span></span><span>מ-</span><span>עד</span></div>`+Object.keys(P).map(k=>`<div><span>${P[k].n}<small>${P[k].u==='m'?'למטר רבוע':k==='slats'?'לשלב':'ליחידה'}</small></span>${[0,1].map(n=>`<input type="number" inputmode="numeric" min="0" id="p-${k}-${n}" data-pk="${k}" data-pn="${n}" value="${price(k)[n]}" aria-label="${P[k].n}, ${n?'עד':'מ-'}">`).join('')}</div>`).join('');
- scene();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-}
-let goal=0,raf=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function moveTo(g){goal=g;cancelAnimationFrame(raf);const a=op,t0=performance.now(),D=S.cur.t==='shut'?1500:700;
- if(calm){op=g;out(false);return}
- $('move').textContent=P[S.cur.t].act[g];
- (function f(t){const k=Math.min(1,Math.max(0,(t-t0)/D));op=a+(g-a)*(k<.5?2*k*k:1-2*(1-k)*(1-k));scene();if(k<1)raf=requestAnimationFrame(f)})(t0)}
-const still=()=>{cancelAnimationFrame(raf);op=goal=0};
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,i=S.cur;
- if(b.id==='move'){moveTo(goal?0:1);return}
- if(d.mode){if(P[i.t].m!==d.mode){S.cur={...mk(d.mode==='new'?'shut':'motor'),r:i.r};still()}}
- else if(d.kind){const n=mk(d.kind);S.cur={...n,r:i.r,c:isNew(d.kind)?i.c:0,old:i.old};still()}
- else if(d.c)i.c=+d.c;else if(d.g)i.g=+d.g;else if(d.r)i.r=+d.r;else if(d.when)S.when=+d.when;
- else if(d.q)i.q=Math.min(30,Math.max(1,i.q+ +d.q));
+ $('kinds').innerHTML=Object.keys(P).filter(k=>P[k].m===p.m&&(!S.off[k]||k===i.t)).map(k=>`<button data-kind="${k}" aria-pressed="${k===i.t}">${P[k].n}</button>`).join('');
+ // section 1: type
+ let h='';
+ if(p.ser?.length>1)h+=F('סדרה',chip('s',p.ser.map((s,k)=>opt(k,s[1],s[2])),i.s));
+ if(i.t==='slide'||i.t==='patio'){h+=F('איך הוא נפתח?',chip('k',[['כנף על כנף',0,'הכי נפוץ'],['נכנס לקיר',0,'צריך כיס בקיר']],i.k));h+=F('כמה כנפיים?',chip('n',(i.k?[1,2]:[2,3,4]).map(k=>opt(k,k===1?'אחת':String(k))),i.n))}
+ if(i.t==='side')h+=F('כמה כנפיים?',chip('n',[opt(1,'אחת'),opt(2,'שתיים')],i.n));
+ if(i.t==='tilt'||(i.t==='side'&&i.n===1))h+=F('לאיזה צד נפתח? <small>במבט מבפנים</small>',chip('d',[['ימינה',0,'צירים מימין'],['שמאלה',0,'צירים משמאל']],i.d));
+ if(i.t==='shut')h+=F('איך מפעילים?',chip('sh',[opt(3,'חשמלי'),opt(2,'ידני עם רצועה')],i.sh));
+ if(i.t==='net')h+=F('סוג הרשת',chip('nt',[1,2,3].map(k=>opt(k,NT[k][0])),i.nt));
+ $('b1').innerHTML=h;$('t1').textContent=p.w?`${i.w}×${i.h}`:'';
+ $('sizes').hidden=!p.w;if(p.w)for(const d of['w','h']){const r=$(d+'r');r.min=p[d][0];r.max=p[d][1];r.value=i[d];$(d+'o').textContent=i[d]}
+ $('ql').textContent=i.t==='slats'?'כמה שלבים?':{slide:'כמה חלונות כאלה?',tilt:'כמה חלונות כאלה?',side:'כמה חלונות כאלה?',kip:'כמה חלונות כאלה?',fix:'כמה חלונות כאלה?',shut:'כמה תריסים כאלה?'}[i.t]||'כמה יחידות?';$('qv').textContent=i.q;
+ // section 2: colour and glass
+ const gl=O||i.t==='gfix';$('s2').hidden=!(n||gl);$('h2').textContent=n?(gl?'צבע וזכוכית':'צבע'):'זכוכית';$('t2').textContent=[n?C[i.c][0]:'',gl?G[i.g][0]:''].filter(Boolean).join(', ');
+ $('b2').innerHTML=(n?`<div class="f"><div class="cols">${C.map((c,k)=>`<button data-f="c" data-v="${k}" aria-label="${c[0]}" title="${c[0]}" aria-pressed="${k===i.c}" style="background:${CSS[k]||c[1]}"></button>`).join('')}</div></div>`:'')+(gl?F('זכוכית',chip('g',G,i.g)):'');
+ // section 3: shutter and net
+ $('s3').hidden=!(O||roll);$('t3').textContent=O?[i.sh?'תריס '+SH[i.sh][0]:'בלי תריס',i.nt?'רשת '+NT[i.nt][0]:''].filter(Boolean).join(', '):i.t==='shut'?'שלב '+SL[i.sl][0]:CT[i.ct][0];
+ $('b3').innerHTML=(O?F('להוסיף תריס?',chip('sh',i.t==='slide'||i.t==='patio'?SH:[opt(0,'בלי תריס'),opt(2,'גלילה ידני'),opt(3,'גלילה חשמלי')],i.sh)):'')+(i.sh>1?F('סוג השלבים',chip('sl',SL,i.sl)):'')+(i.sh===3||i.t==='up'?F('איך שולטים?',chip('ct',CT,i.ct))+F('גיבוי ידני להפסקת חשמל?',chip('bk',[['לא'],['כן']],i.bk)):'')+(O&&i.t!=='fix'?F('רשת נגד יתושים',chip('nt',NT,i.nt)):'');
+ // section 4: wall
+ $('s4').hidden=!n||i.t==='net';$('t4').textContent=WL[i.wl][0];$('b4').innerHTML=F('ממה הקיר?',chip('wl',WL,i.wl))+F('מה מצב הפתח?',chip('op',OP,i.op));
+ $('rooms').innerHTML=chip('r',ROOMS.map(r=>[r]),i.r).slice(19,-6);
+ $('now').textContent=rng(vat(sum(lines(i))));buttons();
+ // the job
+ $('city').innerHTML||($('city').innerHTML=CITY.map((c,k)=>`<option value="${k}">${c[0]}</option>`).join(''));$('city').value=j.city;$('km').value=j.km;$('kmo').textContent=j.km;$('flv').textContent=j.fl||'קרקע';$('flv').style.fontSize=j.fl?'':'15px';
+ $('lift').innerHTML=chip('lift',[['יש'],['אין']],j.lift,'j').slice(19,-6);$('urg').innerHTML=chip('urg',[['רגיל'],['דחוף, השבוע']],j.urg,'j').slice(19,-6);$('when').innerHTML=chip('when',WHEN.map(w=>[w]),j.when,'j').slice(19,-6);
+ // the quote
+ const B=bill(S.items),any=!!S.items.length;
+ $('items').innerHTML=S.items.map((t,k)=>{const L=lines(t);return`<div class="it">${thumb(t)}<div><h3>${P[t.t].n}, ${esc(ROOMS[t.r])}</h3><p>${spec(t)}</p></div><div class="pr"><span>${nis(sum(L))}</span><button data-del="${k}" aria-label="הסרה: ${P[t.t].n}">הסרה</button></div>${S.see&&L.length>1?`<div class="lines">${L.map(l=>`<div><span>${esc(l[0])}</span><span>${nis(l[1])}</span></div>`).join('')}</div>`:''}</div>`}).join('');
+ $('empty').hidden=any;$('tot').hidden=$('sumr').hidden=!any;
+ $('sumr').innerHTML=[['עבודות',B.sub],...B.E,[`מע"מ ${V('vat')}%`,B.tax]].map(e=>`<div><span>${esc(e[0])}</span><span>${nis(e[1])}</span></div>`).join('');$('total').textContent=rng(B.all);
+ $('notes').innerHTML=['המחיר הסופי נקבע אחרי מדידה בבית',S.items.some(t=>nw(t.t)&&t.w*t.h>35000)&&j.fl>2?'חלון גדול בקומה גבוהה: ייתכן שצריך מנוף, והוא לא כלול':'',S.items.some(t=>t.wl===4)?'סוג הקיר ייבדק במדידה':''].filter(Boolean).map(t=>`<li>${t}</li>`).join('');
+ const m=message();$('msg').textContent=m;$('wa').href='https://wa.me/?text='+encodeURIComponent(m);$('see').checked=S.see;
+ if(full){const gs=[...new Set(Object.values(D).map(d=>d[0]))],was=[...document.querySelectorAll('.pl details[open]')].map(d=>d.dataset.g);
+  $('pl').innerHTML=`<details data-g="on"><summary>אילו עבודות להציג</summary>${Object.keys(P).map(k=>`<label class="on"><input type="checkbox" data-on="${k}" ${S.off[k]?'':'checked'}><span>${P[k].n}</span></label>`).join('')}</details>`+gs.map(g=>`<details data-g="${g}"><summary>${g}</summary>${Object.keys(D).filter(k=>D[k][0]===g).map(k=>`<div><span>${D[k][1]}<small>${D[k][2]}</small></span><input type="number" inputmode="decimal" min="0" id="p-${k}" data-pk="${k}" value="${V(k)}" aria-label="${esc(D[k][1])}, ${esc(D[k][2])}"></div>`).join('')}</details>`).join('');
+  document.querySelectorAll('.pl details').forEach((d,k)=>d.open=was.length?was.includes(d.dataset.g):k===1)}
+ scene();if(keep&&document.activeElement===document.body)document.querySelector(keep)?.focus({preventScroll:true});
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function buttons(){const i=S.cur,t=i.t,B=[],o=goal.op;
+ if(t==='tilt')o?B.push(['לסגור את החלון','op',0]):B.push(['לפתוח לצד','op',1,'side'],['להטות פנימה','op',1,'kip']);
+ else if(['slide','side','kip'].includes(t))B.push([o?'לסגור את החלון':'לפתוח את החלון','op',1-o]);
+ else if(t==='patio')B.push([o?'לסגור את הדלת':'לפתוח את הדלת','op',1-o]);else if(t==='net')B.push([o?'להחזיר את הרשת':'להזיז את הרשת','op',1-o]);else if(t==='up')B.push([o?'לראות לפני':'לראות אחרי','op',1-o]);
+ if(i.sh)B.push([i.sh===1?(goal.ro?'לפתוח את התריס':'לסגור את התריס'):goal.ro?'להרים את התריס':'להוריד את התריס','ro',1-goal.ro]);
+ $('moves').innerHTML=B.map(b=>`<button class="mv" data-mv="${b[1]}" data-to="${b[2]}" data-md="${b[3]||''}">${b[0]}</button>`).join('')}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function go(k,to){goal[k]=to;buttons();cancelAnimationFrame(raf);if(calm){Object.assign(A,goal);scene();return}
+ const a={...A},t0=performance.now(),d=k==='ro'?1400:700;(function f(t){const u=Math.min(1,Math.max(0,(t-t0)/d)),e=u<.5?2*u*u:1-2*(1-u)*(1-u);for(const q of['op','ro'])A[q]=a[q]+(goal[q]-a[q])*e;scene();if(u<1)raf=requestAnimationFrame(f)})(t0)}
+const still=()=>{cancelAnimationFrame(raf);A.op=A.ro=goal.op=goal.ro=0};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,i=S.cur,v=+d.v;
+ if(d.mv){if(d.md)md=d.md;go(d.mv,+d.to);return}
+ if(d.mode){if(P[i.t].m!==d.mode){const k=Object.keys(P).find(k=>P[k].m===d.mode&&!S.off[k]);if(k)S.cur={...mk(k),r:i.r};still()}}
+ else if(d.kind){const a=mk(d.kind);if(nw(d.kind)&&nw(i.t))Object.assign(a,{c:i.c,wl:i.wl,op:i.op});S.cur={...a,r:i.r};still()}
+ else if(d.f){i[d.f]=v;if(d.f==='k')i.n=2;if(d.f==='sh'&&!v){A.ro=goal.ro=0}if(d.f==='sh'&&v&&i.t!=='shut'){out(false);go('ro',1);return}}
+ else if(d.j)S.job[d.j]=v;
+ else if(d.q)i.q=Math.min(30,Math.max(1,i.q+ +d.q));else if(d.fl)S.job.fl=Math.min(30,Math.max(0,S.job.fl+ +d.fl));
  else if(d.del)S.items.splice(+d.del,1);
  else if(b.id==='add'){S.items.push({...i});$('added').innerHTML=`נוסף. יש ${S.items.length===1?'עבודה אחת':S.items.length+' עבודות'} בהצעה. <a href="#quote" style="color:inherit">לראות את ההצעה</a>`;out(false);return}
- else if(b.id==='reset'){S.pr={};out();return}
+ else if(b.id==='reset'){S.pr={};S.off={};out();return}
  else return;
  $('added').textContent='';out(false)});
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
- if(t.id==='wr'||t.id==='hr'){S.cur[t.id[0]]=+t.value;out(false)}
- else if(t.id==='old'){S.cur.old=t.checked;out(false)}
- else if(d.pk){const v=+t.value;if(!(v>0))return;const p=[...price(d.pk)];p[+d.pn]=v;S.pr[d.pk]=p;out(false)}
- else if(['n','p','a'].includes(t.id))out(false)});
-document.addEventListener('change',e=>{const k=e.target.dataset?.pk;if(!k)return;const p=price(k);if(p[0]>p[1])S.pr[k]=[p[1],p[0]];out()});
+ if(t.id==='wr'||t.id==='hr')S.cur[t.id[0]]=+t.value;
+ else if(t.id==='km')S.job.km=+t.value;
+ else if(t.id==='city'){S.job.city=+t.value;const k=CITY[S.job.city][1];if(k!==null)S.job.km=k}
+ else if(t.id==='see')S.see=t.checked;
+ else if(d.on)t.checked?delete S.off[d.on]:S.off[d.on]=1;
+ else if(d.pk){if(t.value===''||!(+t.value>=0))return;S.pr[d.pk]=+t.value}
+ else if(!['n','p','a'].includes(t.id))return;
+ out(false)});
+document.addEventListener('change',e=>{if(e.target.dataset?.pk)e.target.value=V(e.target.dataset.pk)});
 $('form').addEventListener('submit',e=>{e.preventDefault();const er=(m,f)=>{$('err').textContent=m;f&&$(f).focus()};
  if(!S.items.length)return er('עוד לא הוספת עבודה להצעה');if(!$('n').value.trim())return er('חסר שם','n');if($('p').value.replace(/\D/g,'').length<9)return er('מספר הטלפון לא מלא','p');
  er('');out(false);$('boss').scrollIntoView({behavior:calm?'auto':'smooth'})});
 $('date').textContent=new Date().toLocaleDateString('he-IL');
-const ro=new ResizeObserver(()=>scene());
-out();ro.observe($('scene'));
-if(!calm&&S.cur.t==='shut')setTimeout(()=>{if(op===0&&S.cur.t==='shut'){moveTo(1);setTimeout(()=>goal===1&&S.cur.t==='shut'&&moveTo(0),2300)}},900);
+const ro=new ResizeObserver(()=>scene());out();ro.observe($('scene'));
 }
 </script>
 </body>
