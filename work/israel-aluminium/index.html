@@ -36,6 +36,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .stage .in{display:grid;grid-template-columns:minmax(0,1fr)}
 .room{position:sticky;top:0;z-index:3;height:35vh;min-height:235px;overflow:hidden;background:#e9ddca}
 #scene{display:block;width:100%;height:100%}
+.live{position:absolute;top:10px;right:10px;background:#12262e;color:#fff;font-weight:600;font-size:15px;padding:5px 12px;border-radius:8px}
 .moves{position:absolute;bottom:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:8px;direction:ltr}.moves button{direction:rtl;min-height:44px;padding:0 16px;border:0;border-radius:23px;background:#fff;font-weight:600;box-shadow:0 2px 10px #0005}
 .panel{background:#fff;padding:20px 18px 26px}
 .panel h1{font-size:30px}
@@ -70,11 +71,12 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sea);cursor
 .chips button small{display:block;font-size:13px;font-weight:400;opacity:.85;line-height:1.25}
 .chips button{border-radius:12px;text-align:start}
 .cols{flex-wrap:wrap}
-.sum{position:sticky;bottom:0;z-index:2;background:#fff;margin:20px -18px -26px;padding:12px 18px 16px;border-top:2px solid var(--ink)}
+.sum{margin:20px 0 0;padding:16px 0 0;border-top:2px solid var(--ink)}
 .sum .btn{margin-top:8px}
 select{width:100%;min-height:50px;border:1.5px solid #7f98a1;border-radius:8px;background:#fff;color:inherit;font:inherit;padding:8px 12px;margin-top:6px}
-@media(max-width:939px){.sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding-block:10px 12px}.sum .big{font-size:21px}.sum p{font-size:13px;margin:0;grid-column:1;line-height:1.3}.sum .btn{grid-column:2;grid-row:1/3;width:auto;min-height:50px;margin:0;font-size:16px}.sum #added{grid-column:1/-1}.sum #added:empty{display:none}}
-@media(min-width:940px){.stage .in{grid-template-columns:440px minmax(0,1fr)}.panel{order:-1;padding:26px 30px 0}.sum{margin:20px -30px 0;padding-inline:30px}.room{height:100vh;align-self:start}.panel{min-height:100vh;display:flex;flex-direction:column}.panel .sum{margin-top:auto}.moves{bottom:auto;top:20px;left:20px}}
+.sec #sizes>.f:first-child{margin-top:18px}
+@media(max-width:939px){.live{top:auto;bottom:10px}.moves{right:auto;flex-direction:column;align-items:flex-start}}
+@media(min-width:940px){.stage .in{grid-template-columns:440px minmax(0,1fr)}.panel{order:-1;padding:26px 30px 34px}.room{height:100vh;align-self:start}.panel{min-height:100vh;display:flex;flex-direction:column}.moves{bottom:auto;top:20px;left:20px;right:auto}.live{top:20px;right:20px;font-size:20px;padding:8px 16px}}
 </style>
 <div class="demo">הדגמה שהכין דניאל מ-DLA לישראל אלומיניום. המחירים לדוגמה בלבד.</div>
 <header class="top"><div class="w">
@@ -83,7 +85,7 @@ select{width:100%;min-height:50px;border:1.5px solid #7f98a1;border-radius:8px;b
 </div></header>
 <main>
 <section class="stage"><div class="in">
-  <div class="room"><svg id="scene" role="img" aria-label="ציור של העבודה שנבחרה בתוך חדר"></svg><div class="moves" id="moves"></div></div>
+  <div class="room"><svg id="scene" role="img" aria-label="ציור של העבודה שנבחרה בתוך חדר"></svg><div class="live" id="live"></div><div class="moves" id="moves"></div></div>
   <div class="panel" id="panel">
     <h1>כמה זה יעלה לך?</h1>
     <div class="tabs"><button data-mode="new">משהו חדש</button><button data-mode="fix">תיקון</button></div>
@@ -97,7 +99,7 @@ select{width:100%;min-height:50px;border:1.5px solid #7f98a1;border-radius:8px;b
     <details class="sec" id="s3"><summary>תריס ורשת<small id="t3"></small></summary><div id="b3"></div></details>
     <details class="sec" id="s4"><summary>הקיר והפתח<small id="t4"></small></summary><div id="b4"></div></details>
     <div class="f sec" style="padding-top:16px"><div class="l"><span>איפה בבית?</span></div><div class="chips" id="rooms"></div></div>
-    <div class="sum"><div class="big" id="now"></div><p>כולל התקנה ומע"מ, לפני נסיעה. סופי אחרי מדידה.</p>
+    <div class="sum"><div class="big" id="now"></div><p>המחיר הסופי נקבע אחרי מדידה.</p>
       <button class="btn" id="add">הוספה להצעה</button><p id="added" role="status" style="font-size:15px;color:var(--sea);font-weight:600"></p></div>
   </div>
 </div></section>
@@ -134,8 +136,7 @@ select{width:100%;min-height:50px;border:1.5px solid #7f98a1;border-radius:8px;b
 <section class="quote" id="quote"><div class="w">
   <h2>הצעת המחיר שלך</h2>
   <div class="job"><h3>איפה הבית ואיך מגיעים אליו?</h3><div class="j2">
-    <div class="f"><label for="city" style="font-weight:600">עיר</label><select id="city"></select></div>
-    <div class="f"><label class="l" for="km"><span>מרחק מנתניה <small>בק"מ, בערך</small></span><output id="kmo"></output></label><input type="range" id="km" min="0" max="150"></div>
+    <div class="f" style="grid-column:1/-1"><div class="l"><span>כמה רחוק הבית מנתניה?</span></div><div class="chips" id="ring"></div><p id="far" role="status" style="color:#a5230a;font-weight:600;margin-top:8px"></p></div>
     <div class="row"><span>קומה</span><div class="step"><button data-fl="1" aria-label="קומה למעלה">+</button><b id="flv"></b><button data-fl="-1" aria-label="קומה למטה">−</button></div></div>
     <div class="f"><div class="l"><span>יש מעלית?</span></div><div class="chips" id="lift"></div></div>
     <div class="f"><div class="l"><span>כמה זה דחוף?</span></div><div class="chips" id="urg"></div></div>
@@ -146,7 +147,7 @@ select{width:100%;min-height:50px;border:1.5px solid #7f98a1;border-radius:8px;b
       <div id="items"></div>
       <p id="empty" style="padding:26px 0">עוד אין כאן כלום. בוחרים למעלה עבודה ולוחצים "הוספה להצעה".</p>
       <div class="sumr" id="sumr"></div>
-      <div class="tot" id="tot"><span>סך הכול כולל מע"מ</span><b id="total"></b></div>
+      <div class="tot" id="tot"><span>סך הכול</span><b id="total"></b></div>
       <ul id="notes"></ul>
     </article>
     <form class="send" id="form" novalidate>
@@ -199,7 +200,7 @@ select{width:100%;min-height:50px;border:1.5px solid #7f98a1;border-radius:8px;b
 
 <script>
 {
-const $=i=>document.getElementById(i),KEY='israel-alu-2',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const $=i=>document.getElementById(i),KEY='israel-alu-3',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* ===== PRICE LIST. key: [group, label, unit, sample price before VAT]. The owner edits these on the page. ===== */
 const D={
  s7000:['חלונות','הזזה, סדרה 7000','למ"ר',900],s1700:['חלונות','הזזה בלגי, 1700','למ"ר',1200],s9000:['חלונות','הזזה, סדרה 9000','למ"ר',1100],
@@ -212,7 +213,7 @@ const D={
  nsl:['רשתות','רשת הזזה','ליחידה',180],nro:['רשתות','רשת נגללת','ליחידה',320],npl:['רשתות','רשת פליסה','ליחידה',450],
  cstd:['צבעים','כל צבע שאינו לבן','תוספת ב-%',8],cwood:['צבעים','דמוי עץ','תוספת ב-%',15],
  wcon:['קיר ופתח','קיר בטון','ליחידה',180],wgyp:['קיר ופתח','קיר גבס','ליחידה',80],wsto:['קיר ופתח','חיפוי אבן','ליחידה',250],orem:['קיר ופתח','פירוק ופינוי הישן','ליחידה',165],ocut:['קיר ופתח','פתיחה או הגדלה של פתח','ליחידה',900],
- ins:['התקנה ונסיעה','התקנה, בסיס','ליחידה',250],insm:['התקנה ונסיעה','התקנה, לפי גודל','למ"ר',120],km:['התקנה ונסיעה','נסיעה','לק"מ',6],free:['התקנה ונסיעה','ק"מ ראשונים בלי תשלום','ק"מ',10],stair:['התקנה ונסיעה','סחיבה בלי מעלית','לקומה, לכל חלון',40],urg:['התקנה ונסיעה','עבודה דחופה','תוספת ב-%',10],
+ ins:['התקנה ונסיעה','התקנה, בסיס','ליחידה',250],insm:['התקנה ונסיעה','התקנה, לפי גודל','למ"ר',120],km:['התקנה ונסיעה','נסיעה','לק"מ',6],max:['התקנה ונסיעה','רדיוס שירות מנתניה','ק"מ',70],free:['התקנה ונסיעה','ק"מ ראשונים בלי תשלום','ק"מ',10],stair:['התקנה ונסיעה','סחיבה בלי מעלית','לקומה, לכל חלון',40],urg:['התקנה ונסיעה','עבודה דחופה','תוספת ב-%',10],
  rmot:['תיקונים','מנוע שלא עובד','ליחידה',650],rsl:['תיקונים','החלפת שלב','לשלב',250],rstr:['תיקונים','החלפת רצועה','ליחידה',220],rup:['תיקונים','מידני לחשמלי','ליחידה',1100],rwh:['תיקונים','חלון שנתקע','ליחידה',280],rgl:['תיקונים','החלפת זכוכית','למ"ר',350],
  minm:['כללי','מינימום לחישוב','מ"ר',1],disc:['כללי','הנחה מ-4 חלונות ומעלה','ב-%',5],vat:['כללי','מע"מ','ב-%',18],spread:['כללי','טווח למעלה ולמטה','ב-%',7]};
 /* products. ser: series [key, name, hint, belgian?] */
@@ -234,10 +235,10 @@ const SL=[['מוקצף','foam','מבודד'],['משוך','ext','עבה וחזק'
 const NT=[['בלי',0],['הזזה','nsl'],['נגללת','nro'],['פליסה','npl']],SH=[['בלי תריס'],['הזזה'],['גלילה ידני'],['גלילה חשמלי']];
 const WL=[['בלוק',0],['בטון','wcon'],['גבס','wgyp'],['אבן','wsto'],['לא יודע',0]],OP=[['מחליפים חלון קיים','orem','כולל פירוק ופינוי'],['הפתח מוכן',0,'בנייה או שיפוץ'],['צריך לפתוח או להגדיל','ocut','עבודה בקיר']];
 const ROOMS=['סלון','מטבח','חדר שינה','חדר ילדים','ממ"ד','אמבטיה','מרפסת'],WHEN=['בוקר','צהריים','אחר הצהריים'];
-const CITY=[['נתניה',0],['כפר יונה',10],['אבן יהודה',10],['קדימה צורן',13],['הרצליה',20],['רעננה',20],['כפר סבא',22],['הוד השרון',24],['חדרה',25],['פרדס חנה',32],['תל אביב',32],['פתח תקווה',32],['ראשון לציון',45],['חיפה',62],['מקום אחר',null]];
+const rings=()=>[10,25,40,55].filter(k=>k<V('max')).concat(V('max')),far=()=>S.job.km>V('max');
 const nw=t=>P[t].m==='new',opens=t=>['slide','tilt','side','kip','fix','patio'].includes(t),ser=i=>P[i.t].ser?.[i.s]||P[i.t].ser?.[0];
 const mk=t=>({t,w:P[t].w?.[2]||160,h:P[t].h?.[2]||120,q:t==='slats'?3:1,s:0,k:0,n:2,d:0,c:0,g:opens(t)?1:0,sh:t==='shut'?3:0,sl:0,ct:0,bk:0,nt:t==='net'?1:0,wl:0,op:nw(t)?0:1,r:0});
-const fresh=()=>({cur:mk('slide'),items:[],pr:{},off:{},see:true,job:{city:0,km:0,fl:1,lift:0,urg:0,when:0}});
+const fresh=()=>({cur:mk('slide'),items:[],pr:{},off:{},see:false,job:{km:10,fl:1,lift:0,urg:0,when:0}});
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&P[s.cur?.t])S={...S,...s}}catch(e){}
 const V=k=>S.pr[k]??D[k][3],r10=n=>Math.round(n/10)*10,nis=n=>Math.round(n).toLocaleString('he-IL')+' ₪';
@@ -261,7 +262,7 @@ function lines(i){const L=[],p=P[i.t],ar=p.w?Math.max(V('minm'),i.w*i.h/1e4):0,a
 const sum=L=>L.reduce((a,l)=>a+l[1],0),vat=n=>n*(1+V('vat')/100);
 function bill(items){const j=S.job,E=[],sub=items.reduce((a,i)=>a+sum(lines(i)),0),big=items.filter(i=>nw(i.t)&&i.t!=='net'),u=big.reduce((a,i)=>a+i.q,0);
  if(u>=4&&V('disc'))E.push([`הנחה על ${u} חלונות`,-big.reduce((a,i)=>a+sum(lines(i)),0)*V('disc')/100]);
- const kmx=Math.max(0,j.km-V('free'));if(kmx)E.push([`נסיעה, ${kmx} ק"מ × ${V('km')} ₪`,kmx*V('km')]);
+ const kmx=far()?0:Math.max(0,j.km-V('free'));if(kmx)E.push([`נסיעה, ${kmx} ק"מ × ${V('km')} ₪`,kmx*V('km')]);
  if(j.lift&&j.fl>1&&u)E.push([`קומה ${j.fl} בלי מעלית`,(j.fl-1)*V('stair')*u]);
  if(j.urg)E.push(['עבודה דחופה',sub*V('urg')/100]);
  const net=sub+sum(E);return{sub,E,net,tax:net*V('vat')/100,all:vat(net)}}
@@ -354,7 +355,7 @@ const thumb=i=>{const k=Math.min(66/i.w,46/i.h),w=i.w*k,h=i.h*k,x=(78-w)/2,y=(68
 const chip=(f,list,on,a='f')=>`<div class="chips">${list.map((t,n)=>`<button type="button" data-${a}="${f}" data-v="${t.v??n}" aria-pressed="${(t.v??n)===on}">${esc(t[0])}${t[2]?`<small>${t[2]}</small>`:''}</button>`).join('')}</div>`;
 const F=(t,h)=>`<div class="f"><div class="l"><span>${t}</span></div>${h}</div>`,opt=(v,n,h)=>Object.assign([n,0,h],{v});
 function message(){const L=S.items.length?S.items:[S.cur],B=bill(L),j=S.job,v=k=>$(k).value.trim(),ex=!v('n')&&!v('p');
- return`פנייה חדשה מהאתר\n\n${v('n')||(ex?'יוסי כהן':'בלי שם')}\n${v('p')||(ex?'050-0000000':'בלי טלפון')}\n${[v('a')||(ex?'הרצל 10':''),CITY[j.city][0]].filter(Boolean).join(', ')}\nקומה ${j.fl}, ${j.lift?'אין':'יש'} מעלית, כ-${j.km} ק"מ\nנוח למדידה: ${WHEN[j.when]}${j.urg?'\nדחוף':''}\n\n`+L.map((i,n)=>`${n+1}. ${P[i.t].n}, ${ROOMS[i.r]}\n${spec(i)||'לפי בדיקה במקום'}\n${nis(sum(lines(i)))}`).join('\n\n')+(B.E.length?'\n\n'+B.E.map(e=>`${e[0]}: ${nis(e[1])}`).join('\n'):'')+`\n\nלפני מע"מ: ${nis(B.net)}\nכולל מע"מ: ${rng(B.all)}`}
+ return`פנייה חדשה מהאתר\n\n${v('n')||(ex?'יוסי כהן':'בלי שם')}\n${v('p')||(ex?'050-0000000':'בלי טלפון')}\n${v('a')||(ex?'הרצל 10':'בלי כתובת')}\nקומה ${j.fl}, ${j.lift?'אין':'יש'} מעלית, ${far()?`יותר מ-${V('max')}`:`עד ${j.km}`} ק"מ מנתניה\nנוח למדידה: ${WHEN[j.when]}${j.urg?'\nדחוף':''}\n\n`+L.map((i,n)=>`${n+1}. ${P[i.t].n}, ${ROOMS[i.r]}\n${spec(i)||'לפי בדיקה במקום'}\n${nis(sum(lines(i)))}`).join('\n\n')+(B.E.length?'\n\n'+B.E.map(e=>`${e[0]}: ${nis(e[1])}`).join('\n'):'')+`\n\nלפני מע"מ: ${nis(B.net)}\nכולל מע"מ: ${rng(B.all)}`}
 function out(full=true){
  const i=S.cur,p=P[i.t],n=nw(i.t),j=S.job,O=opens(i.t),roll=i.sh>1||i.t==='up',act=document.activeElement?.dataset,keep=act&&(act.f||act.j)?`[data-${act.f?'f':'j'}="${act.f||act.j}"][data-v="${act.v}"]`:'';
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===p.m));
@@ -379,16 +380,18 @@ function out(full=true){
  // section 4: wall
  $('s4').hidden=!n||i.t==='net';$('t4').textContent=WL[i.wl][0];$('b4').innerHTML=F('ממה הקיר?',chip('wl',WL,i.wl))+F('מה מצב הפתח?',chip('op',OP,i.op));
  $('rooms').innerHTML=chip('r',ROOMS.map(r=>[r]),i.r).slice(19,-6);
- $('now').textContent=rng(vat(sum(lines(i))));buttons();
+ $('now').textContent=$('live').textContent=rng(vat(sum(lines(i))));buttons();
  // the job
- $('city').innerHTML||($('city').innerHTML=CITY.map((c,k)=>`<option value="${k}">${c[0]}</option>`).join(''));$('city').value=j.city;$('km').value=j.km;$('kmo').textContent=j.km;$('flv').textContent=j.fl||'קרקע';$('flv').style.fontSize=j.fl?'':'15px';
+ if(!far()&&!rings().includes(j.km))j.km=rings().find(k=>k>=j.km)||V('max');
+ $('ring').innerHTML=chip('km',rings().map(k=>opt(k,`עד ${k} ק"מ`)).concat([opt(999,'רחוק יותר')]),far()?999:j.km,'j').slice(19,-6);$('far').textContent=far()?`עובדים עד ${V('max')} ק"מ מנתניה. אם הבית רחוק יותר, כדאי להתקשר לפני.`:'';
+ $('flv').textContent=j.fl||'קרקע';$('flv').style.fontSize=j.fl?'':'15px';
  $('lift').innerHTML=chip('lift',[['יש'],['אין']],j.lift,'j').slice(19,-6);$('urg').innerHTML=chip('urg',[['רגיל'],['דחוף, השבוע']],j.urg,'j').slice(19,-6);$('when').innerHTML=chip('when',WHEN.map(w=>[w]),j.when,'j').slice(19,-6);
  // the quote
  const B=bill(S.items),any=!!S.items.length;
- $('items').innerHTML=S.items.map((t,k)=>{const L=lines(t);return`<div class="it">${thumb(t)}<div><h3>${P[t.t].n}, ${esc(ROOMS[t.r])}</h3><p>${spec(t)}</p></div><div class="pr"><span>${nis(sum(L))}</span><button data-del="${k}" aria-label="הסרה: ${P[t.t].n}">הסרה</button></div>${S.see&&L.length>1?`<div class="lines">${L.map(l=>`<div><span>${esc(l[0])}</span><span>${nis(l[1])}</span></div>`).join('')}</div>`:''}</div>`}).join('');
- $('empty').hidden=any;$('tot').hidden=$('sumr').hidden=!any;
+ $('items').innerHTML=S.items.map((t,k)=>{const L=lines(t);return`<div class="it">${thumb(t)}<div><h3>${P[t.t].n}, ${esc(ROOMS[t.r])}</h3><p>${spec(t)}</p></div><div class="pr"><span>${S.see?nis(sum(L)):''}</span><button data-del="${k}" aria-label="הסרה: ${P[t.t].n}">הסרה</button></div>${S.see&&L.length>1?`<div class="lines">${L.map(l=>`<div><span>${esc(l[0])}</span><span>${nis(l[1])}</span></div>`).join('')}</div>`:''}</div>`}).join('');
+ $('empty').hidden=any;$('tot').hidden=!any;$('sumr').hidden=!any||!S.see;
  $('sumr').innerHTML=[['עבודות',B.sub],...B.E,[`מע"מ ${V('vat')}%`,B.tax]].map(e=>`<div><span>${esc(e[0])}</span><span>${nis(e[1])}</span></div>`).join('');$('total').textContent=rng(B.all);
- $('notes').innerHTML=['המחיר הסופי נקבע אחרי מדידה בבית',S.items.some(t=>nw(t.t)&&t.w*t.h>35000)&&j.fl>2?'חלון גדול בקומה גבוהה: ייתכן שצריך מנוף, והוא לא כלול':'',S.items.some(t=>t.wl===4)?'סוג הקיר ייבדק במדידה':''].filter(Boolean).map(t=>`<li>${t}</li>`).join('');
+ $('notes').innerHTML=['המחיר כולל הכול: חומרים, התקנה, נסיעה ומע"מ','המחיר הסופי נקבע אחרי מדידה בבית',S.items.some(t=>nw(t.t)&&t.w*t.h>35000)&&j.fl>2?'חלון גדול בקומה גבוהה: ייתכן שצריך מנוף, והוא לא כלול':'',S.items.some(t=>t.wl===4)?'סוג הקיר ייבדק במדידה':''].filter(Boolean).map(t=>`<li>${t}</li>`).join('');
  const m=message();$('msg').textContent=m;$('wa').href='https://wa.me/?text='+encodeURIComponent(m);$('see').checked=S.see;
  if(full){const gs=[...new Set(Object.values(D).map(d=>d[0]))],was=[...document.querySelectorAll('.pl details[open]')].map(d=>d.dataset.g);
   $('pl').innerHTML=`<details data-g="on"><summary>אילו עבודות להציג</summary>${Object.keys(P).map(k=>`<label class="on"><input type="checkbox" data-on="${k}" ${S.off[k]?'':'checked'}><span>${P[k].n}</span></label>`).join('')}</details>`+gs.map(g=>`<details data-g="${g}"><summary>${g}</summary>${Object.keys(D).filter(k=>D[k][0]===g).map(k=>`<div><span>${D[k][1]}<small>${D[k][2]}</small></span><input type="number" inputmode="decimal" min="0" id="p-${k}" data-pk="${k}" value="${V(k)}" aria-label="${esc(D[k][1])}, ${esc(D[k][2])}"></div>`).join('')}</details>`).join('');
@@ -416,11 +419,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.id==='add'){S.items.push({...i});$('added').innerHTML=`נוסף. יש ${S.items.length===1?'עבודה אחת':S.items.length+' עבודות'} בהצעה. <a href="#quote" style="color:inherit">לראות את ההצעה</a>`;out(false);return}
  else if(b.id==='reset'){S.pr={};S.off={};out();return}
  else return;
- $('added').textContent='';out(false)});
+ $('added').textContent=$('err').textContent='';out(false)});
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
  if(t.id==='wr'||t.id==='hr')S.cur[t.id[0]]=+t.value;
- else if(t.id==='km')S.job.km=+t.value;
- else if(t.id==='city'){S.job.city=+t.value;const k=CITY[S.job.city][1];if(k!==null)S.job.km=k}
  else if(t.id==='see')S.see=t.checked;
  else if(d.on)t.checked?delete S.off[d.on]:S.off[d.on]=1;
  else if(d.pk){if(t.value===''||!(+t.value>=0))return;S.pr[d.pk]=+t.value}
@@ -428,7 +429,7 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
  out(false)});
 document.addEventListener('change',e=>{if(e.target.dataset?.pk)e.target.value=V(e.target.dataset.pk)});
 $('form').addEventListener('submit',e=>{e.preventDefault();const er=(m,f)=>{$('err').textContent=m;f&&$(f).focus()};
- if(!S.items.length)return er('עוד לא הוספת עבודה להצעה');if(!$('n').value.trim())return er('חסר שם','n');if($('p').value.replace(/\D/g,'').length<9)return er('מספר הטלפון לא מלא','p');
+ if(!S.items.length)return er('עוד לא הוספת עבודה להצעה');if(far())return er(`הבית רחוק יותר מ-${V('max')} ק"מ. כדאי להתקשר: 050\u2011734\u20110206`);if(!$('n').value.trim())return er('חסר שם','n');if($('p').value.replace(/\D/g,'').length<9)return er('מספר הטלפון לא מלא','p');
  er('');out(false);$('boss').scrollIntoView({behavior:calm?'auto':'smooth'})});
 $('date').textContent=new Date().toLocaleDateString('he-IL');
 const ro=new ResizeObserver(()=>scene());out();ro.observe($('scene'));
