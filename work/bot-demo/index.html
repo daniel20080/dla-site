@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>הדגמת בוט לעסק</title>
+<meta name="claude:search" content="Hebrew demo of a chat bot for small businesses. A visitor writes freely as a customer and the bot answers prices and hours, books a free slot in a calendar or takes a food order with a total. The owner side approves requests, teaches the bot new answers and edits prices. Bold colour field per business with a phone-like chat.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="הדגמת בוט לעסק"><meta property="og:description" content="כתבו לבוט כמו לקוח, וראו מה בעל העסק מקבל">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e10);--ink:light-dark(#141414,#f3f3f3);--soft:light-dark(#f2f2f2,#1c1c1f);--line:light-dark(#d8d8d8,#37373b);--dim:light-dark(#595959,#adadb2);--card:light-dark(#fff,#161618);--f:#ffb3c7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-b=pizza]{--f:#ff8a5c}body[data-b=garage]{--f:#8fcbff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}h1,h2,h3,p{margin:0}h2{font-size:20px;line-height:1.2}
+:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+.go{border:0;background:var(--ink);color:var(--bg);border-radius:12px;min-height:46px;padding:0 16px;font-weight:500}
+.ln{border:1.5px solid var(--ink);background:none;border-radius:12px;min-height:46px;padding:0 16px}
+input:not([type=checkbox]){width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body data-v="c">
+<style>
+header{padding:20px clamp(16px,4vw,52px) 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.08}header p{color:var(--dim);margin-top:6px}
+.seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px}.seg button{border:0;background:none;min-height:44px;padding:0 14px;border-radius:9px;flex:1;white-space:nowrap}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.n{background:var(--f);color:#141414;border-radius:99px;padding:1px 8px;font-size:14px;font-weight:700}
+#side{display:none;margin:0 16px 12px}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+#cust{background:var(--f);padding:28px 16px;transition:background .3s}#own{padding:28px clamp(16px,4vw,52px) 56px}
+@media(max-width:860px){header{padding-bottom:12px}#side{display:flex}main{display:block}#cust{padding:12px 12px 20px}#own{padding-top:14px}body[data-v=c] #own,body[data-v=o] #cust{display:none}}
+</style>
+<header><div><h1>הבוט עונה וקובע, אתם רק מאשרים</h1><p>הדגמה. העסקים, המחירים והלקוחות כאן מומצאים.</p></div><div class="seg" id="biz" role="group" aria-label="סוג העסק"></div></header>
+<div class="seg" id="side" role="group" aria-label="תצוגה"><button id="vc">הלקוח</button><button id="vo">בעל העסק <span class="n" id="n" hidden></span></button></div>
+<main>
+<style>
+.ph{position:sticky;top:20px;margin:auto;width:min(410px,100%);height:min(720px,calc(100vh - 56px));min-height:500px;background:var(--card);border:8px solid #141414;border-radius:36px;display:flex;flex-direction:column;overflow:hidden}
+.top{background:#141414;color:#fff;padding:10px 16px 12px;display:flex;gap:8px;align-items:center}.top div{flex:1}.top b{display:block;font-weight:500;line-height:1.25}.top small{color:var(--f);font-size:13px}
+.top button{background:none;border:1px solid #6a6a6a;color:#fff;border-radius:9px;min-height:44px;padding:0 11px;font-size:14px;flex:none}.top #play{background:var(--f);color:#141414;border-color:var(--f);font-weight:500}
+#log{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;background:var(--soft)}
+.m{max-width:86%;padding:8px 13px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;align-self:flex-end;background:var(--card);border-end-end-radius:4px}
+.m.new{animation:up .22s}@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.m.u{align-self:flex-start;background:var(--f);color:#141414;border-radius:16px;border-end-start-radius:4px}.m.h{background:#141414;color:#fff}.m small{display:block;font-size:13px;opacity:.7}
+.typ{align-self:flex-end;background:var(--card);border-radius:16px;padding:13px 15px;display:flex;gap:5px}.typ i{width:7px;height:7px;border-radius:9px;background:var(--dim);animation:b 1s infinite}.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}@keyframes b{40%{transform:translateY(-5px)}80%{transform:none}}
+#ops{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 2px;max-height:168px;overflow-y:auto}#ops button{border:1.5px solid var(--ink);background:none;border-radius:99px;min-height:44px;padding:0 14px;font-size:15px}#ops .p{background:var(--ink);color:var(--bg)}
+#say{display:flex;gap:8px;padding:10px 12px 14px}
+</style>
+<section id="cust" aria-label="הצ׳אט של הלקוח"><div class="ph">
+<div class="top"><div><b id="tn"></b><small id="ts"></small></div><button id="rst">מחדש</button><button id="play">לראות דוגמה</button></div>
+<div id="log" role="log" aria-live="polite"></div><div id="ops"></div>
+<form id="say"><input id="msg" aria-label="הודעה" placeholder="כתבו חופשי, כמו לקוח" autocomplete="off" maxlength="300"><button class="go">שליחה</button></form>
+</div></section>
+<style>
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:18px}.st b{display:block;font-size:clamp(30px,5vw,44px);line-height:1;font-weight:700}.st span{color:var(--dim);font-size:15px}
+#tabs{margin-bottom:22px}.pane>*+*{margin-top:30px}.hint{color:var(--dim);font-size:15px;margin:4px 0 12px}
+.rq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}.rq.new{border:2px solid var(--ink)}.rq h3{font-size:17px;font-weight:500}.rq p{color:var(--dim)}
+.bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.bt input{flex:1 1 200px}.tag{font-size:14px;color:var(--dim)}.none{color:var(--dim)}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.sw input{width:24px;height:24px;accent-color:#141414}:root[data-theme=dark] .sw input{accent-color:#fff}
+#days{display:flex;gap:6px;overflow-x:auto;margin:12px 0}#days button{flex:none;border:1px solid var(--line);background:none;border-radius:10px;min-height:44px;padding:0 14px}#days [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hr{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;border-top:1px solid var(--line);min-height:46px;padding:5px 0;color:var(--dim)}.hr div{display:grid;gap:4px}.ev{background:var(--soft);color:var(--ink);border-radius:9px;padding:6px 12px}.ev.me{background:var(--f);color:#141414}.ev.w{outline:2px dashed #141414;outline-offset:-2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 124px 44px;gap:8px;margin-bottom:8px}.row.q{grid-template-columns:minmax(0,2fr) minmax(0,3fr) 44px}.row.d{grid-template-columns:84px minmax(0,1fr) minmax(0,1fr);align-items:center}.x{border:0;background:none;font-size:22px;color:var(--dim)}
+.add{border:1.5px dashed var(--line);background:none;border-radius:10px;min-height:46px;width:100%}.fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin-top:12px}.fs label{font-size:14px;color:var(--dim)}.fs input{font-size:16px;color:var(--ink);margin-top:4px}
+@media(max-width:480px){.row.q{grid-template-columns:minmax(0,1fr) 44px}.row.q input+input{grid-column:1/-1;grid-row:2}.row.q{border-bottom:1px solid var(--line);padding-bottom:10px}}
+</style>
+<section id="own" aria-label="בעל העסק">
+<div class="st" id="st"></div><div class="seg" id="tabs" role="group" aria-label="אזור הניהול"></div>
+<div class="pane" id="p-now"><div id="rqs"></div><div id="uns"></div><div><h2>לענות ללקוח בעצמכם</h2><p class="hint">הבוט ישתוק עד שהלקוח יחזור אליו.</p><form class="bt" id="rep"><input id="rt" aria-label="תשובה ללקוח" autocomplete="off" maxlength="300"><button class="go">לשלוח</button></form></div></div>
+<div class="pane" id="p-cal" hidden></div>
+<div class="pane" id="p-know" hidden><label class="sw"><input type="checkbox" id="on"> הבוט עונה ללקוחות</label>
+<div><h2>מחירון</h2><p class="hint">שנו מחיר ושאלו את הבוט. הוא יענה לפי המחיר החדש.</p><div id="pr"></div><button class="add" data-add="p">להוסיף שורה</button></div>
+<div><h2>שאלות ותשובות</h2><p class="hint">מילות השאלה, ולידן מה הבוט עונה.</p><div id="fq"></div><button class="add" data-add="q">להוסיף תשובה</button></div>
+<div><h2 style="margin-bottom:12px">שעות פעילות</h2><div id="hr"></div></div><div><h2>פרטי העסק</h2><div class="fs" id="fs"></div></div></div>
+</section></main>
+<script src="bot.js"></script><script src="biz.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),{respond,decide,remind,newState,greet,menu,hm,ymd,addDays,dayName,toDate,mins,DAYS}=Bot;
+const TEST=self.TESTNOW,now=()=>TEST?new Date(TEST):new Date();
+let S,v='c',run=0,auto=0,busy=false,shown=0;
+function start(k,keep){const B=keep||JSON.parse(JSON.stringify(BIZ[k])),t=now();run++;auto++;busy=false;shown=0;S={k,B,db:newDb(B,t),c:newState(),log:[],ops:[],tab:S&&S.k===k?S.tab:'now',day:null,n:0};S.log.push({w:'b',t:greet(B,t)});S.ops=menu(B);S.day=firstDay();form();draw()}
+function firstDay(){const t=now();for(let i=0;i<8;i++){const d=addDays(t,i);if(S.B.hours[d.getDay()]&&(i||t.getHours()<16))return ymd(d)}return ymd(t)}
+const news=()=>S.db.bookings.filter(b=>b.status==='new'),open=()=>news().length+S.db.unknown.length+S.db.leads.length;
+function draw(){
+ const B=S.B,db=S.db;document.body.dataset.b=S.k;document.body.dataset.v=v;$('vc').setAttribute('aria-pressed',v==='c');$('vo').setAttribute('aria-pressed',v==='o');
+ $('biz').innerHTML=Object.keys(BIZ).map(k=>`<button data-k="${k}" aria-pressed="${k===S.k}">${BIZ[k].tab}</button>`).join('');
+ $('tn').textContent=B.name;$('ts').textContent=!B.on?'הבוט כבוי':S.c.human?'ממתין לנציג':'עונה אוטומטית';$('play').textContent=S.auto?'לעצור':'לראות דוגמה';
+ $('log').innerHTML=S.log.map((m,i)=>`<div class="m ${m.w}${i>=shown?' new':''}">${m.w==='h'?'<small>בעל העסק</small>':''}${esc(m.t)}</div>`).join('')+(busy?'<div class="typ" aria-label="מקליד"><i></i><i></i><i></i></div>':'');shown=S.log.length;$('log').scrollTop=1e6;
+ $('ops').innerHTML=busy||!B.on?'':S.ops.map((o,i)=>`<button data-i="${i}" class="${/^(ok|done|come)$/.test(o[0])?'p':''}">${esc(o[1])}</button>`).join('');
+ $('n').hidden=!open();$('n').textContent=open();
+ const mine=db.bookings.filter(b=>b.me);
+ $('st').innerHTML=[[S.n,'תשובות של הבוט'],[mine.length,B.mode==='order'?'הזמנות מהצ׳אט':'תורים מהצ׳אט'],[open(),'מחכים לכם']].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
+ $('tabs').innerHTML=[['now','עכשיו'],['cal',B.mode==='order'?'הזמנות':'יומן'],['know','מה הבוט יודע']].map(t=>`<button data-t="${t[0]}" aria-pressed="${t[0]===S.tab}">${t[1]}${t[0]==='now'&&open()?` <span class="n">${open()}</span>`:''}</button>`).join('');
+ for(const t of['now','cal','know'])$('p-'+t).hidden=t!==S.tab;
+ const typed=document.activeElement?.id?.startsWith('a-')?[document.activeElement.id,document.activeElement.value]:null;
+ $('rqs').innerHTML='<h2>לאישור שלכם</h2>'+(news().map(b=>`<div class="rq new">${what(b)}<div class="bt"><button class="go" data-ok="${b.id}">לאשר</button><button class="ln" data-no="${b.id}">לדחות</button></div></div>`).join('')||'<p class="hint">אין בקשות פתוחות. כשלקוח יקבע בצ׳אט, הבקשה תופיע כאן.</p>')+db.leads.map((l,i)=>`<div class="rq"><h3>${esc(l.q)}</h3><p>${esc(l.why)}</p><div class="bt"><button class="ln" data-lead="${i}">טופל</button></div></div>`).join('');
+ $('uns').innerHTML=db.unknown.length?`<h2>הבוט לא ידע לענות</h2><p class="hint">תשובה אחת, והוא יידע גם בפעם הבאה.</p>`+db.unknown.map(u=>`<form class="rq new" data-u="${u.id}"><h3>${esc(u.q)}</h3><div class="bt"><input id="a-${u.id}" aria-label="תשובה" placeholder="מה לענות?" maxlength="300" autocomplete="off"><button class="go">ללמד ולענות</button></div></form>`).join(''):'';
+ if(typed&&$(typed[0])){$(typed[0]).value=typed[1];$(typed[0]).focus()}
+ cal();$('on').checked=B.on;self.claude?.hot?.snapshot(()=>({S,v}))}
+function what(b){return b.kind==='order'?`<h3>הזמנה של ${esc(b.name)}, ${b.sum} ₪</h3><p>${esc(b.text)}\n${esc(b.addr)}</p>`:`<h3>${esc(b.svc)}, ${dayName(b.day,now())} ב-${hm(b.t)}</h3><p>${esc(b.name)}${b.extra?', '+esc(b.extra):''}${b.moved?'\nשינוי של תור קיים':''}</p>`}
+function cal(){const B=S.B,db=S.db,t=now();
+ if(B.mode==='order'){const l=db.bookings;$('p-cal').innerHTML=l.length?l.map(b=>`<div class="rq">${what(b)}<p class="tag">${b.status==='new'?'מחכה לאישור':b.status==='ok'?'בהכנה':esc(b.by||'נדחתה')}</p></div>`).join(''):'<p class="none">עוד אין הזמנות.</p>';return}
+ const ds=[];for(let i=0;ds.length<6&&i<14;i++){const d=addDays(t,i);if(B.hours[d.getDay()])ds.push(ymd(d))}
+ const h=B.hours[toDate(S.day).getDay()]||['09:00','17:00'],l=db.bookings.filter(b=>b.day===S.day&&b.status!=='no').sort((a,b)=>a.t-b.t);let r='';
+ for(let m=Math.floor(mins(h[0])/60)*60;m<mins(h[1]);m+=60)r+=`<div class="hr"><span>${hm(m)}</span><div>${l.filter(b=>b.t>=m&&b.t<m+60).map(b=>`<div class="ev${b.me?' me':''}${b.status==='new'?' w':''}">${hm(b.t)} ${esc(b.svc)}, ${esc(b.name)}${b.status==='new'?' (מחכה לאישור)':b.sure?' (אישרו הגעה)':''}</div>`).join('')}</div></div>`;
+ const me=db.bookings.find(b=>b.me&&b.status==='ok');
+ $('p-cal').innerHTML=`<div><h2>היומן</h2><div id="days">${ds.map(d=>`<button data-d="${d}" aria-pressed="${d===S.day}">${dayName(d,t)}</button>`).join('')}</div>${r}</div>`+(me?`<div><h2>תזכורת לפני התור</h2><p class="hint">בבוט האמיתי היא נשלחת לבד, יום לפני.</p><button class="ln" data-rem="${me.id}">לשלוח תזכורת עכשיו</button></div>`:'')}
+function form(){const B=S.B,x=(k,i)=>`<button class="x" data-del="${k},${i}" aria-label="למחוק">×</button>`;
+ $('pr').innerHTML=B.prices.map((p,i)=>`<div class="row"><input data-e="prices,${i},n" aria-label="שם" value="${esc(p.n)}"><input data-e="prices,${i},p" aria-label="מחיר" value="${esc(p.p)}">${x('prices',i)}</div>`).join('');
+ $('fq').innerHTML=B.faq.map((f,i)=>`<div class="row q"><input data-e="faq,${i},q" aria-label="שאלה" value="${esc(f.q)}"><input data-e="faq,${i},a" aria-label="תשובה" value="${esc(f.a)}">${x('faq',i)}</div>`).join('');
+ $('hr').innerHTML=B.hours.map((h,i)=>`<div class="row d"><label class="sw"><input type="checkbox" data-hd="${i}" ${h?'checked':''}>${DAYS[i]}</label>${h?[0,1].map(j=>`<input type="time" data-e="hours,${i},${j}" aria-label="${j?'עד':'מ'}" value="${h[j]}">`).join(''):'<span class="none">סגור</span>'}</div>`).join('');
+ $('fs').innerHTML=[['name','שם העסק'],['addr','כתובת'],['tel','טלפון'],['note','הודעה מיוחדת'],...(B.mode==='order'?[['fee','מחיר משלוח']]:[])].map(f=>`<label>${f[1]}<input data-f="${f[0]}" value="${esc(B[f[0]])}"></label>`).join('')}
+// customer sends; answers arrive after a short pause
+function send(text,id){text=String(text).trim();if(!text)return Promise.resolve();S.log.push({w:'u',t:text});const out=respond(S.B,S.db,S.c,text,id,now());return post(out)}
+function post(out){const r=++run,s=S;if(!out.length){draw();return Promise.resolve()}busy=true;S.pend=[...(S.pend||[]),...out];draw();return new Promise(res=>setTimeout(()=>{if(s!==S)return res();if(r===run){busy=false;for(const o of S.pend){S.log.push({w:'b',t:o.t});S.ops=o.o;S.n++}S.pend=[];draw()}res()},Math.min(1300,500+out[0].t.length*5)))}
+const nap=t=>new Promise(r=>setTimeout(r,t));
+async function play(){if(S.auto){auto++;S.auto=false;return draw()}start(S.k,S.B);const a=auto,go=()=>a===auto;S.auto=true;draw();await nap(700);
+ for(const t of BIZ[S.k].play){if(!go())return;if(t[0]==='#'){const i=S.ops.findIndex(o=>o[0].startsWith(t.slice(1)));if(i<0)continue;await nap(900);if(!go())return;await send(S.ops[i][1],S.ops[i][0])}
+  else{for(let i=1;i<=t.length;i+=2){if(!go())return;$('msg').value=t.slice(0,i+1);await nap(38)}await nap(350);if(!go())return;$('msg').value='';await send(t)}await nap(1100)}
+ if(go()){S.auto=false;draw()}}
+const stop=()=>{if(S.auto){auto++;S.auto=false;$('msg').value=''}};
+$('say').onsubmit=e=>{e.preventDefault();const t=$('msg').value;stop();$('msg').value='';send(t)};
+$('ops').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=S.ops[+b.dataset.i];stop();send(o[1],o[0])};
+$('biz').onclick=e=>{const b=e.target.closest('button');if(b)start(b.dataset.k)};$('rst').onclick=()=>start(S.k,S.B);$('play').onclick=play;
+$('vc').onclick=()=>{v='c';draw()};$('vo').onclick=()=>{v='o';draw()};$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.t;draw()}};
+$('rep').onsubmit=e=>{e.preventDefault();const t=$('rt').value.trim();if(!t)return;stop();$('rt').value='';S.c=Object.assign(newState(),{human:true,name:S.c.name});S.db.leads=[];S.log.push({w:'h',t});S.ops=[['menu','לחזור לבוט']];draw()};
+$('own').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,B=S.B,f=i=>S.db.bookings.find(q=>q.id===i);
+ if(d.ok||d.no){stop();const k=f(d.ok||d.no);if(d.ok&&k.day)S.day=k.day;post([decide(B,k,!!d.ok,now())])}
+ else if(d.lead){S.db.leads.splice(+d.lead,1);draw()}else if(d.d){S.day=d.d;draw()}else if(d.rem){stop();post([remind(B,f(d.rem),now())])}
+ else if(d.del){const[k,i]=d.del.split(',');if(k==='prices'&&B.prices.length<2)return;B[k].splice(+i,1);S.c=Object.assign(newState(),{name:S.c.name,human:S.c.human});S.ops=menu(B);form();draw()}
+ else if(d.add){d.add==='p'?B.prices.push({n:'',p:'',d:60}):B.faq.push({q:'',a:''});form();$(d.add==='p'?'pr':'fq').lastElementChild.firstElementChild.focus()}});
+$('own').addEventListener('submit',e=>{const u=e.target.dataset.u;if(!u)return;e.preventDefault();const a=$('a-'+u).value.trim();if(!a)return;stop();const i=S.db.unknown.findIndex(q=>q.id===u),q=S.db.unknown.splice(i,1)[0];S.B.faq.push({q:q.q.replace(/[?,]/g,''),a});form();S.log.push({w:'h',t:a});draw()});
+$('own').addEventListener('input',e=>{const d=e.target.dataset,B=S.B;if(d.e){const[k,i,j]=d.e.split(',');if(k==='hours'&&!e.target.value)return;B[k][i][j]=e.target.value}else if(d.f)B[d.f]=e.target.value;else if(d.hd){B.hours[d.hd]=e.target.checked?['09:00','17:00']:null;form()}else if(e.target.id==='on'){B.on=e.target.checked;S.c=Object.assign(newState(),{name:S.c.name});S.ops=menu(B)}else return;draw()});
+const boot=d=>{if(d?.S?.B?.prices){S=d.S;S.auto=false;if(S.pend?.length){S.log.push(...S.pend.map(o=>({w:'b',t:o.t})));S.ops=S.pend.at(-1).o;S.pend=[]}v=d.v;shown=S.log.length;form();draw()}else start('beauty')};
+const h=self.claude?.hot;h?.ready?h.ready(boot):boot(h?.data);
+}
+</script></body></html>
