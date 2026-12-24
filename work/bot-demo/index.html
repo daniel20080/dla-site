@@ -95,7 +95,7 @@ function draw(){
  $('uns').innerHTML=db.unknown.length?`<h2>הבוט לא ידע לענות</h2><p class="hint">תשובה אחת, והוא יידע גם בפעם הבאה.</p>`+db.unknown.map(u=>`<form class="rq new" data-u="${u.id}"><h3>${esc(u.q)}</h3><div class="bt"><input id="a-${u.id}" aria-label="תשובה" placeholder="מה לענות?" maxlength="300" autocomplete="off"><button class="go">ללמד ולענות</button></div></form>`).join(''):'';
  if(typed&&$(typed[0])){$(typed[0]).value=typed[1];$(typed[0]).focus()}
  cal();$('on').checked=B.on;self.claude?.hot?.snapshot(()=>({S,v}))}
-function what(b){return b.kind==='order'?`<h3>הזמנה של ${esc(b.name)}, ${b.sum} ₪</h3><p>${esc(b.text)}\n${esc(b.addr)}</p>`:`<h3>${esc(b.svc)}, ${dayName(b.day,now())} ב-${hm(b.t)}</h3><p>${esc(b.name)}${b.extra?', '+esc(b.extra):''}${b.moved?'\nשינוי של תור קיים':''}</p>`}
+function what(b){return b.kind==='order'?`<h3>הזמנה של ${esc(b.name)}, ${b.sum} ₪</h3><p>${esc(b.text)}\n${esc(b.addr)}</p>`:`<h3>${esc(b.svc)}, ${dayName(b.day,now())} ב-${hm(b.t)}</h3><p>${esc(b.name)}${b.extra?', '+esc(b.extra):''}${b.from?'\nשינוי של תור קיים. הישן שמור עד שתאשרו.':''}</p>`}
 function cal(){const B=S.B,db=S.db,t=now();
  if(B.mode==='order'){const l=db.bookings;$('p-cal').innerHTML=l.length?l.map(b=>`<div class="rq">${what(b)}<p class="tag">${b.status==='new'?'מחכה לאישור':b.status==='ok'?'בהכנה':esc(b.by||'נדחתה')}</p></div>`).join(''):'<p class="none">עוד אין הזמנות.</p>';return}
  const ds=[];for(let i=0;ds.length<6&&i<14;i++){const d=addDays(t,i);if(B.hours[d.getDay()])ds.push(ymd(d))}
@@ -123,7 +123,7 @@ $('biz').onclick=e=>{const b=e.target.closest('button');if(b)start(b.dataset.k)}
 $('vc').onclick=()=>{v='c';draw()};$('vo').onclick=()=>{v='o';draw()};$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.t;draw()}};
 $('rep').onsubmit=e=>{e.preventDefault();const t=$('rt').value.trim();if(!t)return;stop();$('rt').value='';S.c=Object.assign(newState(),{human:true,name:S.c.name});S.db.leads=[];S.log.push({w:'h',t});S.ops=[['menu','לחזור לבוט']];draw()};
 $('own').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,B=S.B,f=i=>S.db.bookings.find(q=>q.id===i);
- if(d.ok||d.no){stop();const k=f(d.ok||d.no);if(d.ok&&k.day)S.day=k.day;post([decide(B,k,!!d.ok,now())])}
+ if(d.ok||d.no){stop();const k=f(d.ok||d.no);if(d.ok&&k.day)S.day=k.day;post([decide(B,k,!!d.ok,now(),S.db)])}
  else if(d.lead){S.db.leads.splice(+d.lead,1);draw()}else if(d.d){S.day=d.d;draw()}else if(d.rem){stop();post([remind(B,f(d.rem),now())])}
  else if(d.del){const[k,i]=d.del.split(',');if(k==='prices'&&B.prices.length<2)return;B[k].splice(+i,1);S.c=Object.assign(newState(),{name:S.c.name,human:S.c.human});S.ops=menu(B);form();draw()}
  else if(d.add){d.add==='p'?B.prices.push({n:'',p:'',d:60}):B.faq.push({q:'',a:''});form();$(d.add==='p'?'pr':'fq').lastElementChild.firstElementChild.focus()}});
