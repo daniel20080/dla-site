@@ -70,7 +70,7 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 <div><h2>שאלות ותשובות</h2><p class="hint">מילות השאלה, ולידן מה הבוט עונה.</p><div id="fq"></div><button class="add" data-add="q">להוסיף תשובה</button></div>
 <div><h2 style="margin-bottom:12px">שעות פעילות</h2><div id="hr"></div></div><div><h2>פרטי העסק</h2><div class="fs" id="fs"></div></div></div>
 </section></main>
-<script src="bot.js"></script><script src="biz.js"></script>
+<script src="bot.js?v=3"></script><script src="biz.js?v=3"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),{respond,decide,remind,newState,greet,menu,hm,ymd,addDays,dayName,toDate,mins,DAYS}=Bot;
@@ -84,7 +84,7 @@ function draw(){
  $('biz').innerHTML=Object.keys(BIZ).map(k=>`<button data-k="${k}" aria-pressed="${k===S.k}">${BIZ[k].tab}</button>`).join('');
  $('tn').textContent=B.name;$('ts').textContent=!B.on?'הבוט כבוי':S.c.human?'ממתין לנציג':'עונה אוטומטית';$('play').textContent=S.auto?'לעצור':'לראות דוגמה';
  $('log').innerHTML=S.log.map((m,i)=>`<div class="m ${m.w}${i>=shown?' new':''}">${m.w==='h'?'<small>בעל העסק</small>':''}${esc(m.t)}</div>`).join('')+(busy?'<div class="typ" aria-label="מקליד"><i></i><i></i><i></i></div>':'');shown=S.log.length;$('log').scrollTop=1e6;
- $('ops').innerHTML=busy||!B.on?'':S.ops.map((o,i)=>`<button data-i="${i}" class="${/^(ok|done|come)$/.test(o[0])?'p':''}">${esc(o[1])}</button>`).join('');
+ $('ops').innerHTML=busy||!B.on?'':S.ops.map((o,i)=>`<button data-i="${i}" class="${/^(ok|done|come)(:|$)/.test(o[0])?'p':''}">${esc(o[1])}</button>`).join('');
  $('n').hidden=!open();$('n').textContent=open();
  const mine=db.bookings.filter(b=>b.me);
  $('st').innerHTML=[[S.n,'תשובות של הבוט'],[mine.length,B.mode==='order'?'הזמנות מהצ׳אט':'תורים מהצ׳אט'],[open(),'מחכים לכם']].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
