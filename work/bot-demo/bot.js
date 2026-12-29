@@ -20,9 +20,14 @@ const swapped=(a,b)=>{const x=[...a].findIndex((c,i)=>c!==b[i]);return x>=0&&a[x
 const EXACT=new Set(words('שלום תודה היום אפשר לקבוע מחיר לשלוח'));
 function same(w,k){if(EXACT.has(w))return w===k;const v=[w];let x=w;for(let i=0;i<2&&/^[והבלכמש]/.test(x)&&x.length>2;i++){x=x.slice(1);v.push(x)}
  return v.some(a=>a===k||(a.length>3&&k.length>3&&stem(a)===stem(k))||(k.length>=6&&a.length>=5&&lev(a,k)<=(k.length>=8?2:1))||(k.length===5&&a.length===5&&swapped(a,k)))}
+// Barbershop slang. "Fade" is a haircut, unless the owner sells it as its own service
+const slang=(B,s)=>{const n=B.prices.map(p=>clean(p.n)).join(' ');return !/תספורת/.test(n)||/פייד/.test(n)?s:s.replace(/(^|[^\u05d0-\u05ea])(ו?)(?:(?:סקין|לואו|מיד|היי)[ -])?(?:פייד|דגרדה)(?=$|[^\u05d0-\u05ea])/g,'$1$2תספורת').replace(/תספורת( ו?תספורת)+/g,'תספורת').replace(/(^|[^\u05d0-\u05ea])להסתפר(?=$|[^\u05d0-\u05ea])/g,'$1לקבוע תספורת')};
 function findItems(B,text){const W=words(text),all=B.prices.map(p=>words(p.n)),cnt={};all.flat().forEach(k=>cnt[k]=(cnt[k]||0)+1);
  const sc=all.map((ks,i)=>({i,s:ks.filter(k=>k.length>1&&W.some(w=>same(w,k))).reduce((a,k)=>a+(cnt[k]>1||/^(טיפול|החלפת|בדיקה|לפני|גדול|גדולה|עיצוב)$/.test(k)?1:3),0)}));
- const m=Math.max(0,...sc.map(a=>a.s));if(!m)return[];const l=sc.filter(a=>a.s===m).map(a=>a.i),h=l.filter(i=>W.some(w=>same(w,all[i][0])));return h.length===1?h:l}
+ const m=Math.max(0,...sc.map(a=>a.s));if(!m)return[];const l=sc.filter(a=>a.s===m).map(a=>a.i);
+ // "Haircut" when the list also has "kids haircut": the one whose whole name was said wins
+ const full=l.filter(i=>all[i].every(k=>W.some(w=>same(w,k))));if(l.length>1&&full.length===1)return full;
+ const h=l.filter(i=>W.some(w=>same(w,all[i][0])));return h.length===1?h:l}
 // Several services in one sentence. "sure" means the customer named each one, not that we could not tell them apart
 function findMany(B,text){const out=[],T=words(text);
  // "Haircut and beard" sold as one service must not be read as two
@@ -49,12 +54,12 @@ const HW=Object.keys(HR).join('|'),NT='(\\d{1,2}:\\d{2}|\\d{1,2}|'+HW+')(\\s?ו�
 const T1=new RegExp('רבע ל-?\\s?'+NT+NE),T2=new RegExp('(?:בין|מ-?|משעה )\\s?(?:השעות )?'+NT+' ?(?:עד|ל-?|ו-?|-)\\s?'+NT+NE),T3=new RegExp('(?:אחרי|החל מ-?|לא לפני|מאוחר מ-?)\\s?(?:ה?שעה )?(?:ה-?)?'+NT+NE),T3b=new RegExp('(?:^|\\s)מ-?'+NT+' (?:והלאה|ומעלה|ואילך)'),TW=new RegExp('(?:עובדת?|לומדת?|עסוקה?|תפוסה?|בעבודה|בלימודים) עד\\s?(?:ה?שעה )?(?:ה-?)?'+NT+NE),T4=new RegExp('(?:עד|לפני|לא אחרי)\\s?(?:ה?שעה )?(?:ה-?)?'+NT+NE),
  T5=new RegExp('(?:^|\\s)(?:בשעה|לשעה|סביב|בסביבות|ב|ל)\\s?-?\\s?'+NT+NE),T6=/(?:^|\s)(\d{1,2}:\d{2})()(?=\s|$|[?,.!])/,T7=new RegExp('(?:^|\\s)'+NT+'(?= (?:ב?בוקר|בערב|בצהריים|אחרי הצהריים|אחהצ))'),T8=new RegExp('^'+NT+'$');
 const tv=(a,b)=>{if(a==null)return null;const[h,m]=HR[a]?[HR[a],0]:a.split(':').map(Number);return h>23||h<1||m>59?null:h*60+(m||0)+(/חצי/.test(b||'')?30:/רבע/.test(b||'')?15:0)};
-function timeOf(t,bare){const part=/בוקר/.test(t)&&!/בוקר טוב/.test(t)?'am':/אחרי ה?צהריים|אחהצ|אחר הצהריים|בערב|לערב|(^|\s)ערב(?! טוב)/.test(t)?'pm':/צהריים/.test(t)&&!/צהריים טובים/.test(t)?'noon':null;
+function timeOf(t,bare){const part=/בוקר/.test(t)&&!/בוקר טוב/.test(t)?'am':/אחרי ה?צהריים|אחהצ|אחר הצהריים/.test(t)?'pm':/בערב|לערב|(^|\s)ערב(?! טוב)/.test(t)?'eve':/צהריים/.test(t)&&!/צהריים טובים/.test(t)?'noon':null;
  const u=t.replace(new RegExp('\\d{1,2}\\s?-?\\s?[בל]?-?('+MONS+')','g'),' ').replace(/\d{1,2}[./]\d{1,2}([./]\d{2,4})?/g,' ').trim(),x={v:null,lo:null,hi:null,part};let m;
  if(m=u.match(T1)){const k=tv(m[1]);x.v=k==null?null:k-15}else if(m=u.match(T2)){x.lo=tv(m[1],m[2]);x.hi=tv(m[3],m[4])}else if(m=u.match(T3)||u.match(T3b))x.lo=tv(m[1],m[2]);else if(m=u.match(TW))x.lo=tv(m[1],m[2]);else if(m=u.match(T4))x.hi=tv(m[1],m[2]);
  else if(m=u.match(T6)||u.match(T5)||u.match(T7)||(bare&&u.match(T8)))x.v=tv(m[1],m[2]);
  x.any=x.v!=null||x.lo!=null||x.hi!=null;return x}
-const inPart=(m,p)=>p==='am'?m<720:p==='pm'?m>=930:p==='noon'?m>=690&&m<960:true;
+const inPart=(m,p)=>p==='am'?m<720:p==='pm'?m>=930:p==='eve'?m>=1020:p==='noon'?m>=690&&m<960:true;
 // With several stations, a time is taken only when all of them are busy at some moment
 function full(busy,m,d,cap){const l=busy.filter(b=>m<b.t+b.dur&&b.t<m+d);return l.some(b=>b.all)||l.length>=cap&&[m,...l.map(b=>b.t).filter(t=>t>m)].some(p=>l.filter(b=>b.t<=p&&p<b.t+b.dur).length>=cap)}
 function slots(B,db,day,d,now,skip){const h=H(B,day);if(!h)return[];const r=[],a=mins(h[0]),z=mins(h[1]),busy=db.bookings.filter(b=>b.day===day&&b.kind==='slot'&&b.status!=='no'&&b.id!==skip),min=day===ymd(now)?now.getHours()*60+now.getMinutes()+30:0;
@@ -123,7 +128,7 @@ const ENG=/^(hi|hello|hey|thanks?|thank you|thx|ok|okay|yes|no|bye|good morning|
 function unswap(B,raw){if(/[א-ת]/.test(raw)||!/[a-z]/i.test(raw)||ENG.test(raw.toLowerCase().trim()))return raw;const c=[...raw.toLowerCase()].map(a=>KB[a]||a).join('');return words(c).some(w=>KBW.has(w))||(words(c).length&&findItems(B,c).length&&words(c).some(w=>w.length>3))?c:raw}
 const NOTNAME=new Set(words('רגע שניה שנייה דקה כן לא אוקיי אוקי סבבה היי הי שלום תודה מה למה איך כמה בסדר טוב מעולה יאללה חכה אפשר נו אין יש אולי בעצם סליחה לשמור תור לשלוח לקבוע מאשר מאשרת'));
 const ASK=new Set(words('אהלן הלו היוש מה נשמע אח אחי שלי גבר נשמה מותק חברים כפרה מאמי עושים עושה יש קיים אצלכם מציעים שלום היי הי אפשר תור לקבוע רוצה אשמח טיפול בוקר טוב ערב צהריים טובים מישהי משהו עוד גם לעשות לקבל תורים בבקשה'));
-function read(B,raw,now,step){const t=clean(raw),W=words(raw),has=r=>r.test(t),many=findMany(B,raw),loose=step==='day'||step==='time'||step==='svc'&&W.length===1,one=W.length===1?W[0]:'';
+function read(B,raw,now,step){raw=slang(B,raw);const t=clean(raw),W=words(raw),has=r=>r.test(t),many=findMany(B,raw),loose=step==='day'||step==='time'||step==='svc'&&W.length===1,one=W.length===1?W[0]:'';
  const time=timeOf(t,step==='time'),x={raw,t,W,items:many.l,multi:many.sure,day:dayOf(t,now,loose)||(step==='day'&&/^\d{1,2}$/.test(t)?theDate(+t,now.getMonth()+(+t<now.getDate()?2:1)>12?1:now.getMonth()+(+t<now.getDate()?2:1),now):null),time,from:has(/שבוע הבא/)?ymd(nextSunday(now)):null,
  bot:has(/(אתה|את|זה|מדברת?|מתכתבת?|כותבת?) .{0,6}(בוט|רובוט|אמיתית?|בן אדם|אנושית?|מכונה|מחשב|ai)(\s|$|[?])|^(בוט|רובוט)$|^מי (אתה|את|זה|זאת)(\s|$|[?])|מה השם שלך|איך קוראים לך/),
  agent:has(/נציג|אנושי|בן אדם|בנאדם|לדבר עם (מישהו|מישהי|אדם|בעל|מנהל)|(תחזרו|שיחזרו|תחזור|לחזור|חזרו) אלי|(תתקשרו|שיתקשרו|תתקשר|התקשרו) אלי|מישהו אמיתי|מנהלת?(\s|$)/),
@@ -208,7 +213,7 @@ function respond(B,db,st,raw,id,now){
  const cost=d=>{const l=its(d).map(i=>String(B.prices[i].p).trim());return l.length>1&&l.every(p=>/^\d+$/.test(p))?l.reduce((a,p)=>a+ +p,0)+' ₪':l.map(money).join(' + ')};
  const free=()=>slots(B,db,st.d.day,D(),now,st.d.move);
  const spread=l=>l.length<9?l:[0,1,2,3,4,5].map(i=>l[Math.round(i*(l.length-1)/5)]);
- const fx=(v,h,part)=>v==null?null:v<720&&(part==='pm'||v<mins(h[0]))&&v+720<=mins(h[1])+60?v+720:v;
+ const fx=(v,h,part)=>v==null?null:v<720&&(part==='pm'||part==='eve'||v<mins(h[0]))&&v+720<=mins(h[1])+60?v+720:v;
  const days=n=>nextDays(B,db,D(),now,n,st.d.from,st.d.not).map(k=>['day:'+k,dayName(k,now)]);
  const shut=k=>toDate(k).getDay()===6&&!/מחר|היום/.test(x.t)?'בשבת':onDay(dayName(k,now));
  function next(pre){pre=pre||[];const d=st.d,put=(t,o)=>say(glue(pre,t),[...o,...help(),['stop','ביטול']]);
@@ -222,7 +227,7 @@ function respond(B,db,st,raw,id,now){
    if(!l.length){const k0=d.day;d.day=null;st.step='day';const today=n==='היום'&&h&&nowM>=mins(h[1])-D();return put(`${h?onDay(n):shut(k0)} ${!h?'סגור':today?'כבר אין זמן פנוי':'כבר מלא'}. אולי יום אחר?`,days(5))}
    const w=fx(d.want,h,d.part),lo=fx(d.lo,h,d.part),hi=fx(d.hi,h,d.part),part=d.part,any=d.any;d.want=d.lo=d.hi=null;d.any=false;
    if(w!=null&&l.includes(w)){d.t=w;pre.push(`${n} ב-${hm(w)} פנוי.`);return next(pre)}
-   const ok=l.filter(m=>inPart(m,part)&&(lo==null||m>=lo)&&(hi==null||m<=hi));if(any){d.t=(ok.length?ok:l)[0];pre.push(`${n} ב-${hm(d.t)} פנוי.`);return next(pre)}
+   const fit=part=>l.filter(m=>inPart(m,part)&&(lo==null||m>=lo)&&(hi==null||m<=hi)),ev=fit(part),ok=ev.length||part!=='eve'?ev:fit('pm');if(any){d.t=(ok.length?ok:l)[0];pre.push(`${n} ב-${hm(d.t)} פנוי.`);return next(pre)}
    st.step='time';const s=w!=null?[...l].sort((a,b)=>Math.abs(a-w)-Math.abs(b-w)).slice(0,4).sort((a,b)=>a-b):spread(ok.length?ok:l);st.offer=s;st.sug=null;
    const close=mins(h[1]),q=w!=null?(w<mins(h[0])||w>close?`${onDay(n)} פתוח ${h.join('-')}. אולי אחת מאלה?`:w+D()>close?(st.sug=l[l.length-1],`סוגרים ב-${h[1]}, אז התור האחרון הוא ב-${hm(l[l.length-1])}. מתאים?`):`${n} ב-${hm(w)} לא פנוי. אולי אחת מאלה?`)
     :!ok.length?`${onDay(n)} אין מקום בשעות האלה. מה שכן פנוי:`:`${onDay(n)} יש מקום. איזו שעה נוחה?${ok.length>s.length?'\nאפשר גם לכתוב שעה אחרת.':''}`;
