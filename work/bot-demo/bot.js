@@ -24,7 +24,10 @@ function findItems(B,text){const W=words(text),all=B.prices.map(p=>words(p.n)),c
  const sc=all.map((ks,i)=>({i,s:ks.filter(k=>k.length>1&&W.some(w=>same(w,k))).reduce((a,k)=>a+(cnt[k]>1||/^(טיפול|החלפת|בדיקה|לפני|גדול|גדולה|עיצוב)$/.test(k)?1:3),0)}));
  const m=Math.max(0,...sc.map(a=>a.s));if(!m)return[];const l=sc.filter(a=>a.s===m).map(a=>a.i),h=l.filter(i=>W.some(w=>same(w,all[i][0])));return h.length===1?h:l}
 // Several services in one sentence. "sure" means the customer named each one, not that we could not tell them apart
-function findMany(B,text){const out=[];for(const part of clean(text).split(/,|\+|\n|\s+ו(?=[\u05d0-\u05ea])|\s+גם\s+/)){const f=findItems(B,part);if(f.length===1&&!out.includes(f[0]))out.push(f[0])}return out.length?{l:out,sure:out.length>1}:{l:findItems(B,text),sure:false}}
+function findMany(B,text){const out=[],T=words(text);
+ // "Haircut and beard" sold as one service must not be read as two
+ const pair=B.prices.map((p,i)=>[i,words(p.n)]).filter(([,k])=>k.length===2&&/^ו./.test(k[1])&&T.some((w,j)=>same(w,k[0])&&T.slice(j+1,j+3).some(v=>same(v,k[1])||same(v,k[1].slice(1)))));if(pair.length===1)return{l:[pair[0][0]],sure:false};
+ for(const part of clean(text).split(/,|\+|\n|\s+ו(?=[\u05d0-\u05ea])|\s+גם\s+/)){const f=findItems(B,part);if(f.length===1&&!out.includes(f[0]))out.push(f[0])}return out.length?{l:out,sure:out.length>1}:{l:findItems(B,text),sure:false}}
 const money=p=>/^\d+$/.test(String(p).trim())?p+' ₪':(p||'לפי בדיקה');
 const num=p=>Number((String(p).match(/\d+/)||[0])[0]);
 const dur=d=>d===30?'כחצי שעה':d<60?`כ-${d} דקות`:d===60?'כשעה':d===90?'כשעה וחצי':d===120?'כשעתיים':`כ-${+(d/60).toFixed(1)} שעות`;
@@ -144,7 +147,7 @@ function read(B,raw,now,step){const t=clean(raw),W=words(raw),has=r=>r.test(t),m
  hi:has(/^(היי|הי|היוש|חי|שלום|אהלן|הלו|בוקר טוב|בוקר אור|ערב טוב|צהריים טובים|hi|hello|hey|good (morning|evening))(\s|$|[!,.])/)||/^👋/.test(raw.trim()),thx:has(/תודה|תודות|תנקס|טנקס|^(thanks?|thank you|thx)/)||(one.length>3&&one.length<6&&lev(one,'תודה')<2),
  mine:has(/התור שלי|מתי ה?תור|ההזמנה שלי|איפה ההזמנה|יש לי תור|(אישרו|אושר|התקבל)|מה (עם|קורה עם) ה(תור|בקשה|הזמנה)|לא קיבלתי (אישור|תשובה)|(מה|מתי|איזה|איזו) .{0,8}שקבעתי|קיבלתם את/),coming:has(/^(אני )?(מגיעה?|אגיע|אהיה( שם)?|נגיע|מגיעים)(\s|$|[!,.])/),
  q:has(/\?|^ו?[בלמ]?(כמה|מה|מי|איפה|מתי|האם|יש|אפשר|איך|אתם|למה|איזה|איזו)(\s|$)/)||/\?/.test(raw)};
- if(!x.price&&x.items.length&&/^ו?כמה (?!זמן|אנשים)/.test(t)&&!/\d/.test(t))x.price=true;if(x.free&&!step)x.book=true;
+ if(!x.price&&x.items.length&&/(^|[\s,])ו?כמה (?!זמן|אנשים|שעות|דקות)/.test(t)&&!/\d/.test(t))x.price=true;if(x.free&&!step)x.book=true;
  if(x.mine&&/אישרו|אושר/.test(t)&&!x.q)x.mine=false;
  const fz=k=>W.some(w=>w.length>4&&lev(w,k)<2);if(!x.book&&fz('לקבוע'))x.book=true;if(!x.price&&fz('מחירונ'))x.price=true;if(!x.addr&&fz('כתובת'))x.addr=true;if(!x.agent&&W.some(w=>w.length>4&&lev(w,'נציגה')<2))x.agent=true;
  x.left=W.filter(w=>w.length>1&&!STOP.has(w)&&!ASK.has(w)&&!many.l.some(i=>words(B.prices[i].n).some(k=>same(w,k))));x.emoji=!/[\p{L}\p{N}?!]/u.test(raw);

@@ -8,7 +8,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e10);--ink:light-dark(#141414,#f3f3f3);--soft:light-dark(#f2f2f2,#1c1c1f);--line:light-dark(#d8d8d8,#37373b);--dim:light-dark(#595959,#adadb2);--card:light-dark(#fff,#161618);--f:#ffb3c7}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-body[data-b=pizza]{--f:#ff8a5c}body[data-b=garage]{--f:#8fcbff}
+body[data-b=barber]{--f:#ffd84d}body[data-b=pizza]{--f:#ff8a5c}body[data-b=garage]{--f:#8fcbff}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}button{cursor:pointer}h1,h2,h3,p{margin:0}h2{font-size:20px;line-height:1.2}
@@ -70,7 +70,7 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 <div><h2>שאלות ותשובות</h2><p class="hint">מילות השאלה, ולידן מה הבוט עונה.</p><div id="fq"></div><button class="add" data-add="q">להוסיף תשובה</button></div>
 <div><h2 style="margin-bottom:12px">שעות פעילות</h2><div id="hr"></div></div><div><h2>פרטי העסק</h2><div class="fs" id="fs"></div></div></div>
 </section></main>
-<script src="bot.js?v=3"></script><script src="biz.js?v=3"></script>
+<script src="bot.js?v=4"></script><script src="biz.js?v=4"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),{respond,decide,remind,newState,greet,menu,hm,ymd,addDays,dayName,toDate,mins,DAYS}=Bot;
@@ -129,7 +129,7 @@ $('own').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.add){d.add==='p'?B.prices.push({n:'',p:'',d:60}):B.faq.push({q:'',a:''});form();$(d.add==='p'?'pr':'fq').lastElementChild.firstElementChild.focus()}});
 $('own').addEventListener('submit',e=>{const u=e.target.dataset.u;if(!u)return;e.preventDefault();const a=$('a-'+u).value.trim();if(!a)return;stop();const i=S.db.unknown.findIndex(q=>q.id===u),q=S.db.unknown.splice(i,1)[0];S.B.faq.push({q:q.q.replace(/[?,]/g,''),a});form();S.log.push({w:'h',t:a});draw()});
 $('own').addEventListener('input',e=>{const d=e.target.dataset,B=S.B;if(d.e){const[k,i,j]=d.e.split(',');if(k==='hours'&&!e.target.value)return;B[k][i][j]=e.target.value}else if(d.f)B[d.f]=e.target.value;else if(d.hd){B.hours[d.hd]=e.target.checked?['09:00','17:00']:null;form()}else if(e.target.id==='on'){B.on=e.target.checked;S.c=Object.assign(newState(),{name:S.c.name});S.ops=menu(B)}else return;draw()});
-const boot=d=>{if(d?.S?.B?.prices){S=d.S;S.auto=false;if(S.pend?.length){S.log.push(...S.pend.map(o=>({w:'b',t:o.t})));S.ops=S.pend.at(-1).o;S.pend=[]}v=d.v;shown=S.log.length;form();draw()}else start('beauty')};
+const boot=d=>{if(d?.S?.B?.prices){S=d.S;S.auto=false;if(S.pend?.length){S.log.push(...S.pend.map(o=>({w:'b',t:o.t})));S.ops=S.pend.at(-1).o;S.pend=[]}v=d.v;shown=S.log.length;form();draw()}else start(BIZ[new URLSearchParams(location.search).get('b')]?new URLSearchParams(location.search).get('b'):'beauty')};
 const h=self.claude?.hot;h?.ready?h.ready(boot):boot(h?.data);
 }
 </script></body></html>
